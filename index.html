@@ -474,6 +474,103 @@
       body { background: #fff; color: #111; }
       .surface-card, .surface-elevated { background: #fff; border-color: #d4d4d8; color: #111; }
     }
+
+    /* Hybrid Exercise Form Guide Modal */
+    .form-btn {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 4px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      color: var(--accent-gold);
+      background: rgba(201,169,110,0.08);
+      border: 1px solid rgba(201,169,110,0.28);
+      cursor: pointer; transition: all 0.2s ease; white-space: nowrap;
+    }
+    .form-btn:hover { background: rgba(201,169,110,0.18); border-color: var(--accent-gold); transform: translateY(-1px); }
+    .form-modal-card { width: 100%; max-width: 520px; max-height: 92vh; overflow-y: auto; padding: 24px; position: relative; }
+    .form-stage {
+      position: relative; width: 100%; height: 220px;
+      border-radius: 14px; overflow: hidden;
+      background: radial-gradient(circle at 50% 42%, rgba(201,169,110,0.11), rgba(10,10,12,0.96) 72%);
+      border: 1px solid var(--border-hairline);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 16px;
+    }
+    .form-stage svg { width: 100%; height: 100%; max-width: 340px; }
+    .form-stage-badge {
+      position: absolute; top: 10px; right: 12px;
+      font-size: 10px; letter-spacing: 0.12em; color: var(--accent-gold);
+      background: rgba(6,6,7,0.78); border: 1px solid rgba(201,169,110,0.25);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .form-tempo-badge {
+      position: absolute; bottom: 10px; left: 12px;
+      font-size: 10px; color: var(--ink-secondary);
+      background: rgba(6,6,7,0.78); border: 1px solid var(--border-hairline);
+      padding: 3px 8px; border-radius: 999px;
+    }
+    .form-cue-list { list-style: none; padding: 0; margin: 0 0 14px; display: flex; flex-direction: column; gap: 8px; }
+    .form-cue-item {
+      display: flex; align-items: flex-start; gap: 10px;
+      padding: 9px 12px; border-radius: 10px;
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border-hairline);
+      font-size: 12.5px; color: var(--ink-primary); line-height: 1.55;
+    }
+    .form-cue-num {
+      flex-shrink: 0; width: 20px; height: 20px; border-radius: 50%;
+      background: rgba(201,169,110,0.15); border: 1px solid rgba(201,169,110,0.4);
+      color: var(--accent-gold); font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center; margin-top: 2px;
+    }
+    .form-mistake-box {
+      padding: 10px 12px; border-radius: 10px;
+      background: rgba(248,113,113,0.07); border: 1px solid rgba(248,113,113,0.24);
+      font-size: 12px; color: #fecaca; line-height: 1.55; margin-bottom: 16px;
+    }
+    .form-stage { --rep-dur: 2.8s; }
+    .form-stage.slow-mo { --rep-dur: 5.2s; }
+
+    /* Biomechanical Single-Rep Keyframes */
+    @keyframes fgPressIncline { 0%, 100% { transform: translate(0px, 0px); } 45% { transform: translate(22px, -34px); } 55% { transform: translate(22px, -34px); } }
+    @keyframes fgPressFlat { 0%, 100% { transform: translate(0px, 0px); } 45% { transform: translate(0px, -40px); } 55% { transform: translate(0px, -40px); } }
+    @keyframes fgFlyLeft { 0%, 100% { transform: rotate(-36deg); } 45%, 55% { transform: rotate(22deg); } }
+    @keyframes fgFlyRight { 0%, 100% { transform: rotate(36deg); } 45%, 55% { transform: rotate(-22deg); } }
+    @keyframes fgPulldown { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(44px); } }
+    @keyframes fgRowHoriz { 0%, 100% { transform: translateX(0px); } 45%, 55% { transform: translateX(-44px); } }
+    @keyframes fgShoulderPress { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(-42px); } }
+    @keyframes fgLatRaiseL { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-76deg); } }
+    @keyframes fgLatRaiseR { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(76deg); } }
+    @keyframes fgRearFlyL { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(62deg); } }
+    @keyframes fgRearFlyR { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-62deg); } }
+    @keyframes fgBicepCurl { 0%, 100% { transform: rotate(8deg); } 45%, 55% { transform: rotate(-108deg); } }
+    @keyframes fgTricepExt { 0%, 100% { transform: rotate(-98deg); } 45%, 55% { transform: rotate(4deg); } }
+    @keyframes fgLegPress { 0%, 100% { transform: translate(0px, 0px); } 45%, 55% { transform: translate(34px, -26px); } }
+    @keyframes fgLegExt { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(-78deg); } }
+    @keyframes fgHinge { 0%, 100% { transform: rotate(0deg); } 48%, 56% { transform: rotate(64deg); } }
+    @keyframes fgLegCurl { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(78deg); } }
+    @keyframes fgCalfRaise { 0%, 100% { transform: translateY(0px); } 45%, 55% { transform: translateY(-20px); } }
+    @keyframes fgAbCrunch { 0%, 100% { transform: rotate(0deg); } 45%, 55% { transform: rotate(42deg); } }
+    @keyframes fgMuscleGlow { 0%, 100% { opacity: 0.35; } 45%, 55% { opacity: 0.95; } }
+
+    .fg-press-incline { animation: fgPressIncline var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-press-flat { animation: fgPressFlat var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-fly-l { transform-origin: 132px 110px; animation: fgFlyLeft var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-fly-r { transform-origin: 208px 110px; animation: fgFlyRight var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-pulldown { animation: fgPulldown var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-row { animation: fgRowHoriz var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-sh-press { animation: fgShoulderPress var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-lat-l { transform-origin: 146px 86px; animation: fgLatRaiseL var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-lat-r { transform-origin: 194px 86px; animation: fgLatRaiseR var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-rear-l { transform-origin: 146px 104px; animation: fgRearFlyL var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-rear-r { transform-origin: 194px 104px; animation: fgRearFlyR var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-curl { transform-origin: 170px 124px; animation: fgBicepCurl var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-tricep { transform-origin: 170px 92px; animation: fgTricepExt var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-legpress { animation: fgLegPress var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-legext { transform-origin: 174px 126px; animation: fgLegExt var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-hinge { transform-origin: 152px 126px; animation: fgHinge var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-legcurl { transform-origin: 184px 126px; animation: fgLegCurl var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-calf { animation: fgCalfRaise var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-crunch { transform-origin: 162px 136px; animation: fgAbCrunch var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
+    .fg-glow { animation: fgMuscleGlow var(--rep-dur) ease-in-out infinite; }
   </style>
   <meta name="theme-color" content="#060607">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -551,6 +648,46 @@
         <button type="button" id="btnQuickOmar" style="color:var(--accent-gold);text-decoration:underline;">دخول سريع كـ Omar</button>
         <button type="button" id="btnLogoutProfile" style="color:var(--ink-secondary);">تسجيل خروج</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Hybrid Exercise Form Guide Modal -->
+  <div id="formGuideModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseFormGuide" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p id="fgMuscleEyebrow" class="eyebrow eyebrow-gold" style="margin:0 0 4px;">FORM GUIDE · OFFLINE DEMO</p>
+        <h2 id="fgExerciseTitle" class="font-latin" dir="ltr" style="margin:0;font-size:20px;text-align:right;">Incline Dumbbell Press</h2>
+      </div>
+
+      <div id="fgStage" class="form-stage">
+        <span class="form-stage-badge font-mono" dir="ltr">1 REP LOOP · OFFLINE</span>
+        <div id="fgSvgMount" style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;"></div>
+        <span id="fgTempoBadge" class="form-tempo-badge font-mono" dir="ltr">TEMPO 3-1-1</span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;flex-wrap:wrap;">
+        <span style="font-size:12px;color:var(--ink-secondary);">سرعة عرض العدة:</span>
+        <div style="display:inline-flex;gap:6px;">
+          <button type="button" id="btnFgNormal" class="seg-btn active" style="height:28px;padding:0 12px;font-size:11px;">عادي 1.0×</button>
+          <button type="button" id="btnFgSlow" class="seg-btn" style="height:28px;padding:0 12px;font-size:11px;">بطيء 0.5×</button>
+        </div>
+      </div>
+
+      <ul id="fgCuesList" class="form-cue-list"></ul>
+
+      <div class="form-mistake-box">
+        <strong style="color:#fca5a5;">تجنّب الغلطة دي:</strong> <span id="fgMistakeText"></span>
+      </div>
+
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;">
+        <a id="fgYoutubeLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary" style="flex:1;justify-content:center;text-decoration:none;font-size:12.5px;min-height:40px;">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:6px;"><path d="M8 5v14l11-7z"/></svg>
+          فيديو حقيقي (YouTube Shorts)
+        </a>
+        <button type="button" id="btnFgDone" class="btn-secondary" style="min-height:40px;padding:0 16px;font-size:12px;">فهمت، تمام</button>
+      </div>
+      <p id="fgOfflineHint" class="hidden" style="margin:8px 0 0;font-size:11px;color:var(--ink-muted);text-align:center;">أنت أوفلاين دلوقتي — الأنيميشن ونقاط الأداء شغالين معاك كاملين، وزر يوتيوب هيفتح تلقائياً أول ما النت يرجع.</p>
     </div>
   </div>
 
@@ -1570,7 +1707,7 @@
           <td class="font-mono" style="text-align:center;font-size:12px;">${ex.sets}</td>
           <td class="font-mono" dir="ltr" style="text-align:center;font-size:12px;color:var(--accent-gold);">${ex.rir}</td>
           <td class="no-print" style="text-align:center;"><div style="display:inline-flex;align-items:center;gap:4px;" dir="ltr"><input type="number" step="0.5" min="1" max="500" placeholder="kg" value="${prev ? prev.w : ''}" data-log-w="${ex.uid}" class="mini-input" aria-label="الوزن"><span style="color:var(--ink-muted);font-size:10px;">×</span><input type="number" step="1" min="1" max="50" placeholder="reps" value="${prev ? prev.r : ''}" data-log-r="${ex.uid}" class="mini-input" style="width:44px;" aria-label="العدات"><button type="button" data-save-lift="${ex.uid}" data-lift-name="${curName}" class="mini-save-btn">حفظ</button></div></td>
-          <td class="no-print" style="text-align:left;"><button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">تبديل</button></td>
+          <td class="no-print" style="text-align:left;"><div style="display:inline-flex;align-items:center;gap:8px;"><button type="button" data-form-key="${ex.key}" data-form-name="${curName}" data-form-muscle="${ex.muscle}" class="form-btn" title="عرض شكل التمرين وطريقة الأداء"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>الأداء</button><button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">تبديل</button></div></td>
         `;
         tbody.appendChild(tr);
       });
@@ -1582,6 +1719,10 @@
         state.completedSets[b.dataset.check] = !state.completedSets[b.dataset.check];
         safeStorage.set('as_completed', state.completedSets);
         renderAnatomyView(false);
+      }));
+
+      tbody.querySelectorAll('[data-form-key]').forEach(b => b.addEventListener('click', () => {
+        openFormGuide(b.dataset.formKey, b.dataset.formName, b.dataset.formMuscle);
       }));
 
       tbody.querySelectorAll('[data-save-lift]').forEach(b => b.addEventListener('click', () => {
@@ -2240,6 +2381,425 @@
     window.addEventListener('resize', () => {
       positionSlidingBar(document.getElementById('navSlidingBar'), document.querySelector('.nav-link.active'), document.getElementById('mainNav'));
       positionSlidingBar(document.getElementById('focusSlidingBar'), document.querySelector('.focus-tab.active'), document.getElementById('focusTabsWrap'));
+    });
+
+
+    // =========================================================================
+    // 3B. HYBRID EXERCISE FORM VISUALIZER (OFFLINE SVG LOOP + CUES + YOUTUBE)
+    // =========================================================================
+    const EXERCISE_FORM_GUIDES = {
+      chest_incline: {
+        anim: 'press_incline', tempo: '3-1-1-0',
+        cues: ['اضبط البنش على زاوية 30° وثبّت لوح الكتف للخلف والأسفل.', 'انزل بالوزن ببطء (3 ثواني) بزاوية كوع 45° لحد مستوى أعلى الصدر.', 'ادفع لفوق في خط مستقيم من غير ما تفتح كوعك 90° أو ترفع كتفك.'],
+        mistake: 'رفع البنش لزاوية 45°+ بيحوّل الحمل للكتف الأمامي بدل الصدر العلوي.'
+      },
+      chest_flat: {
+        anim: 'press_flat', tempo: '3-1-1-0',
+        cues: ['ثبّت رجلك على الأرض وافرد صدرك مع تقوّس خفيف طبيعي في أسفل الظهر.', 'انزل بالوزن لتحكم كامل لحد ما تحس بإطالة واضحة في ألياف الصدر.', 'ادفع بقوة لحد شبه فرد كامل للكوع مع عصر الصدر في القمة.'],
+        mistake: 'تنطيط الوزن على الصدر أو فتح الكوعين بشكل عمودي على الجذع.'
+      },
+      chest_fly: {
+        anim: 'chest_fly', tempo: '3-1-1-1',
+        cues: ['حافظ على ثنية خفيفة ثابتة في الكوع طول العدة كأنك بتحضن شجرة.', 'افتح دراعك ببطء لحد استطالة مريحة من غير ما كتفك يلف لقدام.', 'قرّب الكوعين من بعض في النص (مش كف الإيد بس) عشان تعصر الصدر.'],
+        mistake: 'ثني وفرد الكوع أثناء التمرين بيحوّل التفتيح لتمرين ضغط.'
+      },
+      back_lat_v: {
+        anim: 'pulldown', tempo: '2-1-1-1',
+        cues: ['امسك البار أوسع من عرض الكتف بشوية وميل جذعك للخلف 10–15°.', 'ابدأ الحركة بتنزيل الكتفين لتحت ثم اسحب بكوعك نحو الجنبين.', 'اوصل بالبار لأعلى الصدر واثبت ثانية قبل الصعود بتحكم كامل.'],
+        mistake: 'المرجحة بالظهر للخلف أو السحب بقوة البايسيبس بدل توجيه الكوع لتحت.'
+      },
+      back_lat_h: {
+        anim: 'row_horiz', tempo: '3-1-1-1',
+        cues: ['ثبّت جسمك كويس واسحب المقبض في خط منخفض تجاه جيب البنطلون.', 'خلّي كوعك قريب جداً من جنبك عشان تستهدف ألياف المجنص السفلية.', 'مد دراعك لقدام في الاستطالة بس من غير ما تلف عمودك الفقري.'],
+        mistake: 'سحب الكوع لفوق ناحية الكتف بيقلل تفعيل المجنص ويشغّل الترابيس.'
+      },
+      back_upper: {
+        anim: 'row_horiz', tempo: '2-1-1-1',
+        cues: ['ثبّت صدرك بالكامل على المسند واسحب بكوعين مفتوحين بزاوية 45–60°.', 'اعصر لوحي الكتف على بعض في نهاية السحب لمدة ثانية كاملة.', 'افرد دراعك ببطء لحد ما لوح الكتف يتمدد بالكامل للأمام.'],
+        mistake: 'رفع الصدر عن المسند أو استخدام وزن تقيل يخلي المدى الحركي نص عدة.'
+      },
+      shoulder_press: {
+        anim: 'shoulder_press', tempo: '3-1-1-0',
+        cues: ['قدّم كوعك شوية للأمام بزاوية 30° (مستوى اللوح) لحماية مفصل الكتف.', 'انزل لحد مستوى الدقن/الأذن بتحكم كامل من غير ما تقوس ضهرك.', 'ادفع لفوق لحد امتداد كامل مع ثبات الجذع والبطن مشدودة.'],
+        mistake: 'فرد الكوعين للجنب تماماً بيزوّد الضغط على أوتار الكتف.'
+      },
+      rear_delt: {
+        anim: 'rear_delt', tempo: '2-1-1-1',
+        cues: ['اضبط الكابل على مستوى الكتف وافتح دراعك للجنب والخلف في قوس واسع.', 'فكّر إنك بتدفع إيدك للخارج بعيد عن جسمك مش بتضم لوحي الكتف.', 'اثبت لحظة في أقصى انقباض وارجع ببطء من غير ما الوزن يقع.'],
+        mistake: 'عصر لوحي الكتف بقوة للداخل بيخلي الترابيس تسرق الشغل من الكتف الخلفي.'
+      },
+      side_delt: {
+        anim: 'lateral_raise', tempo: '2-1-1-1',
+        cues: ['ارفع دراعك بزاوية مائلة للأمام 30° (حرف Y) لحد مستوى الكتف فقط.', 'خلّي الكوع هو اللي بيقود الحركة مع ثنية خفيفة جداً ومستمرة.', 'انزل ببطء (2–3 ثواني) عشان تستفيد من التوتر في النزول.'],
+        mistake: 'رفع الكتفين ناحية الودان (Shrugging) أو المرجحة بالجذع.'
+      },
+      biceps_inc: {
+        anim: 'biceps_curl', tempo: '3-1-1-1',
+        cues: ['اضبط البنش 45–60° وسيب دراعك متدلي ورا جسمك لتمديد الرأس الطويل.', 'ثبّت كوعك مكانه وارفع الدمبل بلف الكف لأعلى وعصر البايسيبس.', 'انزل ببطء لحد فرد شبه كامل للكوع عشان تاخد أقصى استطالة.'],
+        mistake: 'تقديم الكوع للأمام أثناء الرفع بيفقدك ميزة الاستطالة للـ Long Head.'
+      },
+      biceps_ham: {
+        anim: 'biceps_curl', tempo: '2-1-1-1',
+        cues: ['امسك الدمبل بقبضة محايدة (الإبهام لأعلى) وثبّت كوعك جنب جذعك.', 'ارفع الوزن بتحكم لحد انقباض البراكياليس والسواعد في القمة.', 'انزل ببطء كامل من غير ما تمرجح كتفك أو ضهرك.'],
+        mistake: 'المرجحة بالوسط عشان تشيل وزن أثقل من قدرتك الفعلية.'
+      },
+      triceps_oh: {
+        anim: 'triceps_ext', tempo: '3-1-1-0',
+        cues: ['ثبّت العضد فوق/خلف الراس عشان الرأس الطويل للترايسيبس يكون ممدود.', 'افرد الكوع بالكامل لقدام وفوق مع ثبات مفصل الكتف تماماً.', 'ارجع ببطء لأقصى ثني مريح للكوع عشان تاخد أعلى إطالة.'],
+        mistake: 'تحريك الكوعين للخارج أو تحريك الكتف بدل التركيز على مفصل الكوع بس.'
+      },
+      triceps_pd: {
+        anim: 'triceps_ext', tempo: '2-1-1-1',
+        cues: ['ثبّت كوعك لازق في جنبك وميل بجسمك ميل خفيف جداً للأمام.', 'اضغط البار لتحت لحد فرد كامل للكوع وعصر الترايسيبس ثانية.', 'اطلع بالساعد فقط لحد زاوية 90° تقريباً من غير ما كوعك يطلع لفوق.'],
+        mistake: 'الارتكاز بوزن جسمك فوق البار أو فتح الكوعين بعيد عن الجذع.'
+      },
+      forearms: {
+        anim: 'biceps_curl', tempo: '2-1-1-1',
+        cues: ['ثبّت ساعدك بالكامل على فخذك أو البنش وسيب الرسغ بس هو اللي يتحرك.', 'افتح صوابعك شوية في النزول وبعدين لف الرسغ لفوق بعصر واضح.', 'حافظ على حركة بطيئة ومضبوطة لحد الإحساس بحرقان الساعد.'],
+        mistake: 'تحريك الكوع أو الكتف مع الرسغ بيقلل العزل تماماً.'
+      },
+      quads_comp: {
+        anim: 'leg_press', tempo: '3-1-1-0',
+        cues: ['حط رجلك في النص السفلي للوحة بعرض الكتفين لزيادة ثني الركبة.', 'انزل ببطء لحد أقصى عمق من غير ما أسفل ضهرك يفصل عن المسند.', 'ادفع بكامل القدم ووقف قبل قفل مفصل الركبة تماماً في القمة.'],
+        mistake: 'قفل الركبة بالكامل بوزن تقيل أو رفع الحوض عن المسند في النزول.'
+      },
+      quads_iso: {
+        anim: 'leg_ext', tempo: '2-1-1-1',
+        cues: ['اضبط مسند الضهر بحيث محور الجهاز يكون قصاد مفصل الركبة بالظبط.', 'امسك مقابض الكرسي بقوة عشان تثبّت حوضك وتمنع جسمك يترفع.', 'افرد رجلك بالكامل واثبت ثانية في القمة قبل النزول البطيء.'],
+        mistake: 'الركل السريع بالوزن (الاندفاع) بدون تحكم في النزول.'
+      },
+      hams_hinge: {
+        anim: 'hinge', tempo: '3-1-1-0',
+        cues: ['اثنِ ركبتك ثنية خفيفة ثابتة وارجع بحوضك للخلف (Hip Hinge) وظهرك مستقيم.', 'خلّي البار/الدمبل ملامس لساقك وانزل لحد نص القصبة أو أقصى شد للخلفيات.', 'اطلع بدفع الحوض للأمام وعصر الجلوتس من غير ما تقوس ضهرك للخلف.'],
+        mistake: 'تقويس أسفل الظهر أو ثني الركبة زيادة فيتحول التمرين لسكوات.'
+      },
+      hams_curl: {
+        anim: 'leg_curl', tempo: '2-1-1-1',
+        cues: ['ثبّت الوسادة العلوية بقوة على الفخذين عشان حوضك ميتحركش.', 'اسحب كعبك للخلف وللأسفل لأقصى مدى حركي واثبت ثانية في الانقباض.', 'ارجع ببطء لحد فرد كامل للركبة عشان تاخد استطالة ممتازة للخلفيات.'],
+        mistake: 'رفع الحوض عن الكرسي أو سرعة الحركة في النصف الأول.'
+      },
+      calves: {
+        anim: 'calf_raise', tempo: '2-2-1-1',
+        cues: ['انزل بكعبك للآخر واثبت ثانيتين في أقصى استطالة تحت (ممنوع النط!).', 'اطلع على مشط رجلك لأعلى نقطة ممكنة واعصر السمانة ثانية.', 'حافظ على ركبتك مفرودة (أو شبه مفرودة) طول العدة.'],
+        mistake: 'التنطيط السريع بيخلي وتر أخيل يشيل الحمل بدل عضلة السمانة.'
+      },
+      adductors: {
+        anim: 'chest_fly', tempo: '3-1-1-1',
+        cues: ['ابدأ بأوسع فتحة مريحة عشان تاخد استطالة كاملة للعضلة الضامة.', 'ضم رجليك بتحكم تام واثبت ثانية في النص قبل الرجوع البطيء.', 'ثبّت ضهرك على المسند وما تميلش لقدام أثناء الضم.'],
+        mistake: 'خبط الأوزان في بعض بسرعة وعدم إعطاء العضلة وقت تحت التوتر.'
+      },
+      abs: {
+        anim: 'ab_crunch', tempo: '2-1-1-1',
+        cues: ['ثبّت الحوض مكانك واثنِ العمود الفقري (قرّب القفص الصدري من الحوض).', 'طلّع النفس بالكامل وأنت بتنزل لتحت عشان تعصر عضلات البطن بعمق.', 'ارجع ببطء لحد استطالة البطن من غير ما تقعد على كعبك.'],
+        mistake: 'الانحناء من مفصل الحوض بظهر مفرود بيخلي عضلات الفخذ تشيل التمرين.'
+      }
+    };
+
+    function buildFormSvg(animType) {
+      const commonDefs = `<defs>
+        <filter id="fgGoldGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>`;
+      const grid = `<line x1="28" y1="186" x2="312" y2="186" stroke="rgba(255,255,255,0.12)" stroke-width="1.5"/>`;
+
+      switch (animType) {
+        case 'press_incline':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- 30 deg Incline Bench -->
+            <line x1="88" y1="168" x2="178" y2="114" stroke="rgba(255,255,255,0.28)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="178" y1="156" x2="238" y2="156" stroke="rgba(255,255,255,0.28)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="112" y1="156" x2="112" y2="186" stroke="rgba(255,255,255,0.18)" stroke-width="4"/>
+            <line x1="218" y1="156" x2="218" y2="186" stroke="rgba(255,255,255,0.18)" stroke-width="4"/>
+            <!-- Torso & Head -->
+            <circle cx="116" cy="118" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="128" y1="126" x2="186" y2="148" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <!-- Glowing Upper Chest -->
+            <circle cx="146" cy="130" r="9" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <!-- Motion Path -->
+            <line x1="146" y1="112" x2="168" y2="78" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.7"/>
+            <!-- Animated Press Arm + Dumbbell -->
+            <g class="fg-press-incline">
+              <line x1="146" y1="128" x2="148" y2="96" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="134" y="88" width="28" height="10" rx="4" fill="#c9a96e"/>
+              <circle cx="134" cy="93" r="6" fill="#f4f1ea"/><circle cx="162" cy="93" r="6" fill="#f4f1ea"/>
+            </g>
+          </svg>`;
+
+        case 'press_flat':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Flat Bench -->
+            <line x1="78" y1="154" x2="252" y2="154" stroke="rgba(255,255,255,0.28)" stroke-width="8" stroke-linecap="round"/>
+            <line x1="100" y1="154" x2="100" y2="186" stroke="rgba(255,255,255,0.18)" stroke-width="4"/>
+            <line x1="230" y1="154" x2="230" y2="186" stroke="rgba(255,255,255,0.18)" stroke-width="4"/>
+            <!-- Lifter -->
+            <circle cx="104" cy="136" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="118" y1="142" x2="210" y2="142" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="152" cy="138" r="10" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <line x1="152" y1="126" x2="152" y2="76" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.7"/>
+            <g class="fg-press-flat">
+              <line x1="152" y1="138" x2="152" y2="112" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="136" y="106" width="32" height="9" rx="4" fill="#c9a96e"/>
+              <circle cx="136" cy="110" r="6" fill="#f4f1ea"/><circle cx="168" cy="110" r="6" fill="#f4f1ea"/>
+            </g>
+          </svg>`;
+
+        case 'chest_fly':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Top-down Fly View -->
+            <circle cx="170" cy="110" r="24" stroke="rgba(255,255,255,0.2)" stroke-width="2" fill="#111114"/>
+            <circle cx="170" cy="110" r="14" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 88 106 A 84 84 0 0 1 252 106" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.4" opacity="0.6"/>
+            <g class="fg-fly-l">
+              <path d="M 132 110 Q 98 92 86 64" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="86" cy="64" r="6" fill="#c9a96e"/>
+            </g>
+            <g class="fg-fly-r">
+              <path d="M 208 110 Q 242 92 254 64" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="254" cy="64" r="6" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'pulldown':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Cable Frame -->
+            <line x1="170" y1="18" x2="170" y2="56" stroke="#c9a96e" stroke-dasharray="3 3" stroke-width="1.6"/>
+            <rect x="132" y="158" width="76" height="8" rx="4" fill="rgba(255,255,255,0.24)"/>
+            <!-- Seated Torso -->
+            <circle cx="170" cy="96" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <path d="M 148 114 L 192 114 L 182 156 L 158 156 Z" stroke="#f4f1ea" stroke-width="2.2" fill="#141418"/>
+            <!-- Glowing Lats -->
+            <ellipse cx="152" cy="130" rx="7" ry="14" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <ellipse cx="188" cy="130" rx="7" ry="14" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <!-- Animated Bar + Arms -->
+            <g class="fg-pulldown">
+              <line x1="112" y1="54" x2="228" y2="54" stroke="#c9a96e" stroke-width="5" stroke-linecap="round"/>
+              <line x1="148" y1="114" x2="120" y2="56" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/>
+              <line x1="192" y1="114" x2="220" y2="56" stroke="#f4f1ea" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+
+        case 'row_horiz':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Seated Row Machine -->
+            <line x1="82" y1="158" x2="210" y2="158" stroke="rgba(255,255,255,0.25)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="130" cy="86" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="130" y1="100" x2="130" y2="156" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="122" cy="124" rx="9" ry="15" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <!-- Cable line -->
+            <line x1="168" y1="122" x2="286" y2="122" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.6"/>
+            <circle cx="288" cy="122" r="8" stroke="rgba(255,255,255,0.35)" stroke-width="2"/>
+            <!-- Animated Pulling Handle -->
+            <g class="fg-row">
+              <line x1="132" y1="112" x2="214" y2="122" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="210" y="113" width="10" height="18" rx="3" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'shoulder_press':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <rect x="136" y="160" width="68" height="8" rx="4" fill="rgba(255,255,255,0.25)"/>
+            <circle cx="170" cy="96" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="170" y1="110" x2="170" y2="158" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="146" cy="112" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <circle cx="194" cy="112" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <line x1="130" y1="92" x2="130" y2="48" stroke="#c9a96e" stroke-dasharray="3 3" stroke-width="1.4" opacity="0.6"/>
+            <line x1="210" y1="92" x2="210" y2="48" stroke="#c9a96e" stroke-dasharray="3 3" stroke-width="1.4" opacity="0.6"/>
+            <g class="fg-sh-press">
+              <line x1="146" y1="112" x2="130" y2="88" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <line x1="194" y1="112" x2="210" y2="88" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <rect x="118" y="83" width="24" height="9" rx="3" fill="#c9a96e"/>
+              <rect x="198" y="83" width="24" height="9" rx="3" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'lateral_raise':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <circle cx="170" cy="60" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <path d="M 148 84 L 192 84 L 184 148 L 156 148 Z" stroke="#f4f1ea" stroke-width="2.2" fill="#141418"/>
+            <circle cx="146" cy="86" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <circle cx="194" cy="86" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 146 144 A 58 58 0 0 1 88 86" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.4" opacity="0.6"/>
+            <path d="M 194 144 A 58 58 0 0 0 252 86" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.4" opacity="0.6"/>
+            <g class="fg-lat-l">
+              <line x1="146" y1="86" x2="146" y2="144" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="146" cy="146" r="6" fill="#c9a96e"/>
+            </g>
+            <g class="fg-lat-r">
+              <line x1="194" y1="86" x2="194" y2="144" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="194" cy="146" r="6" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'rear_delt':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <circle cx="170" cy="104" r="22" stroke="#f4f1ea" stroke-width="2.2" fill="#141418"/>
+            <circle cx="146" cy="104" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <circle cx="194" cy="104" r="8" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 146 50 A 56 56 0 0 0 96 122" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.4" opacity="0.6"/>
+            <path d="M 194 50 A 56 56 0 0 1 244 122" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.4" opacity="0.6"/>
+            <g class="fg-rear-l">
+              <line x1="146" y1="104" x2="146" y2="52" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="146" cy="52" r="6" fill="#c9a96e"/>
+            </g>
+            <g class="fg-rear-r">
+              <line x1="194" y1="104" x2="194" y2="52" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="194" cy="52" r="6" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'biceps_curl':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Locked Upper Arm & Torso -->
+            <circle cx="152" cy="56" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="152" y1="70" x2="152" y2="162" stroke="rgba(255,255,255,0.3)" stroke-width="6" stroke-linecap="round"/>
+            <line x1="170" y1="78" x2="170" y2="124" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="176" cy="102" rx="7" ry="13" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 218 130 A 48 48 0 0 0 184 78" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65"/>
+            <g class="fg-curl">
+              <line x1="170" y1="124" x2="218" y2="124" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="220" cy="124" r="7" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'triceps_ext':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <circle cx="148" cy="68" r="13" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="148" y1="82" x2="148" y2="166" stroke="rgba(255,255,255,0.3)" stroke-width="6" stroke-linecap="round"/>
+            <!-- Locked Humerus -->
+            <line x1="156" y1="92" x2="170" y2="92" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="164" cy="100" rx="10" ry="6" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 170 46 A 46 46 0 0 1 216 92" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65"/>
+            <g class="fg-tricep">
+              <line x1="170" y1="92" x2="218" y2="92" stroke="#f4f1ea" stroke-width="4.5" stroke-linecap="round"/>
+              <circle cx="220" cy="92" r="7" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'leg_press':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- 45 deg Sled Rail -->
+            <line x1="156" y1="138" x2="264" y2="54" stroke="rgba(255,255,255,0.22)" stroke-width="4" stroke-dasharray="5 5"/>
+            <!-- Seat -->
+            <line x1="88" y1="112" x2="132" y2="156" stroke="rgba(255,255,255,0.3)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="98" cy="100" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <ellipse cx="152" cy="134" rx="13" ry="8" transform="rotate(-24 152 134)" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <g class="fg-legpress">
+              <line x1="132" y1="152" x2="188" y2="112" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+              <rect x="184" y="88" width="12" height="44" rx="4" transform="rotate(-36 190 110)" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'leg_ext':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <line x1="108" y1="78" x2="108" y2="132" stroke="rgba(255,255,255,0.28)" stroke-width="7" stroke-linecap="round"/>
+            <line x1="108" y1="132" x2="176" y2="132" stroke="rgba(255,255,255,0.28)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="122" cy="68" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="122" y1="126" x2="174" y2="126" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="148" cy="120" rx="16" ry="6" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 174 176 A 50 50 0 0 0 224 126" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65"/>
+            <g class="fg-legext">
+              <line x1="174" y1="126" x2="174" y2="176" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="174" cy="174" r="7" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'hinge':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <!-- Legs -->
+            <line x1="152" y1="126" x2="156" y2="184" stroke="#f4f1ea" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="145" cy="148" rx="7" ry="15" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 152 62 A 64 64 0 0 1 212 104" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.6"/>
+            <!-- Hinging Torso + Bar -->
+            <g class="fg-hinge">
+              <line x1="152" y1="126" x2="152" y2="66" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="152" cy="52" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+              <line x1="158" y1="78" x2="168" y2="128" stroke="rgba(244,241,234,0.85)" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="168" cy="132" r="8" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'leg_curl':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <line x1="94" y1="132" x2="186" y2="132" stroke="rgba(255,255,255,0.28)" stroke-width="7" stroke-linecap="round"/>
+            <circle cx="110" cy="76" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+            <line x1="112" y1="126" x2="184" y2="126" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+            <ellipse cx="150" cy="134" rx="16" ry="6" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <path d="M 234 126 A 50 50 0 0 1 184 176" stroke="#c9a96e" stroke-dasharray="4 4" stroke-width="1.5" opacity="0.65"/>
+            <g class="fg-legcurl">
+              <line x1="184" y1="126" x2="234" y2="126" stroke="#f4f1ea" stroke-width="5" stroke-linecap="round"/>
+              <circle cx="232" cy="126" r="7" fill="#c9a96e"/>
+            </g>
+          </svg>`;
+
+        case 'calf_raise':
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <rect x="130" y="170" width="80" height="14" rx="3" fill="rgba(255,255,255,0.22)"/>
+            <g class="fg-calf">
+              <circle cx="170" cy="48" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+              <line x1="170" y1="62" x2="170" y2="168" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+              <ellipse cx="160" cy="144" rx="7" ry="14" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+              <line x1="164" y1="168" x2="184" y2="168" stroke="#c9a96e" stroke-width="5" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+
+        default: // ab_crunch
+          return `<svg viewBox="0 0 340 210" fill="none">${commonDefs}${grid}
+            <line x1="138" y1="184" x2="162" y2="136" stroke="rgba(255,255,255,0.35)" stroke-width="5.5" stroke-linecap="round"/>
+            <line x1="162" y1="136" x2="196" y2="184" stroke="rgba(255,255,255,0.35)" stroke-width="5.5" stroke-linecap="round"/>
+            <ellipse cx="174" cy="112" rx="8" ry="14" fill="#c9a96e" class="fg-glow" filter="url(#fgGoldGlow)"/>
+            <g class="fg-crunch">
+              <path d="M 162 136 Q 168 104 162 76" stroke="#f4f1ea" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="162" cy="60" r="12" stroke="#f4f1ea" stroke-width="2.2" fill="#111114"/>
+              <line x1="162" y1="74" x2="188" y2="66" stroke="#c9a96e" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>`;
+      }
+    }
+
+    function openFormGuide(exKey, displayName, muscleLabel) {
+      const guide = EXERCISE_FORM_GUIDES[exKey] || EXERCISE_FORM_GUIDES.chest_flat;
+      document.getElementById('fgMuscleEyebrow').textContent = `${muscleLabel} · OFFLINE FORM GUIDE`;
+      document.getElementById('fgExerciseTitle').textContent = displayName;
+      document.getElementById('fgTempoBadge').textContent = `TEMPO ${guide.tempo}`;
+      document.getElementById('fgSvgMount').innerHTML = buildFormSvg(guide.anim);
+
+      const cuesEl = document.getElementById('fgCuesList');
+      cuesEl.innerHTML = guide.cues.map((c, idx) =>
+        `<li class="form-cue-item"><span class="form-cue-num font-mono">${idx + 1}</span><span>${c}</span></li>`
+      ).join('');
+      document.getElementById('fgMistakeText').textContent = guide.mistake;
+
+      const ytQuery = encodeURIComponent(`${displayName} proper form tutorial shorts`);
+      document.getElementById('fgYoutubeLink').href = `https://www.youtube.com/results?search_query=${ytQuery}`;
+      document.getElementById('fgOfflineHint').classList.toggle('hidden', navigator.onLine);
+
+      const stage = document.getElementById('fgStage');
+      stage.classList.remove('slow-mo');
+      document.getElementById('btnFgNormal').classList.add('active');
+      document.getElementById('btnFgSlow').classList.remove('active');
+
+      document.getElementById('formGuideModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnCloseFormGuide').addEventListener('click', () => {
+      document.getElementById('formGuideModal').classList.add('hidden');
+    });
+    document.getElementById('btnFgDone').addEventListener('click', () => {
+      document.getElementById('formGuideModal').classList.add('hidden');
+    });
+    document.getElementById('formGuideModal').addEventListener('click', (e) => {
+      if (e.target.id === 'formGuideModal') document.getElementById('formGuideModal').classList.add('hidden');
+    });
+    document.getElementById('btnFgNormal').addEventListener('click', () => {
+      document.getElementById('fgStage').classList.remove('slow-mo');
+      document.getElementById('btnFgNormal').classList.add('active');
+      document.getElementById('btnFgSlow').classList.remove('active');
+    });
+    document.getElementById('btnFgSlow').addEventListener('click', () => {
+      document.getElementById('fgStage').classList.add('slow-mo');
+      document.getElementById('btnFgSlow').classList.add('active');
+      document.getElementById('btnFgNormal').classList.remove('active');
     });
 
     // Init

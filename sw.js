@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anatomy-split-omar-v1';
+const CACHE_NAME = 'anatomy-split-omar-v3';
 const APP_SHELL = [
   './',
   './index.html',
