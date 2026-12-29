@@ -30,13 +30,13 @@
     html { scroll-behavior: smooth; background: var(--bg-obsidian); color: var(--ink-primary); }
     body {
       margin: 0;
-      min-height: 100vh;
+      min-height: 100dvh;
       display: flex;
       flex-direction: column;
       font-family: var(--font-ar);
       background: var(--bg-obsidian);
       color: var(--ink-primary);
-      overflow-x: hidden;
+      overflow-x: clip;
       -webkit-font-smoothing: antialiased;
       line-height: 1.5;
     }
@@ -308,7 +308,7 @@
       content: ""; position: absolute; inset: -2px; border-radius: 50%;
       border: 1.5px solid rgba(201,169,110,0.9); animation: hotspotPulse 2.2s var(--ease-smooth) infinite;
     }
-    .hotspot-btn:hover .hotspot-dot, .hotspot-btn.active .hotspot-dot { transform: scale(1.38); background: var(--ink-primary); }
+    .hotspot-btn.active .hotspot-dot { transform: scale(1.38); background: var(--ink-primary); }
     .hotspot-tooltip {
       position: absolute; bottom: calc(100% + 12px); left: 50%;
       transform: translateX(-50%) translateY(8px) scale(0.95);
@@ -319,7 +319,11 @@
       box-shadow: 0 18px 42px rgba(0,0,0,0.8);
       transition: opacity 0.28s var(--ease-expo), transform 0.3s var(--ease-expo);
     }
-    .hotspot-btn:hover .hotspot-tooltip, .hotspot-btn.active .hotspot-tooltip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    .hotspot-btn.active .hotspot-tooltip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); pointer-events: auto; }
+    @media (hover: hover) {
+      .hotspot-btn:hover .hotspot-dot { transform: scale(1.38); background: var(--ink-primary); }
+      .hotspot-btn:hover .hotspot-tooltip { opacity: 1; transform: translateX(-50%) translateY(0) scale(1); }
+    }
 
     .stage-hud-top {
       position: absolute; top: 14px; left: 16px; right: 16px; z-index: 20;
@@ -1084,6 +1088,94 @@
       }
     }
 
+
+    /* v11 Native App Install Banner (Android 1-Tap WebAPK + iOS Safari Guide) */
+    .install-banner {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 14px; margin: 12px 0 0; border-radius: 14px;
+      background: linear-gradient(90deg, rgba(201,169,110,0.12), rgba(20,20,24,0.96));
+      border: 1px solid rgba(201,169,110,0.34);
+    }
+    .install-banner-text { min-width: 0; }
+    .install-banner-title { margin: 0; font-size: 12.5px; font-weight: 700; color: var(--ink-primary); }
+    .install-banner-sub { margin: 2px 0 0; font-size: 11px; color: var(--ink-secondary); }
+    .install-banner-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+
+    /* =========================================================================
+       v12 NATIVE MOBILE UX POLISH (ZERO BLOCKED CONTENT, ZERO VANISHING BARS)
+       ========================================================================= */
+    .header-timer-btn {
+      display: none;
+      align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      border: 1px solid rgba(201, 169, 110, 0.34);
+      background: rgba(201, 169, 110, 0.08);
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
+      color: var(--accent-gold);
+    }
+    .header-timer-btn.is-running {
+      background: var(--accent-gold);
+      color: var(--bg-obsidian);
+      border-color: var(--accent-gold);
+    }
+    .timer-close-btn {
+      display: none;
+      width: 24px; height: 24px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.16);
+      color: var(--ink-secondary);
+      align-items: center; justify-content: center;
+      font-size: 13px; flex-shrink: 0;
+    }
+
+    @media (max-width: 859px) {
+      .header-timer-btn { display: inline-flex; }
+      .timer-close-btn { display: inline-flex; }
+
+      /* On mobile, Rest Timer HUD is strictly on-demand so it NEVER blocks browsing or footer */
+      .rest-hud {
+        display: none !important;
+        left: 12px; right: 12px;
+        bottom: calc(70px + env(safe-area-inset-bottom, 0px));
+        justify-content: space-between;
+        padding: 8px 12px;
+        border-radius: 16px;
+        z-index: 49;
+      }
+      .rest-hud.mobile-open {
+        display: flex !important;
+      }
+
+      /* Clean top-pill Toast on mobile (iOS native style — never blocks bottom buttons) */
+      .toast {
+        top: calc(64px + env(safe-area-inset-top, 0px));
+        bottom: auto !important;
+        transform: translateX(-50%) translateY(-10px);
+        max-width: calc(100vw - 28px);
+        font-size: 12px;
+        padding: 9px 16px;
+      }
+      .toast.show {
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* Full, comfortable bottom clearance so footer & backup buttons are 100% tappable */
+      main {
+        padding-bottom: 32px !important;
+      }
+      .site-footer {
+        padding: 24px 0 calc(108px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .site-footer .footer-inner {
+        gap: 16px;
+      }
+      .site-footer .btn-outline {
+        min-height: 38px;
+        padding: 8px 14px !important;
+        font-size: 11.5px !important;
+      }
+    }
+
   </style>
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#060607">
@@ -1122,6 +1214,9 @@
           <span>·</span>
           <span id="headerSplitSummary">5D · AP</span>
         </div>
+        <button type="button" id="btnHeaderTimer" class="header-timer-btn" aria-label="مؤقت الراحة">
+          <span>⏱</span><span id="headerTimerText">90s</span>
+        </button>
         <button type="button" id="btnOpenAuth" class="user-pill">
           <span class="status-dot"></span>
           <span id="headerUserLabel">OMAR</span>
@@ -1129,6 +1224,20 @@
       </div>
     </div>
   </header>
+
+
+  <!-- iOS / Manual Install Guide Modal -->
+  <div id="iosInstallModal" class="modal-backdrop hidden">
+    <div class="surface-card modal-card">
+      <button type="button" id="btnCloseIosInstall" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">INSTALL AS NATIVE APP · iOS & ANDROID</p>
+        <h2 style="margin:0;font-size:19px;">ثبّت التطبيق على شاشتك الرئيسية</h2>
+      </div>
+      <div id="installGuideBody" style="display:flex;flex-direction:column;gap:10px;font-size:13px;line-height:1.65;color:var(--ink-secondary);margin-bottom:16px;"></div>
+      <button type="button" id="btnIosInstallOk" class="btn-primary" style="width:100%;">فهمت، تمام</button>
+    </div>
+  </div>
 
   <!-- Toast -->
   <div id="toast" class="toast">تم الحفظ</div>
@@ -1301,6 +1410,10 @@
         <span>حسابك والنسخة الاحتياطية<span class="drawer-item-sub">تسجيل الدخول وحفظ بياناتك محلياً</span></span>
         <span style="color:var(--accent-gold);">●</span>
       </button>
+      <button type="button" id="btnDrawerInstallApp" class="drawer-item" style="border-color:rgba(201,169,110,0.42);background:rgba(201,169,110,0.08);">
+        <span>تثبيت التطبيق على موبايلك<span id="drawerInstallSub" class="drawer-item-sub">يشتغل كأبلكيشن Full Screen أوفلاين (Android & iOS)</span></span>
+        <span style="color:var(--accent-gold);">⬇</span>
+      </button>
     </div>
   </aside>
 
@@ -1452,11 +1565,23 @@
         <svg id="iconSoundOn" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg>
         <svg id="iconSoundOff" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="hidden"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>
       </button>
+      <button type="button" id="btnCloseTimerHud" class="timer-close-btn" aria-label="إخفاء المؤقت">×</button>
     </div>
   </div>
 
   <!-- Main -->
   <main class="container">
+    <!-- Smart Native App Install Banner (auto-hides when installed) -->
+    <div id="installAppBanner" class="install-banner hidden no-print">
+      <div class="install-banner-text">
+        <p class="install-banner-title">ثبّت Anatomy Split كأبلكيشن على موبايلك</p>
+        <p id="installBannerSub" class="install-banner-sub">أيقونة مستقلة + فتح Full Screen + أوفلاين 100%</p>
+      </div>
+      <div class="install-banner-actions">
+        <button type="button" id="btnBannerInstall" class="btn-primary" style="padding:7px 14px;font-size:11.5px;">تثبيت الآن</button>
+        <button type="button" id="btnDismissInstall" aria-label="إغلاق" style="width:28px;height:28px;border-radius:50%;border:1px solid var(--border-hairline);color:var(--ink-secondary);font-size:14px;">×</button>
+      </div>
+    </div>
 
     <!-- ==================== VIEW 1: ANATOMY & SPLIT ENGINE ==================== -->
     <section id="view-anatomy" class="view-panel">
@@ -2912,7 +3037,12 @@
     }
     function updateTimerUI() {
       const m = Math.floor(timerState.remaining / 60), s = timerState.remaining % 60;
-      document.getElementById('timerDisplay').textContent = m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}s`;
+      const lbl = m > 0 ? `${m}:${String(s).padStart(2, '0')}` : `${s}s`;
+      document.getElementById('timerDisplay').textContent = lbl;
+      const hTxt = document.getElementById('headerTimerText');
+      const hBtn = document.getElementById('btnHeaderTimer');
+      if (hTxt) hTxt.textContent = lbl;
+      if (hBtn) hBtn.classList.toggle('is-running', timerState.running);
       document.getElementById('timerRing').style.strokeDashoffset = String(94.25 * (1 - (timerState.remaining / Math.max(1, timerState.total))));
       document.getElementById('btnToggleTimer').textContent = timerState.running ? 'إيقاف' : 'ابدأ';
     }
@@ -3361,6 +3491,7 @@
         } else if (act === 'open-auth') {
           document.getElementById('btnOpenAuth').click();
         } else if (act === 'start-timer') {
+          document.getElementById('restTimerHud')?.classList.add('mobile-open');
           document.getElementById('btnToggleTimer').click();
         }
         else if (act === 'open-share') {
@@ -4344,6 +4475,93 @@
       positionSlidingBar(document.getElementById('navSlidingBar'), document.querySelector('.nav-link.active'), document.getElementById('mainNav'));
       positionSlidingBar(document.getElementById('focusSlidingBar'), document.querySelector('.focus-tab.active'), document.getElementById('focusTabsWrap'));
     });
+
+    // =========================================================================
+    // 9. SMART NATIVE APP INSTALLER (ANDROID 1-TAP WEBAPK + iOS SAFARI GUIDE)
+    // =========================================================================
+    let deferredInstallPrompt = null;
+    const isStandaloneApp = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+    const isIosDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+    const installBanner = document.getElementById('installAppBanner');
+    const btnDrawerInstall = document.getElementById('btnDrawerInstallApp');
+
+    function showManualInstallGuide() {
+      const body = document.getElementById('installGuideBody');
+      if (isIosDevice) {
+        body.innerHTML = `
+          <div class="surface-elevated" style="padding:12px;"><strong style="color:var(--ink-primary);">1. افتح الرابط في متصفح Safari</strong><br>اضغط على زر المشاركة <strong>(Share ⬆)</strong> في أسفل الشاشة.</div>
+          <div class="surface-elevated" style="padding:12px;"><strong style="color:var(--ink-primary);">2. اختار Add to Home Screen</strong><br>اضغط <strong>إضافة إلى الشاشة الرئيسية</strong> ثم <strong>Add</strong> — هيظهرلك كأبلكيشن Full Screen أوفلاين.</div>`;
+      } else {
+        body.innerHTML = `
+          <div class="surface-elevated" style="padding:12px;"><strong style="color:var(--ink-primary);">1. افتح الرابط في متصفح Chrome</strong><br>اضغط على القائمة <strong>(⋮)</strong> أعلى يمين/يسار الشاشة.</div>
+          <div class="surface-elevated" style="padding:12px;"><strong style="color:var(--ink-primary);">2. اختار Install App (تثبيت التطبيق)</strong><br>هينزل كأبلكيشن أندرويد مستقل بأيقونته ويشتغل أوفلاين 100%.</div>`;
+      }
+      document.getElementById('iosInstallModal').classList.remove('hidden');
+    }
+
+    async function triggerAppInstall() {
+      if (isStandaloneApp) { showToast('التطبيق متثبّت بالفعل على جهازك'); return; }
+      if (deferredInstallPrompt) {
+        deferredInstallPrompt.prompt();
+        const choice = await deferredInstallPrompt.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          if (installBanner) installBanner.classList.add('hidden');
+          showToast('جاري تثبيت Anatomy Split كأبلكيشن...');
+        }
+        deferredInstallPrompt = null;
+      } else {
+        showManualInstallGuide();
+      }
+    }
+
+    if (isStandaloneApp) {
+      if (installBanner) installBanner.classList.add('hidden');
+      if (btnDrawerInstall) btnDrawerInstall.classList.add('hidden');
+    } else {
+      if (isIosDevice && !sessionStorage.getItem('as_dismiss_install')) {
+        if (installBanner) installBanner.classList.remove('hidden');
+      }
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (!sessionStorage.getItem('as_dismiss_install') && installBanner) {
+          installBanner.classList.remove('hidden');
+        }
+      });
+      window.addEventListener('appinstalled', () => {
+        deferredInstallPrompt = null;
+        if (installBanner) installBanner.classList.add('hidden');
+        if (btnDrawerInstall) btnDrawerInstall.classList.add('hidden');
+        showToast('تم تثبيت التطبيق بنجاح!');
+      });
+    }
+
+    document.getElementById('btnBannerInstall')?.addEventListener('click', triggerAppInstall);
+    document.getElementById('btnDrawerInstallApp')?.addEventListener('click', () => {
+      document.getElementById('btnCloseDrawer')?.click();
+      triggerAppInstall();
+    });
+    document.getElementById('btnDismissInstall')?.addEventListener('click', () => {
+      sessionStorage.setItem('as_dismiss_install', '1');
+      installBanner?.classList.add('hidden');
+    });
+    document.getElementById('btnCloseIosInstall')?.addEventListener('click', () => document.getElementById('iosInstallModal').classList.add('hidden'));
+    document.getElementById('btnIosInstallOk')?.addEventListener('click', () => document.getElementById('iosInstallModal').classList.add('hidden'));
+
+
+    // v12 Mobile On-Demand Rest Timer & Tap-Outside Hotspot Dismiss
+    document.getElementById('btnHeaderTimer')?.addEventListener('click', () => {
+      document.getElementById('restTimerHud')?.classList.toggle('mobile-open');
+    });
+    document.getElementById('btnCloseTimerHud')?.addEventListener('click', () => {
+      document.getElementById('restTimerHud')?.classList.remove('mobile-open');
+    });
+    document.getElementById('anatomyStage')?.addEventListener('click', (e) => {
+      if (!e.target.closest('.hotspot-btn')) {
+        document.querySelectorAll('#anatomyHotspotsLayer .hotspot-btn.active').forEach(b => b.classList.remove('active'));
+      }
+    });
+
   </script>
 
   <script>
