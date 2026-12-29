@@ -1,10 +1,11 @@
-const CACHE_NAME = 'anatomy-split-omar-v12';
+const CACHE_NAME = 'anatomy-split-omar-v14';
 const APP_SHELL = [
   './',
   './index.html',
   './manifest.json',
   './icon-192.png',
-  './icon-512.png'
+  './icon-512.png',
+  './apple-touch-icon.png'
 ];
 
 self.addEventListener('install', (event) => {
