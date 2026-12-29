@@ -571,6 +571,101 @@
     .fg-calf { animation: fgCalfRaise var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
     .fg-crunch { transform-origin: 162px 136px; animation: fgAbCrunch var(--rep-dur) cubic-bezier(0.45,0.05,0.55,0.95) infinite; }
     .fg-glow { animation: fgMuscleGlow var(--rep-dur) ease-in-out infinite; }
+
+    /* Smart Warm-up & Strength Progress Graph */
+    .warmup-chip {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 4px;
+      padding: 2px 8px; border-radius: 6px;
+      font-size: 10px; color: var(--accent-gold);
+      background: rgba(201,169,110,0.08); border: 1px dashed rgba(201,169,110,0.32);
+    }
+    .prog-btn {
+      display: inline-flex; align-items: center; gap: 3px;
+      padding: 4px 8px; border-radius: 999px;
+      font-size: 10.5px; font-weight: 600;
+      color: var(--ink-secondary); background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-hairline); cursor: pointer; transition: all 0.2s ease;
+    }
+    .prog-btn:hover { color: var(--ink-primary); border-color: rgba(201,169,110,0.5); }
+    .vol-zone-pill {
+      font-size: 9.5px; padding: 1px 6px; border-radius: 999px; margin-right: 6px;
+      border: 1px solid var(--border-hairline);
+    }
+    .vol-zone-opt { color: var(--emerald); background: rgba(52,211,153,0.09); border-color: rgba(52,211,153,0.3); }
+    .vol-zone-high { color: var(--accent-gold); background: rgba(201,169,110,0.1); border-color: rgba(201,169,110,0.35); }
+    .vol-zone-low { color: var(--ink-muted); background: rgba(255,255,255,0.03); }
+
+    /* Multi-Focus Weak Point Selector */
+    .multi-focus-bar {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 7px;
+      margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border-hairline);
+    }
+    .mf-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      color: var(--ink-secondary); background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border-hairline); cursor: pointer; transition: all 0.2s ease;
+    }
+    .mf-chip:hover { border-color: rgba(201,169,110,0.45); color: var(--ink-primary); }
+    .mf-chip.selected {
+      color: #09090b; background: var(--accent-gold); border-color: var(--accent-gold);
+    }
+    .mf-badge-count {
+      font-size: 10px; color: var(--accent-gold); margin-right: auto;
+    }
+
+    /* Slide-Out Side Menu (Quick Command Drawer) */
+    .menu-trigger-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 11px; border-radius: 999px;
+      font-size: 12px; font-weight: 600; color: var(--ink-primary);
+      background: rgba(255,255,255,0.04); border: 1px solid var(--border-hairline);
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .menu-trigger-btn:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .drawer-backdrop {
+      position: fixed; inset: 0; z-index: 90;
+      background: rgba(0,0,0,0.68); backdrop-filter: blur(6px);
+      opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .side-drawer {
+      position: fixed; top: 0; right: 0; bottom: 0; z-index: 95;
+      width: min(330px, 86vw);
+      background: rgba(11,11,14,0.97); border-left: 1px solid var(--border-hairline);
+      padding: 22px 18px; overflow-y: auto;
+      transform: translateX(102%); transition: transform 0.32s cubic-bezier(0.22,1,0.36,1);
+      display: flex; flex-direction: column; gap: 18px;
+    }
+    .side-drawer.open { transform: translateX(0); }
+    .drawer-group-title {
+      font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: var(--accent-gold); margin: 0 0 8px; padding-right: 4px;
+    }
+    .drawer-item {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 11px 13px; border-radius: 12px; text-align: right;
+      background: rgba(255,255,255,0.025); border: 1px solid var(--border-hairline);
+      color: var(--ink-primary); font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease; margin-bottom: 7px;
+    }
+    .drawer-item:hover { background: rgba(201,169,110,0.1); border-color: rgba(201,169,110,0.45); transform: translateX(-2px); }
+    .drawer-item-sub { display: block; font-size: 10.5px; font-weight: 400; color: var(--ink-muted); margin-top: 2px; }
+
+    /* Visual Barbell Sleeve in Plate Calculator */
+    .barbell-visual {
+      display: flex; align-items: center; justify-content: center;
+      height: 118px; padding: 10px; border-radius: 14px;
+      background: var(--bg-obsidian); border: 1px solid var(--border-hairline);
+      margin-bottom: 14px; overflow-x: auto;
+    }
+    .bar-shaft { width: 48px; height: 10px; background: linear-gradient(180deg, #9ca3af, #4b5563); border-radius: 2px; flex-shrink: 0; }
+    .bar-collar { width: 10px; height: 22px; background: #c9a96e; border-radius: 2px; flex-shrink: 0; }
+    .plate-disc {
+      border-radius: 4px; margin: 0 2px; display: inline-flex; align-items: center; justify-content: center;
+      font-family: monospace; font-size: 9px; font-weight: 700; flex-shrink: 0;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
   </style>
   <meta name="theme-color" content="#060607">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -585,10 +680,16 @@
   <!-- Header -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand" dir="ltr">
-        <span class="brand-dot"></span>
-        <span class="brand-name">OMAR ABDELBAKI</span>
-        <span class="brand-sub">· ANATOMY SPLIT</span>
+      <div style="display:flex;align-items:center;gap:10px;">
+        <button type="button" id="btnOpenDrawer" class="menu-trigger-btn" aria-label="فتح القائمة الجانبية">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          <span>القائمة</span>
+        </button>
+        <div class="brand" dir="ltr">
+          <span class="brand-dot"></span>
+          <span class="brand-name">OMAR ABDELBAKI</span>
+          <span class="brand-sub">· ANATOMY SPLIT</span>
+        </div>
       </div>
 
       <nav id="mainNav" class="nav-wrap" aria-label="التنقل الرئيسي">
@@ -691,6 +792,232 @@
     </div>
   </div>
 
+  <!-- Progressive Overload Strength History Modal -->
+  <div id="progressModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseProgress" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">PROGRESSIVE OVERLOAD · 1RM HISTORY</p>
+        <h2 id="progExTitle" class="font-latin" dir="ltr" style="margin:0;font-size:20px;text-align:right;">Incline Dumbbell Press</h2>
+      </div>
+
+      <div class="grid-3" style="gap:8px;margin-bottom:14px;">
+        <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);text-align:center;">
+          <p class="font-mono" style="margin:0;font-size:10px;color:var(--ink-muted);">BEST 1RM</p>
+          <p id="progBestRm" class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:16px;font-weight:700;color:var(--accent-gold);">—</p>
+        </div>
+        <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);text-align:center;">
+          <p class="font-mono" style="margin:0;font-size:10px;color:var(--ink-muted);">LAST LIFT</p>
+          <p id="progLastLift" class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:14px;font-weight:700;color:var(--ink-primary);">—</p>
+        </div>
+        <div style="padding:10px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);text-align:center;">
+          <p class="font-mono" style="margin:0;font-size:10px;color:var(--ink-muted);">SESSIONS</p>
+          <p id="progCount" class="font-mono" style="margin:4px 0 0;font-size:16px;font-weight:700;color:var(--emerald);">0</p>
+        </div>
+      </div>
+
+      <div style="padding:12px;border-radius:14px;background:var(--bg-obsidian);border:1px solid var(--border-hairline);margin-bottom:14px;">
+        <svg id="progChartSvg" viewBox="0 0 420 155" style="width:100%;height:155px;display:block;"></svg>
+      </div>
+
+      <div id="progHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:170px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Slide-Out Side Menu (Quick Command Drawer) -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="sideDrawer" class="side-drawer" aria-label="القائمة السريعة">
+    <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-hairline);">
+      <div>
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI</p>
+        <h3 style="margin:2px 0 0;font-size:16px;">القائمة والأدوات المتقدمة</h3>
+      </div>
+      <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;">×</button>
+    </div>
+
+    <div>
+      <p class="drawer-group-title">التمرين والأداء · TRAINING</p>
+      <button type="button" data-drawer-action="view-anatomy" class="drawer-item">
+        <span>التشريح والجداول<span class="drawer-item-sub">اختيار 1–3 نقاط ضعف + 45+ جدول</span></span>
+        <span style="color:var(--accent-gold);">←</span>
+      </button>
+      <button type="button" data-drawer-action="toggle-env" class="drawer-item">
+        <span>تبديل جيم / البيت<span id="drawerEnvSub" class="drawer-item-sub">الوضع الحالي: الجيم</span></span>
+        <span style="color:var(--accent-gold);">⇄</span>
+      </button>
+      <button type="button" data-drawer-action="open-plates" class="drawer-item">
+        <span>حاسبة أقراص البار<span class="drawer-item-sub">اعرف تحط كام طارة على كل جنب</span></span>
+        <span style="color:var(--accent-gold);">◎</span>
+      </button>
+      <button type="button" data-drawer-action="start-timer" class="drawer-item">
+        <span>تشغيل مؤقت الراحة<span class="drawer-item-sub">عدّ تنازلي بالصوت بين المجموعات</span></span>
+        <span style="color:var(--accent-gold);">⏱</span>
+      </button>
+      <button type="button" data-drawer-action="open-readiness" class="drawer-item">
+        <span>فحص الجاهزية والاستشفاء<span id="drawerReadinessSub" class="drawer-item-sub">Whoop-Style Readiness + Deload</span></span>
+        <span style="color:var(--emerald);">✦</span>
+      </button>
+      <button type="button" data-drawer-action="open-share" class="drawer-item">
+        <span>بطاقة مشاركة التمرينة (PNG)<span class="drawer-item-sub">تصميم ستوري جاهز للحفظ والمشاركة</span></span>
+        <span style="color:var(--accent-gold);">↗</span>
+      </button>
+    </div>
+
+    <div>
+      <p class="drawer-group-title">التغذية والقياسات · NUTRITION & BODY</p>
+      <button type="button" data-drawer-action="view-calories" class="drawer-item">
+        <span>حاسبة السعرات والوزن<span class="drawer-item-sub">31 أكلة مصرية + رادار ثبات الوزن</span></span>
+        <span style="color:var(--accent-gold);">←</span>
+      </button>
+      <button type="button" data-drawer-action="view-scanner" class="drawer-item">
+        <span>كاميرا السعرات بالـ AI<span class="drawer-item-sub">تحليل الصور + معايرة الجرامات والزيت</span></span>
+        <span style="color:var(--accent-gold);">←</span>
+      </button>
+      <button type="button" data-drawer-action="open-bf" class="drawer-item">
+        <span>حاسبة نسبة الدهون<span class="drawer-item-sub">US Navy Body Fat % + الكتلة العضلية</span></span>
+        <span style="color:var(--accent-gold);">%</span>
+      </button>
+      <button type="button" data-drawer-action="open-mealgen" class="drawer-item">
+        <span>مولّد يوم وجبات مصري كامل<span class="drawer-item-sub">4 وجبات متظبطة أوتوماتيك على سعراتك</span></span>
+        <span style="color:var(--accent-gold);">★</span>
+      </button>
+      <button type="button" data-drawer-action="open-auth" class="drawer-item">
+        <span>حسابك والنسخة الاحتياطية<span class="drawer-item-sub">تسجيل الدخول وحفظ بياناتك محلياً</span></span>
+        <span style="color:var(--accent-gold);">●</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Barbell Plate Calculator Modal -->
+  <div id="plateModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnClosePlates" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">BARBELL PLATE CALCULATOR · OFFLINE</p>
+        <h2 style="margin:0;font-size:20px;">حاسبة أقراص البار</h2>
+      </div>
+
+      <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+        <div>
+          <label for="plateTargetInput" class="field-label">الوزن المطلوب (kg)</label>
+          <input id="plateTargetInput" type="number" step="2.5" min="20" max="350" value="85" dir="ltr" class="field-input font-mono">
+        </div>
+        <div>
+          <label for="plateBarSelect" class="field-label">وزن البار</label>
+          <select id="plateBarSelect" class="field-input">
+            <option value="20" selected>20 kg (أوليمبي قياسي)</option>
+            <option value="15">15 kg (سميث / متوسط)</option>
+            <option value="10">10 kg (بار زجزاج EZ)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;" dir="ltr">
+        <button type="button" data-plate-preset="60" class="seg-btn" style="height:28px;padding:0 12px;font-size:11px;">60kg</button>
+        <button type="button" data-plate-preset="80" class="seg-btn" style="height:28px;padding:0 12px;font-size:11px;">80kg</button>
+        <button type="button" data-plate-preset="100" class="seg-btn" style="height:28px;padding:0 12px;font-size:11px;">100kg</button>
+        <button type="button" data-plate-preset="120" class="seg-btn" style="height:28px;padding:0 12px;font-size:11px;">120kg</button>
+      </div>
+
+      <div id="barbellVisual" class="barbell-visual" dir="ltr"></div>
+      <div id="plateBreakdown" style="padding:12px;border-radius:12px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);font-size:13px;line-height:1.7;"></div>
+    </div>
+  </div>
+
+  <!-- US Navy Body Fat % Calculator Modal -->
+  <div id="bfModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseBf" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">US NAVY METHOD · BODY COMPOSITION</p>
+        <h2 style="margin:0;font-size:20px;">حاسبة نسبة الدهون والكتلة العضلية</h2>
+      </div>
+
+      <div class="grid-2" style="gap:10px;margin-bottom:12px;">
+        <div>
+          <label for="bfWaist" class="field-label">محيط الوسط عند السرة (سم)</label>
+          <input id="bfWaist" type="number" step="0.5" min="50" max="170" value="94" dir="ltr" class="field-input font-mono">
+        </div>
+        <div>
+          <label for="bfNeck" class="field-label">محيط الرقبة (سم)</label>
+          <input id="bfNeck" type="number" step="0.5" min="25" max="65" value="39" dir="ltr" class="field-input font-mono">
+        </div>
+      </div>
+
+      <div id="bfResultBox" style="padding:14px;border-radius:14px;background:var(--bg-obsidian);border:1px solid rgba(201,169,110,0.35);margin-bottom:12px;"></div>
+      <p style="margin:0;font-size:11px;color:var(--ink-muted);line-height:1.6;">تستخدم معادلة البحرية الأمريكية مع طولك ووزنك المسجلين في قسم السعرات لتقدير نسبة الدهون والوزن المستهدف للتنشيف.</p>
+    </div>
+  </div>
+
+  <!-- Shareable Workout Summary Card Modal (Whoop / Hevy Style PNG) -->
+  <div id="shareCardModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseShareCard" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">STORY EXPORT · 1080×1350 PNG</p>
+        <h2 style="margin:0;font-size:20px;">بطاقة إنجاز التمرينة</h2>
+      </div>
+      <div style="border-radius:14px;overflow:hidden;border:1px solid rgba(201,169,110,0.35);background:#060607;margin-bottom:14px;">
+        <canvas id="shareCardCanvas" width="1080" height="1350" style="width:100%;height:auto;display:block;"></canvas>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button type="button" id="btnDownloadSharePng" class="btn-primary" style="flex:1;justify-content:center;">حفظ البطاقة كصورة PNG</button>
+        <button type="button" id="btnCloseShareCard2" class="btn-outline" style="padding:0 16px;">إغلاق</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pre-Workout Readiness & Deload Check-In Modal (Whoop / RP Style) -->
+  <div id="readinessModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseReadiness" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">RECOVERY & READINESS · STREAK</p>
+        <h2 style="margin:0;font-size:20px;">فحص الجاهزية قبل التمرين</h2>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-bottom:14px;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>ساعات النوم أمس</span><strong id="rdSleepVal" class="font-mono" style="color:var(--accent-gold);">7.5 h</strong></div>
+          <input id="rdSleep" type="range" min="4" max="10" step="0.5" value="7.5" style="width:100%;accent-color:#c9a96e;">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>مستوى الطاقة والتركيز (1–10)</span><strong id="rdEnergyVal" class="font-mono" style="color:var(--accent-gold);">8 / 10</strong></div>
+          <input id="rdEnergy" type="range" min="1" max="10" step="1" value="8" style="width:100%;accent-color:#c9a96e;">
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:4px;"><span>إجهاد العضلات / الوجع (1 خفيف — 10 شديد)</span><strong id="rdSoreVal" class="font-mono" style="color:var(--accent-gold);">3 / 10</strong></div>
+          <input id="rdSore" type="range" min="1" max="10" step="1" value="3" style="width:100%;accent-color:#c9a96e;">
+        </div>
+      </div>
+
+      <div id="rdResultBox" style="padding:14px;border-radius:14px;background:var(--bg-obsidian);border:1px solid rgba(201,169,110,0.35);margin-bottom:12px;"></div>
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink-secondary);padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);">
+        <span>سلسلة التزامك (Workout Streak):</span>
+        <strong id="rdStreakVal" class="font-mono" style="color:var(--emerald);">1 يوم</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- 1-Click Auto Egyptian Meal Plan Generator Modal -->
+  <div id="mealGenModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseMealGen" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
+      <div style="margin-bottom:14px;padding-left:34px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">AUTO EGYPTIAN MEAL PLANNER · EXACT MACROS</p>
+        <h2 style="margin:0;font-size:20px;">يوم أكل مصري متظبط على سعراتك</h2>
+      </div>
+
+      <div id="mealGenSummary" style="padding:10px 12px;border-radius:12px;background:var(--bg-obsidian);border:1px solid rgba(201,169,110,0.32);margin-bottom:12px;font-size:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;"></div>
+      <div id="mealGenList" style="display:flex;flex-direction:column;gap:8px;margin-bottom:14px;max-height:300px;overflow-y:auto;"></div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="btnApplyMealPlan" class="btn-primary" style="flex:1;justify-content:center;font-size:12.5px;">أضف اليوم بالكامل لسجلي</button>
+        <button type="button" id="btnShuffleMealPlan" class="btn-outline" style="padding:0 14px;font-size:12px;">خطة تانية ↻</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Rest Timer HUD -->
   <div id="restTimerHud" class="rest-hud no-print">
     <div style="position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
@@ -768,6 +1095,15 @@
               <button type="button" data-focus="shoulders" class="focus-tab">Shoulders</button>
               <span id="focusSlidingBar" class="focus-sliding-bar"></span>
             </div>
+            <div class="multi-focus-bar" id="multiFocusBar">
+              <span style="font-size:11px;color:var(--ink-muted);">نقاط ضعفك (اختار 1 إلى 3):</span>
+              <button type="button" data-mf="chest" class="mf-chip selected">صدر ✓</button>
+              <button type="button" data-mf="back" class="mf-chip">ظهر</button>
+              <button type="button" data-mf="arms" class="mf-chip">ذراعين</button>
+              <button type="button" data-mf="legs" class="mf-chip">أرجل</button>
+              <button type="button" data-mf="shoulders" class="mf-chip">أكتاف</button>
+              <span id="mfCountBadge" class="mf-badge-count font-mono" dir="ltr">1 / 3 ACTIVE</span>
+            </div>
           </div>
 
           <div id="focusCopyBox" class="copy-transition reveal-2">
@@ -813,6 +1149,17 @@
 
             <div>
               <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <span class="field-label" style="margin:0;">مكان التمرين (Gym / Home)</span>
+                <span id="envBadgeText" class="font-mono" dir="ltr" style="font-size:10px;color:var(--accent-gold);">GYM EQUIPMENT</span>
+              </div>
+              <div class="grid-2" id="envSelector">
+                <button type="button" data-env="gym" class="env-btn seg-btn active">جيم · Gym</button>
+                <button type="button" data-env="home" class="env-btn seg-btn">البيت · Home (وزن جسم / دمبلز)</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
                 <span class="field-label" style="margin:0;">نظام التوزيع (Split System)</span>
                 <span class="font-mono" dir="ltr" style="font-size:11px;color:var(--accent-gold);">45+ PRO COMBINATIONS</span>
               </div>
@@ -823,6 +1170,7 @@
               <button type="button" id="btnScrollToPlan" class="btn-primary">اعرض الجدول المفصّل</button>
               <button type="button" id="btnCopyPlan" class="btn-outline">نسخ الجدول</button>
               <button type="button" id="btnPrintPlan" class="btn-outline btn-muted">طباعة / PDF</button>
+              <button type="button" id="btnOpenShareCard" class="btn-outline" style="border-color:rgba(201,169,110,0.45);color:var(--accent-gold);">بطاقة التمرين (Story PNG)</button>
             </div>
           </div>
         </div>
@@ -1425,6 +1773,30 @@
       abs: { name: 'Rope Cable Crunch', muscle: 'بطن (Abs)', group: 'core', reps: '10–15', alts: ['Hanging Leg Raise', 'Decline Weighted Crunch'] }
     };
 
+    const EX_BANK_HOME = {
+      chest_incline: { name: 'Decline Push-Ups (Feet Elevated)', muscle: 'صدر علوي (بيت)', group: 'chest', reps: '10–15', alts: ['Incline DB Floor Press', 'Archer Push-Ups'] },
+      chest_flat: { name: 'Tempo / Weighted Push-Ups', muscle: 'صدر أوسط (بيت)', group: 'chest', reps: '10–15', alts: ['Dumbbell Floor Press', 'Chair Chest Dips'] },
+      chest_fly: { name: 'Dumbbell Floor Fly', muscle: 'صدر داخلي (بيت)', group: 'chest', reps: '12–15', alts: ['Towel Sliding Fly', 'Wide-Grip Push-Ups'] },
+      back_lat_v: { name: 'Doorframe Pull-Ups', muscle: 'مجنص (بيت)', group: 'back', reps: '6–12', alts: ['Dumbbell Pullover', 'Towel Isometric Pull'] },
+      back_lat_h: { name: 'Single-Arm Dumbbell Row', muscle: 'مجنص سفلي (بيت)', group: 'back', reps: '10–12', alts: ['Backpack Bent-Over Row', 'Table Inverted Row'] },
+      back_upper: { name: 'Wide-Elbow Dumbbell Row', muscle: 'ظهر علوي (بيت)', group: 'back', reps: '10–14', alts: ['Prone Superman Row', 'Towel Face Pull'] },
+      shoulder_press: { name: 'Pike Push-Ups', muscle: 'كتف أمامي وجانبي (بيت)', group: 'shoulders', reps: '8–12', alts: ['Seated DB Shoulder Press', 'Elevated Pike Push-Ups'] },
+      rear_delt: { name: 'Bent-Over DB Rear Delt Fly', muscle: 'كتف خلفي (بيت)', group: 'shoulders', reps: '12–16', alts: ['Prone Y-T-W Raises', 'Backpack Rear Fly'] },
+      side_delt: { name: 'Dumbbell Lateral Raise', muscle: 'كتف جانبي (بيت)', group: 'shoulders', reps: '12–16', alts: ['Lean-Away Lateral Raise', 'Water-Bottle Lateral Raise'] },
+      biceps_inc: { name: 'Dumbbell Supinated Curl', muscle: 'بايسيبس (بيت)', group: 'arms', reps: '10–14', alts: ['Backpack Bicep Curl', 'Chin-Up Negatives'] },
+      biceps_ham: { name: 'Hammer Dumbbell Curl', muscle: 'براكياليس وسواعد (بيت)', group: 'arms', reps: '10–14', alts: ['Towel-Grip Backpack Curl', 'Cross-Body Hammer Curl'] },
+      triceps_oh: { name: 'Overhead DB Triceps Extension', muscle: 'ترايسيبس (بيت)', group: 'arms', reps: '10–14', alts: ['Diamond Push-Ups', 'Bodyweight Skull Crushers'] },
+      triceps_pd: { name: 'Bench / Chair Triceps Dips', muscle: 'ترايسيبس جانبي (بيت)', group: 'arms', reps: '10–15', alts: ['Close-Grip Push-Ups', 'DB Triceps Kickback'] },
+      forearms: { name: 'Dumbbell Wrist Curl', muscle: 'سواعد (بيت)', group: 'arms', reps: '15–20', alts: ['Towel Squeeze Hold', 'Reverse DB Wrist Curl'] },
+      quads_comp: { name: 'Bulgarian Split Squat', muscle: 'أماميات (بيت)', group: 'legs', reps: '8–12', alts: ['Goblet Squat (DB/Backpack)', 'Tempo Bodyweight Squat'] },
+      quads_iso: { name: 'Reverse Nordic Curl', muscle: 'أماميات عزل (بيت)', group: 'legs', reps: '8–12', alts: ['Weighted Wall Sit (45s)', 'Chair Step-Ups'] },
+      hams_hinge: { name: 'Single-Leg Dumbbell RDL', muscle: 'خلفيات وقطنية (بيت)', group: 'legs', reps: '8–12', alts: ['Backpack Good Mornings', 'Glute Bridge March'] },
+      hams_curl: { name: 'Towel Sliding Leg Curl', muscle: 'خلفيات (بيت)', group: 'legs', reps: '10–14', alts: ['Elevated Single-Leg Bridge', 'Hamstring Walkouts'] },
+      calves: { name: 'Single-Leg Stair Calf Raise', muscle: 'سمانة (بيت)', group: 'legs', reps: '12–16', alts: ['Standing DB Calf Raise', 'Seated Weighted Calf Raise'] },
+      adductors: { name: 'Copenhagen Side Plank', muscle: 'عضلة ضامة (بيت)', group: 'legs', reps: '25–40s', alts: ['Sumo Goblet Squat', 'Side-Lying Adductor Lift'] },
+      abs: { name: 'Hollow Body Crunch / Hold', muscle: 'بطن (بيت)', group: 'core', reps: '12–20', alts: ['Lying Leg Raises', 'Dead Bug Core Control'] }
+    };
+
     const FOOD_DB = [
       { id: 'chicken_breast', name: 'صدور فراخ مشوية / مسلوقة', unitLabel: '150g (قطعة)', defaultG: 150, cal: 165, p: 31, c: 0, f: 3.6 },
       { id: 'chicken_thigh', name: 'وراك فراخ مشوية بدون جلد', unitLabel: '150g', defaultG: 150, cal: 195, p: 25, c: 0, f: 10 },
@@ -1468,13 +1840,16 @@
     const state = {
       view: 'anatomy',
       focus: safeStorage.get('as_focus', 'chest'),
+      focuses: safeStorage.get('as_focuses', ['chest']),
       days: safeStorage.get('as_days', 5),
       split: safeStorage.get('as_split', 'ap'),
       style: safeStorage.get('as_style', 'hit'),
       activeDayIdx: 0, zoomed: false, showHotspots: true,
       completedSets: safeStorage.get('as_completed', {}),
       swappedExercises: safeStorage.get('as_swaps', {}),
+      env: safeStorage.get('as_env', 'gym'),
       liftLogs: safeStorage.get('as_liftLogs', {}),
+      liftHistory: safeStorage.get('as_liftHistory', {}),
       gender: safeStorage.get('as_gender', 'male'),
       weight: safeStorage.get('as_weight', 92),
       height: safeStorage.get('as_height', 170),
@@ -1539,11 +1914,28 @@
       } else if (ln.includes('shoulders & arms')) {
         keys = ['side_delt', 'shoulder_press', 'rear_delt', 'biceps_inc', 'triceps_oh', 'biceps_ham', 'forearms'];
       } else if (ln.includes('weak-point')) {
-        if (focus === 'chest') keys = ['chest_incline', 'chest_flat', 'chest_fly', 'side_delt', 'triceps_oh', 'abs'];
-        if (focus === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'rear_delt', 'biceps_ham', 'forearms'];
-        if (focus === 'arms') keys = ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'side_delt', 'forearms'];
-        if (focus === 'legs') keys = ['quads_comp', 'hams_hinge', 'quads_iso', 'hams_curl', 'adductors', 'calves'];
-        if (focus === 'shoulders') keys = ['side_delt', 'shoulder_press', 'rear_delt', 'back_upper', 'triceps_oh', 'abs'];
+        const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [focus];
+        const weakPools = {
+          chest: ['chest_incline', 'chest_fly', 'chest_flat'],
+          back: ['back_lat_v', 'back_lat_h', 'back_upper'],
+          arms: ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd'],
+          legs: ['quads_comp', 'hams_curl', 'calves'],
+          shoulders: ['side_delt', 'rear_delt', 'shoulder_press']
+        };
+        if (activeFocuses.length === 1) {
+          const f1 = activeFocuses[0];
+          if (f1 === 'chest') keys = ['chest_incline', 'chest_flat', 'chest_fly', 'side_delt', 'triceps_oh', 'abs'];
+          if (f1 === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'rear_delt', 'biceps_ham', 'forearms'];
+          if (f1 === 'arms') keys = ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'side_delt', 'forearms'];
+          if (f1 === 'legs') keys = ['quads_comp', 'hams_hinge', 'quads_iso', 'hams_curl', 'adductors', 'calves'];
+          if (f1 === 'shoulders') keys = ['side_delt', 'shoulder_press', 'rear_delt', 'back_upper', 'triceps_oh', 'abs'];
+        } else {
+          // Combine top priority exercises from ALL selected weak points (e.g. Chest + Arms!)
+          const perGroup = activeFocuses.length === 2 ? 3 : 2;
+          keys = [];
+          activeFocuses.forEach(fg => { (weakPools[fg] || []).slice(0, perGroup).forEach(k => { if (!keys.includes(k)) keys.push(k); }); });
+          if (keys.length < 6) keys.push('abs');
+        }
       } else {
         keys = ['chest_incline', 'back_lat_v', 'quads_comp', 'hams_curl', 'side_delt', 'biceps_inc', 'triceps_oh'];
         if (focus === 'back') keys.unshift('back_lat_h');
@@ -1552,10 +1944,12 @@
         if (focus === 'shoulders') keys.unshift('shoulder_press', 'rear_delt');
       }
 
+      const activeBank = state.env === 'home' ? EX_BANK_HOME : EX_BANK;
       return keys.map((key, idx) => {
-        const ex = EX_BANK[key];
-        const isPriority = ex.group === focus;
-        return { uid: `${dayName}_${key}_${idx}`, key, baseName: ex.name, alts: ex.alts, muscle: ex.muscle, group: ex.group, sets: isPriority ? setsBase + 1 : setsBase, reps: ex.reps, rir: isPriority ? '0–1' : rirBase, isPriority };
+        const ex = activeBank[key];
+        const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [focus];
+        const isPriority = activeFocuses.includes(ex.group);
+        return { uid: `${state.env}_${dayName}_${key}_${idx}`, key, baseName: ex.name, alts: ex.alts, muscle: ex.muscle, group: ex.group, sets: isPriority ? setsBase + 1 : setsBase, reps: ex.reps, rir: isPriority ? '0–1' : rirBase, isPriority };
       });
     }
 
@@ -1635,6 +2029,9 @@
 
       document.querySelectorAll('.day-btn').forEach(b => b.classList.toggle('active', Number(b.dataset.days) === state.days));
       document.querySelectorAll('.style-btn').forEach(b => b.classList.toggle('active', b.dataset.style === state.style));
+      document.querySelectorAll('.env-btn').forEach(b => b.classList.toggle('active', b.dataset.env === state.env));
+      const envBadge = document.getElementById('envBadgeText');
+      if (envBadge) envBadge.textContent = state.env === 'home' ? 'HOME · BODYWEIGHT & DB' : 'GYM EQUIPMENT';
 
       const splitContainer = document.getElementById('splitSelector');
       splitContainer.innerHTML = '';
@@ -1660,8 +2057,20 @@
       const daysList = splitDef.schedule[state.days] || [];
       if (state.activeDayIdx >= daysList.length) state.activeDayIdx = 0;
 
-      document.getElementById('planMetaTag').textContent = `${splitDef.name.toUpperCase()} · ${state.days} DAYS · ${state.focus.toUpperCase()} PRIORITY`;
-      document.getElementById('planTitle').textContent = `جدول ${splitDef.name} — تركيز ${meta.arLabel}`;
+      const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [state.focus];
+      document.getElementById('planMetaTag').textContent = `${splitDef.name.toUpperCase()} · ${state.days} DAYS · ${state.env === 'home' ? 'HOME' : 'GYM'} · ${activeFocuses.map(x => x.toUpperCase()).join(' + ')}`;
+      const focusArNames = activeFocuses.map(f => (FOCUS_META[f] ? FOCUS_META[f].arLabel : f)).join(' + ');
+      document.getElementById('planTitle').textContent = `جدول ${splitDef.name} — تركيز ${focusArNames}`;
+      document.querySelectorAll('.mf-chip').forEach(ch => {
+        const isSel = activeFocuses.includes(ch.dataset.mf);
+        ch.classList.toggle('selected', isSel);
+        const baseLbl = FOCUS_META[ch.dataset.mf] ? FOCUS_META[ch.dataset.mf].arLabel : ch.dataset.mf;
+        ch.textContent = isSel ? `${baseLbl} ✓` : baseLbl;
+      });
+      const mfBadge = document.getElementById('mfCountBadge');
+      if (mfBadge) mfBadge.textContent = `${activeFocuses.length} / 3 ACTIVE`;
+      const drawerEnvSub = document.getElementById('drawerEnvSub');
+      if (drawerEnvSub) drawerEnvSub.textContent = state.env === 'home' ? 'الوضع الحالي: البيت (Home)' : 'الوضع الحالي: الجيم (Gym)';
       document.getElementById('planDuration').textContent = state.style === 'hit' ? '45–55 دقيقة' : '60–75 دقيقة';
       document.getElementById('planRest').textContent = state.style === 'hit' ? '2.5–3 د مركب · 90 ث عزل' : '2 د مركب · 60 ث عزل';
       document.getElementById('coachTipText').textContent = meta.tip;
@@ -1694,9 +2103,19 @@
         if (isDone) doneCount++;
 
         const prev = state.liftLogs[curName] || null;
-        const prevHtml = prev
+        let warmupHtml = '';
+        if (rowIdx < 2) {
+          if (prev && prev.w >= 10) {
+            const w50 = Math.max(2.5, Math.round((prev.w * 0.5) / 2.5) * 2.5);
+            const w75 = Math.max(5, Math.round((prev.w * 0.75) / 2.5) * 2.5);
+            warmupHtml = `<div class="warmup-chip" dir="rtl"><span>تسخين ذكي:</span><span class="font-mono" dir="ltr">${w50}kg×8 → ${w75}kg×4</span></div>`;
+          } else {
+            warmupHtml = `<div class="warmup-chip" dir="rtl"><span>تسخين ذكي:</span><span class="font-mono" dir="ltr">50%×8 → 75%×4</span></div>`;
+          }
+        }
+        const prevHtml = (prev
           ? `<p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--ink-secondary);">LAST: <strong style="color:var(--ink-primary);">${prev.w}kg × ${prev.r}</strong> · 1RM <strong style="color:var(--accent-gold);">${prev.rm}kg</strong>${prev.isPr ? ' <span style="color:var(--emerald);">★ PR</span>' : ''}</p>`
-          : `<p style="margin:3px 0 0;font-size:11px;color:var(--ink-muted);">${ex.muscle} · ${ex.reps} عدات</p>`;
+          : `<p style="margin:3px 0 0;font-size:11px;color:var(--ink-muted);">${ex.muscle} · ${ex.reps} عدات</p>`) + warmupHtml;
 
         const tr = document.createElement('tr');
         tr.className = `ex-row${isDone ? ' done' : ''}`;
@@ -1707,7 +2126,7 @@
           <td class="font-mono" style="text-align:center;font-size:12px;">${ex.sets}</td>
           <td class="font-mono" dir="ltr" style="text-align:center;font-size:12px;color:var(--accent-gold);">${ex.rir}</td>
           <td class="no-print" style="text-align:center;"><div style="display:inline-flex;align-items:center;gap:4px;" dir="ltr"><input type="number" step="0.5" min="1" max="500" placeholder="kg" value="${prev ? prev.w : ''}" data-log-w="${ex.uid}" class="mini-input" aria-label="الوزن"><span style="color:var(--ink-muted);font-size:10px;">×</span><input type="number" step="1" min="1" max="50" placeholder="reps" value="${prev ? prev.r : ''}" data-log-r="${ex.uid}" class="mini-input" style="width:44px;" aria-label="العدات"><button type="button" data-save-lift="${ex.uid}" data-lift-name="${curName}" class="mini-save-btn">حفظ</button></div></td>
-          <td class="no-print" style="text-align:left;"><div style="display:inline-flex;align-items:center;gap:8px;"><button type="button" data-form-key="${ex.key}" data-form-name="${curName}" data-form-muscle="${ex.muscle}" class="form-btn" title="عرض شكل التمرين وطريقة الأداء"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>الأداء</button><button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">تبديل</button></div></td>
+          <td class="no-print" style="text-align:left;"><div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"><button type="button" data-form-key="${ex.key}" data-form-name="${curName}" data-form-muscle="${ex.muscle}" class="form-btn" title="عرض شكل التمرين وطريقة الأداء"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>الأداء</button><button type="button" data-prog-name="${curName}" class="prog-btn" title="تطور أوزانك في التمرين">تطور</button><button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">تبديل</button></div></td>
         `;
         tbody.appendChild(tr);
       });
@@ -1734,11 +2153,20 @@
         const old = state.liftLogs[name];
         const isPr = old ? rm > old.rm : false;
         state.liftLogs[name] = { w, r, rm, isPr };
+        if (!state.liftHistory[name]) state.liftHistory[name] = [];
+        const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short' });
+        state.liftHistory[name].push({ date: todayStr, w, r, rm });
+        if (state.liftHistory[name].length > 24) state.liftHistory[name] = state.liftHistory[name].slice(-24);
         state.completedSets[uid] = true;
         safeStorage.set('as_liftLogs', state.liftLogs);
+        safeStorage.set('as_liftHistory', state.liftHistory);
         safeStorage.set('as_completed', state.completedSets);
         renderAnatomyView(false);
         showToast(isPr ? `رقم قياسي جديد! 1RM = ${rm}kg` : `تم الحفظ · 1RM التقديري ${rm}kg`);
+      }));
+
+      tbody.querySelectorAll('[data-prog-name]').forEach(b => b.addEventListener('click', () => {
+        openProgressModal(b.dataset.progName);
       }));
 
       tbody.querySelectorAll('[data-swap]').forEach(b => b.addEventListener('click', () => {
@@ -1758,7 +2186,9 @@
         const isF = grp === state.focus;
         const pct = Math.min(100, Math.round((total / maxSets) * 100));
         const div = document.createElement('div');
-        div.innerHTML = `<div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px;"><span style="color:${isF ? 'var(--ink-primary)' : 'var(--ink-secondary)'};font-weight:${isF ? '700' : '400'};">${volLabels[grp]}${isF ? ' · أولوية' : ''}</span><span class="font-mono" dir="ltr" style="color:${isF ? 'var(--accent-gold)' : 'var(--ink-primary)'};">${total} sets</span></div><div class="bar-track"><div class="bar-fill ${isF ? 'bar-gold' : 'bar-muted'}" style="width:${pct}%;"></div></div>`;
+        const zCls = total > 18 ? 'vol-zone-high' : (total >= 8 ? 'vol-zone-opt' : 'vol-zone-low');
+        const zLbl = total > 18 ? 'تركيز عالي ★' : (total >= 8 ? 'مثالي ✓' : 'صيانة');
+        div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;"><span style="color:${isF ? 'var(--ink-primary)' : 'var(--ink-secondary)'};font-weight:${isF ? '700' : '400'};">${volLabels[grp]}<span class="vol-zone-pill ${zCls}">${zLbl}</span></span><span class="font-mono" dir="ltr" style="color:${isF ? 'var(--accent-gold)' : 'var(--ink-primary)'};">${total} sets/wk</span></div><div class="bar-track"><div class="bar-fill ${isF ? 'bar-gold' : 'bar-muted'}" style="width:${pct}%;"></div></div>`;
         volEl.appendChild(div);
       });
     }
@@ -2233,6 +2663,503 @@
     document.getElementById('btnToggleHotspots').addEventListener('click', () => { state.showHotspots = !state.showHotspots; renderAnatomyView(false); });
     document.querySelectorAll('.day-btn').forEach(b => b.addEventListener('click', () => { state.days = Number(b.dataset.days); state.activeDayIdx = 0; safeStorage.set('as_days', state.days); renderAnatomyView(false); }));
     document.querySelectorAll('.style-btn').forEach(b => b.addEventListener('click', () => { state.style = b.dataset.style; safeStorage.set('as_style', state.style); renderAnatomyView(false); }));
+    document.querySelectorAll('.env-btn').forEach(b => b.addEventListener('click', () => {
+      state.env = b.dataset.env;
+      safeStorage.set('as_env', state.env);
+      renderAnatomyView(false);
+      showToast(state.env === 'home' ? 'تم التبديل لوضع التمرين في البيت' : 'تم التبديل لوضع الجيم');
+    }));
+
+    function openProgressModal(exName) {
+      document.getElementById('progExTitle').textContent = exName;
+      let hist = (state.liftHistory && state.liftHistory[exName]) ? state.liftHistory[exName] : [];
+      if (!hist.length && state.liftLogs[exName]) {
+        const l = state.liftLogs[exName];
+        hist = [{ date: 'آخر جلسة', w: l.w, r: l.r, rm: l.rm }];
+      }
+      const best = hist.length ? Math.max(...hist.map(h => h.rm)) : null;
+      const last = hist.length ? hist[hist.length - 1] : null;
+      document.getElementById('progBestRm').textContent = best ? `${best} kg` : '—';
+      document.getElementById('progLastLift').textContent = last ? `${last.w}×${last.r}` : '—';
+      document.getElementById('progCount').textContent = String(hist.length);
+
+      const svg = document.getElementById('progChartSvg');
+      if (!hist.length) {
+        svg.innerHTML = `<text x="210" y="82" text-anchor="middle" fill="#88857f" font-size="13" font-family="sans-serif">سجّل وزنك وعداتك في التمرين ده عشان يبدأ رسم التطور</text>`;
+      } else {
+        const vals = hist.map(h => h.rm);
+        const minV = Math.min(...vals) * 0.92;
+        const maxV = Math.max(...vals) * 1.06 + 1;
+        const padX = 36, padY = 22, cw = 420 - padX * 2, ch = 155 - padY * 2;
+        const pts = hist.map((h, i) => {
+          const x = hist.length === 1 ? 210 : padX + (i / (hist.length - 1)) * cw;
+          const y = padY + ch - ((h.rm - minV) / (maxV - minV)) * ch;
+          return { x, y, h };
+        });
+        const poly = pts.map(p => `${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+        let grid = '';
+        for (let g = 0; g <= 2; g++) {
+          const gy = padY + (g / 2) * ch;
+          grid += `<line x1="${padX}" y1="${gy}" x2="${420-padX}" y2="${gy}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>`;
+        }
+        const dots = pts.map(p => `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4.5" fill="#f4f1ea" stroke="#c9a96e" stroke-width="2"/><text x="${p.x.toFixed(1)}" y="${(p.y - 9).toFixed(1)}" text-anchor="middle" fill="#c9a96e" font-size="9.5" font-family="monospace">${p.h.rm}</text>`).join('');
+        svg.innerHTML = grid + (pts.length > 1 ? `<polyline fill="none" stroke="#c9a96e" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" points="${poly}"/>` : '') + dots;
+      }
+
+      const listEl = document.getElementById('progHistoryList');
+      if (!hist.length) {
+        listEl.innerHTML = `<p style="margin:4px 0;font-size:12px;color:var(--ink-muted);text-align:center;">لا توجد جلسات مسجلة لهذا التمرين بعد.</p>`;
+      } else {
+        listEl.innerHTML = hist.slice().reverse().slice(0, 6).map(h => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);font-size:12px;">
+            <span class="font-mono" style="color:var(--ink-muted);">${h.date}</span>
+            <span class="font-mono" dir="ltr" style="color:var(--ink-primary);">${h.w} kg × ${h.r}</span>
+            <span class="font-mono" dir="ltr" style="color:var(--accent-gold);font-weight:700;">1RM ${h.rm} kg</span>
+          </div>
+        `).join('');
+      }
+      document.getElementById('progressModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnCloseProgress').addEventListener('click', () => document.getElementById('progressModal').classList.add('hidden'));
+
+    // Multi-Focus Weak-Point Selector (1 to 3 muscles)
+    if (!Array.isArray(state.focuses) || !state.focuses.length) state.focuses = [state.focus || 'chest'];
+    document.querySelectorAll('.mf-chip').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.mf;
+        const idx = state.focuses.indexOf(f);
+        if (idx >= 0) {
+          if (state.focuses.length === 1) {
+            showToast('لازم يكون عندك نقطة ضعف واحدة على الأقل');
+            return;
+          }
+          state.focuses.splice(idx, 1);
+          state.focus = state.focuses[0];
+        } else {
+          if (state.focuses.length >= 3) {
+            showToast('الحد الأقصى الذكي 3 نقاط ضعف عشان الاستشفاء');
+            return;
+          }
+          state.focuses.push(f);
+          state.focus = f;
+        }
+        safeStorage.set('as_focuses', state.focuses);
+        safeStorage.set('as_focus', state.focus);
+        renderAnatomyView(true);
+      });
+    });
+
+    // Slide-Out Side Menu Drawer
+    function openDrawer() {
+      document.getElementById('sideDrawer').classList.add('open');
+      document.getElementById('drawerBackdrop').classList.add('open');
+    }
+    function closeDrawer() {
+      document.getElementById('sideDrawer').classList.remove('open');
+      document.getElementById('drawerBackdrop').classList.remove('open');
+    }
+    document.getElementById('btnOpenDrawer').addEventListener('click', openDrawer);
+    document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+    document.getElementById('drawerBackdrop').addEventListener('click', closeDrawer);
+
+    document.querySelectorAll('[data-drawer-action]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const act = btn.dataset.drawerAction;
+        closeDrawer();
+        if (act === 'view-anatomy') switchView('anatomy');
+        else if (act === 'view-calories') switchView('calories');
+        else if (act === 'view-scanner') switchView('scanner');
+        else if (act === 'toggle-env') {
+          state.env = state.env === 'home' ? 'gym' : 'home';
+          safeStorage.set('as_env', state.env);
+          switchView('anatomy');
+          renderAnatomyView(false);
+          showToast(state.env === 'home' ? 'تم التبديل لوضع البيت' : 'تم التبديل لوضع الجيم');
+        } else if (act === 'open-plates') {
+          renderPlateCalc();
+          document.getElementById('plateModal').classList.remove('hidden');
+        } else if (act === 'open-bf') {
+          renderBfCalc();
+          document.getElementById('bfModal').classList.remove('hidden');
+        } else if (act === 'open-auth') {
+          document.getElementById('btnOpenAuth').click();
+        } else if (act === 'start-timer') {
+          document.getElementById('btnToggleTimer').click();
+        }
+        else if (act === 'open-share') {
+          renderShareCard();
+          document.getElementById('shareCardModal').classList.remove('hidden');
+        } else if (act === 'open-readiness') {
+          renderReadiness();
+          document.getElementById('readinessModal').classList.remove('hidden');
+        } else if (act === 'open-mealgen') {
+          renderMealGen(false);
+          document.getElementById('mealGenModal').classList.remove('hidden');
+        }
+      });
+    });
+
+    // Barbell Plate Calculator
+    function renderPlateCalc() {
+      const target = Math.max(10, Number(document.getElementById('plateTargetInput').value) || 60);
+      const bar = Number(document.getElementById('plateBarSelect').value) || 20;
+      const perSide = Math.max(0, (target - bar) / 2);
+      const denom = [
+        { w: 20, h: 86, wd: 20, bg: '#c9a96e', fg: '#09090b' },
+        { w: 15, h: 76, wd: 18, bg: '#f4f1ea', fg: '#09090b' },
+        { w: 10, h: 66, wd: 16, bg: '#3f3f46', fg: '#f4f1ea' },
+        { w: 5,  h: 54, wd: 14, bg: '#27272a', fg: '#f4f1ea' },
+        { w: 2.5,h: 44, wd: 13, bg: '#18181b', fg: '#c9a96e' },
+        { w: 1.25,h:36, wd: 12, bg: '#18181b', fg: '#a1a1aa' }
+      ];
+      let rem = perSide;
+      const used = [];
+      denom.forEach(d => {
+        while (rem + 0.001 >= d.w) {
+          used.push(d);
+          rem = Math.round((rem - d.w) * 100) / 100;
+        }
+      });
+
+      const vis = document.getElementById('barbellVisual');
+      const leftHtml = used.slice().reverse().map(p => `<div class="plate-disc" style="height:${p.h}px;width:${p.wd}px;background:${p.bg};color:${p.fg};">${p.w}</div>`).join('');
+      const rightHtml = used.map(p => `<div class="plate-disc" style="height:${p.h}px;width:${p.wd}px;background:${p.bg};color:${p.fg};">${p.w}</div>`).join('');
+      vis.innerHTML = `${leftHtml}<div class="bar-collar"></div><div class="bar-shaft"></div><div class="bar-collar"></div>${rightHtml}`;
+
+      const counts = {};
+      used.forEach(p => { counts[p.w] = (counts[p.w] || 0) + 1; });
+      const summary = Object.entries(counts).map(([w, c]) => `<strong class="font-mono" dir="ltr" style="color:var(--accent-gold);">${w}kg × ${c}</strong>`).join('  +  ');
+      const actualTotal = bar + used.reduce((s, p) => s + p.w, 0) * 2;
+      document.getElementById('plateBreakdown').innerHTML = used.length
+        ? `<div style="margin-bottom:6px;">على كل جنب (<span class="font-mono" dir="ltr" style="color:var(--ink-primary);">${perSide} kg</span>):</div><div>${summary}</div><div style="margin-top:6px;font-size:11px;color:var(--ink-muted);">الإجمالي الفعلي مع البار (${bar}kg): <strong class="font-mono" style="color:var(--emerald);">${actualTotal} kg</strong></div>`
+        : `<div style="color:var(--ink-secondary);">البار الفاضي بس (${bar} kg) بدون أقراص إضافية.</div>`;
+    }
+
+    document.getElementById('plateTargetInput').addEventListener('input', renderPlateCalc);
+    document.getElementById('plateBarSelect').addEventListener('change', renderPlateCalc);
+    document.querySelectorAll('[data-plate-preset]').forEach(b => b.addEventListener('click', () => {
+      document.getElementById('plateTargetInput').value = b.dataset.platePreset;
+      renderPlateCalc();
+    }));
+    document.getElementById('btnClosePlates').addEventListener('click', () => document.getElementById('plateModal').classList.add('hidden'));
+    document.getElementById('plateModal').addEventListener('click', (e) => { if (e.target.id === 'plateModal') document.getElementById('plateModal').classList.add('hidden'); });
+
+    // US Navy Body Fat % Calculator
+    function renderBfCalc() {
+      const h = Number(state.height) || 170;
+      const w = Number(state.weight) || 92;
+      const waist = Math.max(50, Number(document.getElementById('bfWaist').value) || 94);
+      const neck = Math.max(25, Number(document.getElementById('bfNeck').value) || 39);
+      const diff = Math.max(5, waist - neck);
+      // US Navy formula (male metric; female adds hip offset approximation if gender==='female')
+      let bf = 495 / (1.0324 - 0.19077 * Math.log10(diff) + 0.15456 * Math.log10(h)) - 450;
+      if (state.gender === 'female') bf += 6.5;
+      bf = Math.max(5, Math.min(50, bf));
+      const fatKg = w * (bf / 100);
+      const leanKg = w - fatKg;
+      const target15 = leanKg / (1 - 0.15);
+      const target12 = leanKg / (1 - 0.12);
+      const cat = bf < 14 ? 'رياضي حاد (Athletic)' : (bf < 18 ? 'ممتاز ومشدود (Fit)' : (bf < 24 ? 'متوسط (Average)' : 'محتاج تنشيف (Cut Zone)'));
+      document.getElementById('bfResultBox').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:10px;">
+          <span style="font-size:12px;color:var(--ink-secondary);">نسبة الدهون التقديرية:</span>
+          <span class="font-mono" dir="ltr" style="font-size:28px;font-weight:700;color:var(--accent-gold);">${bf.toFixed(1)}%</span>
+        </div>
+        <div style="font-size:12px;color:var(--emerald);margin-bottom:10px;">التصنيف: <strong>${cat}</strong></div>
+        <div class="grid-2" style="gap:8px;font-size:12px;">
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);">الكتلة العضلية الصافية<br><strong class="font-mono" dir="ltr" style="color:var(--ink-primary);font-size:14px;">${leanKg.toFixed(1)} kg</strong></div>
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);">كتلة الدهون<br><strong class="font-mono" dir="ltr" style="color:var(--accent-gold);font-size:14px;">${fatKg.toFixed(1)} kg</strong></div>
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);">الوزن عند 15% دهون<br><strong class="font-mono" dir="ltr" style="color:var(--emerald);font-size:14px;">${target15.toFixed(1)} kg</strong></div>
+          <div style="padding:8px 10px;border-radius:10px;background:rgba(255,255,255,0.03);border:1px solid var(--border-hairline);">الوزن عند 12% دهون<br><strong class="font-mono" dir="ltr" style="color:var(--emerald);font-size:14px;">${target12.toFixed(1)} kg</strong></div>
+        </div>
+      `;
+    }
+    document.getElementById('bfWaist').addEventListener('input', renderBfCalc);
+    document.getElementById('bfNeck').addEventListener('input', renderBfCalc);
+    document.getElementById('btnCloseBf').addEventListener('click', () => document.getElementById('bfModal').classList.add('hidden'));
+    document.getElementById('bfModal').addEventListener('click', (e) => { if (e.target.id === 'bfModal') document.getElementById('bfModal').classList.add('hidden'); });
+
+    // =========================================================================
+    // 8. CELEBRITY / PRO SUITE: SHARE CARD PNG, READINESS SCORE, AUTO MEAL PLAN
+    // =========================================================================
+    function renderShareCard() {
+      const c = document.getElementById('shareCardCanvas');
+      if (!c) return;
+      const ctx = c.getContext('2d');
+      const W = 1080, H = 1350;
+
+      // Obsidian luxury gradient background
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.35, 40, W * 0.5, H * 0.5, 900);
+      grad.addColorStop(0, '#181611');
+      grad.addColorStop(1, '#060607');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle luxury border frame
+      ctx.strokeStyle = 'rgba(201,169,110,0.45)';
+      ctx.lineWidth = 3;
+      ctx.strokeRect(46, 46, W - 92, H - 92);
+
+      // Header branding
+      ctx.fillStyle = '#c9a96e';
+      ctx.font = '600 26px monospace';
+      ctx.textAlign = 'center';
+      ctx.fillText('OMAR ABDELBAKI  ·  ANATOMY SPLIT', W / 2, 128);
+
+      const todayStr = new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' }).toUpperCase();
+      ctx.fillStyle = '#88857f';
+      ctx.font = '500 22px monospace';
+      ctx.fillText(`SESSION SUMMARY  ·  ${todayStr}`, W / 2, 174);
+
+      // Active Split & Day
+      const splitDef = SPLIT_DEFINITIONS[state.split] || SPLIT_DEFINITIONS.ap;
+      const daysList = splitDef.schedule[state.days] || ['Day 1'];
+      const activeDayName = daysList[state.activeDayIdx] || daysList[0];
+      const exercises = buildDayExercises(activeDayName, state.focus, state.style);
+      const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [state.focus];
+
+      ctx.fillStyle = '#f4f1ea';
+      ctx.font = '700 66px Georgia, serif';
+      ctx.fillText(activeDayName.toUpperCase(), W / 2, 292);
+
+      ctx.fillStyle = '#c9a96e';
+      ctx.font = '600 28px monospace';
+      ctx.fillText(`${splitDef.name.toUpperCase()}  ·  ${state.env === 'home' ? 'HOME' : 'GYM'}  ·  ${activeFocuses.map(x => x.toUpperCase()).join(' + ')}`, W / 2, 348);
+
+      // Gold divider
+      ctx.fillStyle = '#c9a96e';
+      ctx.fillRect(W / 2 - 140, 386, 280, 3);
+
+      // Compute workout stats
+      let doneEx = 0, totalSets = 0, totalVol = 0, prCount = 0;
+      exercises.forEach(ex => {
+        const swapIdx = state.swappedExercises[ex.uid] || 0;
+        const allNames = [ex.baseName, ...ex.alts];
+        const curName = allNames[swapIdx % allNames.length];
+        if (state.completedSets[ex.uid]) doneEx++;
+        totalSets += ex.sets;
+        const lg = state.liftLogs[curName];
+        if (lg) {
+          totalVol += Math.round(lg.w * lg.r * ex.sets);
+          if (lg.isPr) prCount++;
+        }
+      });
+
+      // 4 Stat boxes
+      const stats = [
+        { k: 'EXERCISES', v: `${doneEx} / ${exercises.length}` },
+        { k: 'WORKING SETS', v: `${totalSets} SETS` },
+        { k: 'VOLUME LIFTED', v: totalVol ? `${totalVol.toLocaleString()} kg` : `${state.style === 'hit' ? 'HIT' : 'VOL'}` },
+        { k: 'NEW PRs', v: prCount ? `${prCount} ★` : 'LOCKED IN' }
+      ];
+      stats.forEach((st, i) => {
+        const col = i % 2, row = Math.floor(i / 2);
+        const bx = 96 + col * 460, by = 445 + row * 195, bw = 428, bh = 165;
+        ctx.fillStyle = 'rgba(255,255,255,0.035)';
+        ctx.fillRect(bx, by, bw, bh);
+        ctx.strokeStyle = 'rgba(201,169,110,0.32)';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+        ctx.fillStyle = '#88857f';
+        ctx.font = '600 22px monospace';
+        ctx.fillText(st.k, bx + bw / 2, by + 56);
+        ctx.fillStyle = i === 3 ? '#34d399' : '#f4f1ea';
+        ctx.font = '700 46px monospace';
+        ctx.fillText(st.v, bx + bw / 2, by + 124);
+      });
+
+      // Top 4 exercises logged
+      ctx.fillStyle = '#c9a96e';
+      ctx.font = '600 22px monospace';
+      ctx.fillText('KEY MOVEMENTS', W / 2, 888);
+
+      exercises.slice(0, 4).forEach((ex, i) => {
+        const swapIdx = state.swappedExercises[ex.uid] || 0;
+        const allNames = [ex.baseName, ...ex.alts];
+        const curName = allNames[swapIdx % allNames.length];
+        const lg = state.liftLogs[curName];
+        const ry = 948 + i * 64;
+        ctx.fillStyle = '#f4f1ea';
+        ctx.font = '600 26px sans-serif';
+        ctx.textAlign = 'left';
+        ctx.fillText(curName.slice(0, 32), 110, ry);
+        ctx.fillStyle = lg ? '#c9a96e' : '#88857f';
+        ctx.font = '600 24px monospace';
+        ctx.textAlign = 'right';
+        ctx.fillText(lg ? `${lg.w}kg × ${lg.r} (1RM ${lg.rm})` : `${ex.sets} × ${ex.reps}`, W - 110, ry);
+      });
+
+      // Footer
+      ctx.textAlign = 'center';
+      ctx.fillStyle = 'rgba(255,255,255,0.12)';
+      ctx.fillRect(110, 1205, W - 220, 1.5);
+      ctx.fillStyle = '#f4f1ea';
+      ctx.font = '600 24px monospace';
+      ctx.fillText('omarabselbaki.github.io/omar-splits', W / 2, 1262);
+    }
+
+    document.getElementById('btnOpenShareCard').addEventListener('click', () => {
+      renderShareCard();
+      document.getElementById('shareCardModal').classList.remove('hidden');
+    });
+    document.getElementById('btnCloseShareCard').addEventListener('click', () => document.getElementById('shareCardModal').classList.add('hidden'));
+    document.getElementById('btnCloseShareCard2').addEventListener('click', () => document.getElementById('shareCardModal').classList.add('hidden'));
+    document.getElementById('shareCardModal').addEventListener('click', (e) => { if (e.target.id === 'shareCardModal') document.getElementById('shareCardModal').classList.add('hidden'); });
+    document.getElementById('btnDownloadSharePng').addEventListener('click', () => {
+      const c = document.getElementById('shareCardCanvas');
+      const a = document.createElement('a');
+      a.download = `anatomy-split-session-${new Date().toISOString().slice(0, 10)}.png`;
+      a.href = c.toDataURL('image/png');
+      a.click();
+      showToast('تم حفظ بطاقة التمرين جاهزة للستوري');
+    });
+
+    // Pre-Workout Readiness & Deload Check-In
+    function renderReadiness() {
+      const sleep = Number(document.getElementById('rdSleep').value) || 7.5;
+      const energy = Number(document.getElementById('rdEnergy').value) || 8;
+      const sore = Number(document.getElementById('rdSore').value) || 3;
+      document.getElementById('rdSleepVal').textContent = `${sleep} h`;
+      document.getElementById('rdEnergyVal').textContent = `${energy} / 10`;
+      document.getElementById('rdSoreVal').textContent = `${sore} / 10`;
+
+      const sleepScore = Math.min(100, (sleep / 8) * 100);
+      const energyScore = energy * 10;
+      const soreScore = (11 - sore) * 10;
+      const score = Math.round(sleepScore * 0.4 + energyScore * 0.35 + soreScore * 0.25);
+
+      let status = '', advice = '', color = 'var(--emerald)';
+      if (score >= 80) {
+        status = 'جاهزية قصوى — يوم أرقام قياسية (PR DAY)';
+        advice = 'نومك وطاقتك ممتازين. ادخل بوزنك الأساسي وحاول تزوّد عدة أو 2.5kg في أول تمرينين.';
+        color = 'var(--emerald)';
+      } else if (score >= 60) {
+        status = 'جاهزية متوازنة — التزم بالخطة';
+        advice = 'تمرين عادي بنفس أوزانك الأسبوع اللي فات مع تركيز على التحكم في النزول وجودة الأداء.';
+        color = 'var(--accent-gold)';
+      } else {
+        status = 'إجهاد عالي — يُنصح بتخفيف الحمل (DELOAD -20%)';
+        advice = 'قلل الأوزان 15–20% اليوم أو اكتفِ بمجموعة واحدة عالية الجودة واهتم بالنوم والترطيب.';
+        color = '#f87171';
+      }
+
+      const completedCount = Object.values(state.completedSets || {}).filter(Boolean).length;
+      const streakDays = Math.max(1, Math.min(30, Math.ceil(completedCount / 4) + (state.weightHistory.length ? 1 : 0)));
+      document.getElementById('rdStreakVal').textContent = `${streakDays} أيام التزام 🔥`;
+      const sub = document.getElementById('drawerReadinessSub');
+      if (sub) sub.textContent = `جاهزيتك اليوم: ${score}%`;
+
+      document.getElementById('rdResultBox').innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+          <span style="font-size:12px;color:var(--ink-secondary);">مؤشر الجاهزية (Readiness):</span>
+          <span class="font-mono" dir="ltr" style="font-size:30px;font-weight:700;color:${color};">${score}%</span>
+        </div>
+        <div style="font-size:13px;font-weight:700;color:${color};margin-bottom:6px;">${status}</div>
+        <p style="margin:0;font-size:12px;color:var(--ink-secondary);line-height:1.6;">${advice}</p>
+      `;
+    }
+    ['rdSleep', 'rdEnergy', 'rdSore'].forEach(id => document.getElementById(id).addEventListener('input', renderReadiness));
+    document.getElementById('btnCloseReadiness').addEventListener('click', () => document.getElementById('readinessModal').classList.add('hidden'));
+    document.getElementById('readinessModal').addEventListener('click', (e) => { if (e.target.id === 'readinessModal') document.getElementById('readinessModal').classList.add('hidden'); });
+
+    // 1-Click Auto Egyptian Meal Plan Generator (Scaled to exact target calories!)
+    let mealGenVariant = 0;
+    let lastGeneratedMeals = [];
+    const MEAL_TEMPLATES = [
+      [
+        { slot: 'الفطار', foodId: 'boiled_egg', baseG: 150 },
+        { slot: 'الفطار', foodId: 'cottage_cheese', baseG: 120 },
+        { slot: 'الفطار', foodId: 'baladi_bread', baseG: 90 },
+        { slot: 'الغداء', foodId: 'chicken_breast', baseG: 200 },
+        { slot: 'الغداء', foodId: 'rice_white', baseG: 240 },
+        { slot: 'الغداء', foodId: 'green_salad', baseG: 200 },
+        { slot: 'قبل التمرين', foodId: 'dates', baseG: 30 },
+        { slot: 'العشاء', foodId: 'tuna_water', baseG: 140 },
+        { slot: 'العشاء', foodId: 'potato_boiled', baseG: 200 }
+      ],
+      [
+        { slot: 'الفطار', foodId: 'foul', baseG: 200 },
+        { slot: 'الفطار', foodId: 'boiled_egg', baseG: 150 },
+        { slot: 'الفطار', foodId: 'baladi_bread', baseG: 90 },
+        { slot: 'الغداء', foodId: 'tilapia', baseG: 260 },
+        { slot: 'الغداء', foodId: 'rice_basmati', baseG: 250 },
+        { slot: 'الغداء', foodId: 'molokhia', baseG: 150 },
+        { slot: 'قبل التمرين', foodId: 'oats', baseG: 50 },
+        { slot: 'العشاء', foodId: 'greek_yogurt', baseG: 170 },
+        { slot: 'العشاء', foodId: 'cottage_cheese', baseG: 120 }
+      ],
+      [
+        { slot: 'الفطار', foodId: 'oats', baseG: 65 },
+        { slot: 'الفطار', foodId: 'milk_full', baseG: 200 },
+        { slot: 'الفطار', foodId: 'whey_scoop', baseG: 30 },
+        { slot: 'الغداء', foodId: 'chicken_liver', baseG: 200 },
+        { slot: 'الغداء', foodId: 'rice_white', baseG: 250 },
+        { slot: 'الغداء', foodId: 'okra', baseG: 150 },
+        { slot: 'العشاء', foodId: 'chicken_breast', baseG: 150 },
+        { slot: 'العشاء', foodId: 'baladi_bread', baseG: 90 },
+        { slot: 'العشاء', foodId: 'green_salad', baseG: 200 }
+      ]
+    ];
+
+    function renderMealGen(shuffle) {
+      if (shuffle) mealGenVariant = (mealGenVariant + 1) % MEAL_TEMPLATES.length;
+      // Compute user's target calories using Mifflin-St Jeor
+      const bmr = state.gender === 'male'
+        ? (10 * state.weight + 6.25 * state.height - 5 * state.age + 5)
+        : (10 * state.weight + 6.25 * state.height - 5 * state.age - 161);
+      const targetCal = Math.max(1300, Math.round(bmr * state.activity + state.goalDelta));
+
+      const tpl = MEAL_TEMPLATES[mealGenVariant];
+      let rawCal = 0;
+      tpl.forEach(item => {
+        const f = FOOD_DB.find(x => x.id === item.foodId);
+        if (f) rawCal += (f.cal * item.baseG) / 100;
+      });
+      const scale = rawCal ? (targetCal / rawCal) : 1;
+
+      let totCal = 0, totP = 0, totC = 0, totF = 0;
+      lastGeneratedMeals = tpl.map(item => {
+        const f = FOOD_DB.find(x => x.id === item.foodId);
+        const g = Math.max(20, Math.round((item.baseG * scale) / 5) * 5);
+        const cal = Math.round((f.cal * g) / 100);
+        const p = Math.round((f.p * g) / 100);
+        const c = Math.round((f.c * g) / 100);
+        const fat = Math.round((f.f * g) / 100);
+        totCal += cal; totP += p; totC += c; totF += fat;
+        return { slot: item.slot, name: `${f.name} (${g}g)`, cal, p, c, f: fat };
+      });
+
+      document.getElementById('mealGenSummary').innerHTML = `
+        <span>الهدف: <strong class="font-mono" style="color:var(--ink-primary);">${targetCal} kcal</strong></span>
+        <span>الخطة: <strong class="font-mono" style="color:var(--accent-gold);">${totCal} kcal</strong></span>
+        <span class="font-mono" dir="ltr" style="color:var(--emerald);">${totP}g P · ${totC}g C · ${totF}g F</span>
+      `;
+
+      document.getElementById('mealGenList').innerHTML = lastGeneratedMeals.map(m => `
+        <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 11px;border-radius:10px;background:rgba(255,255,255,0.025);border:1px solid var(--border-hairline);font-size:12px;gap:8px;">
+          <div><span style="font-size:10px;color:var(--accent-gold);margin-left:6px;">[${m.slot}]</span><span>${m.name}</span></div>
+          <span class="font-mono" dir="ltr" style="color:var(--ink-secondary);white-space:nowrap;">${m.cal} kcal · ${m.p}g P</span>
+        </div>
+      `).join('');
+    }
+
+    document.getElementById('btnShuffleMealPlan').addEventListener('click', () => renderMealGen(true));
+    document.getElementById('btnApplyMealPlan').addEventListener('click', () => {
+      lastGeneratedMeals.forEach(m => {
+        state.dailyLog.push({ id: Date.now() + Math.random(), name: `[${m.slot}] ${m.name}`, cal: m.cal, p: m.p, c: m.c, f: m.f });
+      });
+      safeStorage.set('as_dailyLog', state.dailyLog);
+      document.getElementById('mealGenModal').classList.add('hidden');
+      switchView('calories');
+      if (typeof renderCalorieLab === 'function') renderCalorieLab();
+      showToast('تم إضافة خطة اليوم بالكامل لسجل سعراتك');
+    });
+    document.getElementById('btnCloseMealGen').addEventListener('click', () => document.getElementById('mealGenModal').classList.add('hidden'));
+    document.getElementById('mealGenModal').addEventListener('click', (e) => { if (e.target.id === 'mealGenModal') document.getElementById('mealGenModal').classList.add('hidden'); });
+
+
+    document.getElementById('progressModal').addEventListener('click', (e) => { if (e.target.id === 'progressModal') document.getElementById('progressModal').classList.add('hidden'); });
     document.getElementById('btnScrollToPlan').addEventListener('click', () => document.getElementById('planSection').scrollIntoView({ behavior: 'smooth' }));
     document.getElementById('btnPrintPlan').addEventListener('click', () => window.print());
     document.getElementById('btnCopyPlan').addEventListener('click', () => {
