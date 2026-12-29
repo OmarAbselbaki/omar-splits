@@ -2158,7 +2158,7 @@
         state.liftHistory[name].push({ date: todayStr, w, r, rm });
         if (state.liftHistory[name].length > 24) state.liftHistory[name] = state.liftHistory[name].slice(-24);
         state.completedSets[uid] = true;
-        safeStorage.set('as_liftLogs', state.liftLogs);
+        safeStorage.set('as_liftLogs', state.liftLogs); safeStorage.set('as_liftHistory', state.liftHistory);
         safeStorage.set('as_liftHistory', state.liftHistory);
         safeStorage.set('as_completed', state.completedSets);
         renderAnatomyView(false);
@@ -2601,12 +2601,12 @@
 
     // Profile Vault & JSON Backup
     function collectSnapshot() {
-      return { focus: state.focus, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone };
+      return { focus: state.focus, focuses: state.focuses, env: state.env, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, liftHistory: state.liftHistory, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone };
     }
     function applySnapshot(snap) {
       if (!snap || typeof snap !== 'object') return;
-      ['focus','days','split','style','completedSets','swappedExercises','liftLogs','gender','weight','height','age','activity','goalDelta','proteinRatio','dailyLog','weightHistory','waterLiters','cardioDone'].forEach(k => { if (snap[k] !== undefined) state[k] = snap[k]; });
-      safeStorage.set('as_focus', state.focus); safeStorage.set('as_days', state.days); safeStorage.set('as_split', state.split); safeStorage.set('as_style', state.style);
+      ['focus','focuses','env','days','split','style','completedSets','swappedExercises','liftLogs','liftHistory','gender','weight','height','age','activity','goalDelta','proteinRatio','dailyLog','weightHistory','waterLiters','cardioDone'].forEach(k => { if (snap[k] !== undefined) state[k] = snap[k]; });
+      safeStorage.set('as_focus', state.focus); safeStorage.set('as_focuses', state.focuses); safeStorage.set('as_env', state.env); safeStorage.set('as_days', state.days); safeStorage.set('as_split', state.split); safeStorage.set('as_style', state.style);
       safeStorage.set('as_completed', state.completedSets); safeStorage.set('as_swaps', state.swappedExercises); safeStorage.set('as_liftLogs', state.liftLogs);
       safeStorage.set('as_gender', state.gender); safeStorage.set('as_weight', state.weight); safeStorage.set('as_height', state.height); safeStorage.set('as_age', state.age);
       safeStorage.set('as_activity', state.activity); safeStorage.set('as_goalDelta', state.goalDelta); safeStorage.set('as_proteinRatio', state.proteinRatio);
