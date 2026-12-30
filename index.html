@@ -8,11 +8,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Anatomy Split">
-  <link rel="manifest" href="./manifest.json?v=70">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=70">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=70">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=70">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=70">
+  <link rel="manifest" href="./manifest.json?v=71">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=71">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=71">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=71">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=71">
   <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
   <style>
     :root {
@@ -2956,7 +2956,7 @@
   <aside id="sideDrawer" class="side-drawer" aria-label="القائمة السريعة">
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-hairline);">
       <div>
-        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI · v7.0</p>
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI · v7.1</p>
         <h3 style="margin:2px 0 0;font-size:16px;">القائمة والأدوات المتقدمة</h3>
       </div>
       <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -7232,18 +7232,7 @@
       document.getElementById('btnFgNormal').classList.remove('active');
     });
 
-    // Init
-    updateNetworkBadge();
-    renderAnatomyView(false);
-    renderFoodDatabase('');
-    renderCalorieLab();
-    renderWaterAndCardio();
-    updateApiKeyUI();
-    updateTimerUI();
-    requestAnimationFrame(() => {
-      positionSlidingBar(document.getElementById('navSlidingBar'), document.querySelector('.nav-link.active'), document.getElementById('mainNav'));
-      positionSlidingBar(document.getElementById('focusSlidingBar'), document.querySelector('.focus-tab.active'), document.getElementById('focusTabsWrap'));
-    });
+    // Initial render deferred to unified bottom boot block (post-TDZ safe)
 
     // =========================================================================
     // 9. SMART NATIVE APP INSTALLER (ANDROID 1-TAP WEBAPK + iOS SAFARI GUIDE)
@@ -9028,11 +9017,24 @@
       });
     })();
 
-    // Boot cleanly (No forced login wall!)
-    rolloverDailyNutritionIfNeeded();
-    PhotoDB.migrateLegacy();
-    applyTheme(state.theme);
-    applyLanguage(state.lang);
+    // Unified Crash-Proof Boot Sequence (all const maps & global handlers 100% initialized)
+    (function bootApp() {
+      const safeBoot = (fn) => { try { fn(); } catch (e) { console.error('[Boot]', e); } };
+      safeBoot(() => rolloverDailyNutritionIfNeeded());
+      safeBoot(() => PhotoDB.migrateLegacy());
+      safeBoot(() => updateNetworkBadge());
+      safeBoot(() => updateApiKeyUI());
+      safeBoot(() => updateTimerUI());
+      safeBoot(() => applyTheme(state.theme));
+      safeBoot(() => applyLanguage(state.lang));
+      safeBoot(() => renderFoodDatabase(''));
+      safeBoot(() => renderCalorieLab());
+      safeBoot(() => renderWaterAndCardio());
+      requestAnimationFrame(() => {
+        safeBoot(() => positionSlidingBar(document.getElementById('navSlidingBar'), document.querySelector('.nav-link.active'), document.getElementById('mainNav')));
+        safeBoot(() => positionSlidingBar(document.getElementById('focusSlidingBar'), document.querySelector('.focus-tab.active'), document.getElementById('focusTabsWrap')));
+      });
+    })();
 
 
     // Offline-First Service Worker Registration (PWA v5.5)
@@ -9044,7 +9046,7 @@
           __swReloaded = true;
           location.reload();
         });
-        navigator.serviceWorker.register('./sw.js?v=70', { scope: './' }).then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=71', { scope: './' }).then((reg) => {
           reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (!newWorker) return;
