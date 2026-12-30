@@ -8,15 +8,12 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Anatomy Split">
-  <link rel="manifest" href="./manifest.json?v=54">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=54">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=54">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=54">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=54">
+  <link rel="manifest" href="./manifest.json?v=60">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=60">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=60">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=60">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=60">
   <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap">
   <style>
     :root {
       --bg-obsidian: #0a0b0f;
@@ -7122,8 +7119,6 @@
       if (dEnvSub) dEnvSub.textContent = isEn
         ? (state.env === 'home' ? 'Current Mode: Home' : 'Current Mode: Gym')
         : (state.env === 'home' ? 'الوضع الحالي: البيت' : 'الوضع الحالي: الجيم');
-      const authHead = document.getElementById('authHeaderLabel');
-      if (authHead && !state.currentUser) authHead.textContent = isEn ? 'Sign In' : 'تسجيل دخول';
       updateLiveSessionUI();
       renderAnatomyView(false);
       if (typeof renderWeeklyStreak === 'function') renderWeeklyStreak();
@@ -8521,6 +8516,30 @@
     PhotoDB.migrateLegacy();
     applyTheme(state.theme);
     applyLanguage(state.lang);
+
+
+    // Offline-First Service Worker Registration (PWA v5.5)
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js?v=60', { scope: './' }).then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const newWorker = reg.installing;
+            if (!newWorker) return;
+            newWorker.addEventListener('statechange', () => {
+              if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+                const banner = document.getElementById('pwaUpdateBar');
+                const btn = document.getElementById('btnPwaReload');
+                if (banner) banner.classList.remove('hidden');
+                if (btn) btn.onclick = () => {
+                  newWorker.postMessage({ type: 'SKIP_WAITING' });
+                  setTimeout(() => location.reload(), 180);
+                };
+              }
+            });
+          });
+        }).catch(() => {});
+      });
+    }
 
 </script>
 </body>

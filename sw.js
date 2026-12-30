@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anatomy-split-omar-v5-4';
+const CACHE_NAME = 'anatomy-split-omar-v6-0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,7 +10,15 @@ const APP_SHELL = [
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
+    caches.open(CACHE_NAME).then(async (cache) => {
+      await Promise.all(
+        APP_SHELL.map((asset) =>
+          fetch(asset, { cache: 'reload' })
+            .then((res) => (res && res.ok ? cache.put(asset, res) : null))
+            .catch(() => null)
+        )
+      );
+    })
   );
   self.skipWaiting();
 });
@@ -23,52 +31,53 @@ self.addEventListener('message', (event) => {
 
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) =>
-      Promise.all(
-        keys
-          .filter((key) => key !== CACHE_NAME)
-          .map((key) => caches.delete(key))
-      )
-    )
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))))
+      .then(() => self.clients.claim())
   );
-  self.clients.claim();
 });
 
 self.addEventListener('fetch', (event) => {
-  const url = new URL(event.request.url);
-  if (
-    event.request.method !== 'GET' ||
-    url.hostname.includes('generativelanguage.googleapis.com')
-  ) {
-    return;
-  }
-  if (event.request.mode === 'navigate') {
+  const req = event.request;
+  if (req.method !== 'GET') return;
+
+  const url = new URL(req.url);
+  if (url.hostname.includes('generativelanguage.googleapis.com')) return;
+
+  // Navigation requests: serve cached index.html immediately (works 100% offline), refresh in background
+  if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
-      caches.match('./index.html').then((cached) => {
-        const networkFetch = fetch(event.request)
-          .then((response) => {
-            if (response && response.ok) {
-              const copy = response.clone();
-              caches.open(CACHE_NAME).then((cache) => cache.put('./index.html', copy));
+      caches.match('./index.html', { ignoreSearch: true }).then((cached) => {
+        const net = fetch(req)
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
             }
-            return response;
+            return res;
           })
-          .catch(() => cached);
-        return cached || networkFetch;
+          .catch(() => cached || caches.match('./', { ignoreSearch: true }));
+        return cached || net;
       })
     );
     return;
   }
-  event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((response) => {
-        if (response && response.ok && url.origin === self.location.origin) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return response;
-      });
-    })
-  );
+
+  // Same-origin static assets (manifest, icons, sw): ignoreSearch cache-first
+  if (url.origin === self.location.origin) {
+    event.respondWith(
+      caches.match(req, { ignoreSearch: true }).then((cached) => {
+        if (cached) return cached;
+        return fetch(req)
+          .then((res) => {
+            if (res && res.ok) {
+              const copy = res.clone();
+              caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+            }
+            return res;
+          })
+          .catch(() => new Response('', { status: 504 }));
+      })
+    );
+  }
 });
