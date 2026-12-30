@@ -2534,6 +2534,70 @@
       color: #3b3f4a;
     }
 
+  
+    /* =========================================================================
+       BESPOKE UI/UX ICON SYSTEM (UNIFORM 1.75PX STROKE MONOCHROME SVGS)
+       ========================================================================= */
+    .ui-ico {
+      display: inline-block;
+      vertical-align: -0.18em;
+      flex-shrink: 0;
+    }
+    .drawer-ico-wrap {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.045);
+      border: 1px solid var(--border-hairline);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+    .drawer-item:hover .drawer-ico-wrap {
+      background: rgba(201, 169, 110, 0.14);
+      border-color: rgba(201, 169, 110, 0.42);
+    }
+    .drawer-ico-wrap.emerald {
+      color: var(--emerald);
+      background: rgba(52, 211, 153, 0.09);
+      border-color: rgba(52, 211, 153, 0.24);
+    }
+    html[data-theme="light"] .drawer-ico-wrap {
+      background: #efeae0;
+      border-color: rgba(17, 19, 24, 0.10);
+      color: #8a621b;
+    }
+    html[data-theme="light"] .drawer-ico-wrap.emerald {
+      background: rgba(4, 120, 87, 0.10);
+      border-color: rgba(4, 120, 87, 0.25);
+      color: #047857;
+    }
+    .drink-ico-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: rgba(201, 169, 110, 0.10);
+      border: 1px solid rgba(201, 169, 110, 0.24);
+      color: var(--accent-gold);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 6px;
+    }
+    html[data-theme="light"] .drink-ico-badge {
+      background: rgba(138, 98, 27, 0.09);
+      border-color: rgba(138, 98, 27, 0.24);
+      color: #8a621b;
+    }
+    .btn-ico-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
   </style>
 </head>
 <body>
@@ -2568,9 +2632,9 @@
           <span id="headerSplitSummary">5D · AP</span>
         </div>
         <button type="button" id="btnHeaderLang" class="header-quick-btn desktop-only-quick" title="تغيير اللغة / Switch Language">ميكس</button>
-        <button type="button" id="btnHeaderTheme" class="header-quick-btn desktop-only-quick" title="تبديل المظهر / Toggle Theme">☾</button>
+        <button type="button" id="btnHeaderTheme" class="header-quick-btn desktop-only-quick" title="تبديل المظهر / Toggle Theme"></button>
         <button type="button" id="btnHeaderTimer" class="header-timer-btn" aria-label="مؤقت الراحة">
-          <span>⏱</span><span id="headerTimerText">90s</span>
+          <span></span><span id="headerTimerText">90s</span>
         </button>
         <button type="button" id="btnOpenAuth" class="user-pill">
           <span class="status-dot"></span>
@@ -2717,7 +2781,7 @@
         <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI</p>
         <h3 style="margin:2px 0 0;font-size:16px;">القائمة والأدوات المتقدمة</h3>
       </div>
-      <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;">×</button>
+      <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
     </div>
 
     <div class="drawer-pref-card">
@@ -2731,9 +2795,9 @@
       <div>
         <p class="drawer-group-title" style="margin:0 0 6px;" data-i18n="pref_theme_title">الإضاءة والمظهر · THEME</p>
         <div class="pref-seg-row" id="themeSwitcher">
-          <button type="button" data-theme-opt="dark" class="pref-pill active" data-i18n="theme_dark">داكن ☾</button>
-          <button type="button" data-theme-opt="light" class="pref-pill" data-i18n="theme_light">فاتح ☀</button>
-          <button type="button" data-theme-opt="auto" class="pref-pill" data-i18n="theme_auto">تلقائي ◐</button>
+          <button type="button" data-theme-opt="dark" class="pref-pill active btn-ico-inline" style="justify-content:center;" data-i18n="theme_dark"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>داكن</span></button>
+          <button type="button" data-theme-opt="light" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_light"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>فاتح</span></button>
+          <button type="button" data-theme-opt="auto" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_auto"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg><span>تلقائي</span></button>
         </div>
       </div>
     </div>
@@ -2742,27 +2806,27 @@
       <p class="drawer-group-title" data-i18n="drawer_training">التمرين والأداء · TRAINING</p>
       <button type="button" data-drawer-action="view-anatomy" class="drawer-item">
         <span>التشريح والجداول<span class="drawer-item-sub">اختيار 1–3 نقاط ضعف + 45+ جدول</span></span>
-        <span style="color:var(--accent-gold);">←</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span>
       </button>
       <button type="button" data-drawer-action="toggle-env" class="drawer-item">
         <span>تبديل جيم / البيت<span id="drawerEnvSub" class="drawer-item-sub">الوضع الحالي: الجيم</span></span>
-        <span style="color:var(--accent-gold);">⇄</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-plates" class="drawer-item">
         <span>حاسبة أقراص البار<span class="drawer-item-sub">اعرف تحط كام طارة على كل جنب</span></span>
-        <span style="color:var(--accent-gold);">◎</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg></span>
       </button>
       <button type="button" data-drawer-action="start-timer" class="drawer-item">
         <span>تشغيل مؤقت الراحة<span class="drawer-item-sub">عدّ تنازلي بالصوت بين المجموعات</span></span>
-        <span style="color:var(--accent-gold);">⏱</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-readiness" class="drawer-item">
         <span>فحص الجاهزية والاستشفاء<span id="drawerReadinessSub" class="drawer-item-sub">فحص النوم والطاقة والتعافي + Deload</span></span>
-        <span style="color:var(--emerald);">✦</span>
+        <span class="drawer-ico-wrap emerald"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-share" class="drawer-item">
         <span>بطاقة مشاركة التمرينة (PNG)<span class="drawer-item-sub">تصميم ستوري جاهز للحفظ والمشاركة</span></span>
-        <span style="color:var(--accent-gold);">↗</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg></span>
       </button>
     </div>
 
@@ -2770,39 +2834,39 @@
       <p class="drawer-group-title">التغذية والقياسات · NUTRITION & BODY</p>
       <button type="button" data-drawer-action="view-calories" class="drawer-item">
         <span>حاسبة السعرات والوزن<span class="drawer-item-sub">31 أكلة مصرية + رادار ثبات الوزن</span></span>
-        <span style="color:var(--accent-gold);">←</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
       </button>
       <button type="button" data-drawer-action="view-scanner" class="drawer-item">
         <span>كاميرا السعرات بالـ AI<span class="drawer-item-sub">تحليل الصور + معايرة الجرامات والزيت</span></span>
-        <span style="color:var(--accent-gold);">←</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-bf" class="drawer-item">
         <span>حاسبة نسبة الدهون<span class="drawer-item-sub">US Navy Body Fat % + الكتلة العضلية</span></span>
-        <span style="color:var(--accent-gold);">%</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="5" x2="5" y2="19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-mealgen" class="drawer-item">
         <span>مولّد يوم وجبات مصري كامل<span class="drawer-item-sub">4 وجبات متظبطة أوتوماتيك على سعراتك</span></span>
-        <span style="color:var(--accent-gold);">★</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg></span>
       </button>
       <button type="button" id="btnDrawerDietPlan" class="drawer-item">
         <span>خطة الأكل (4 أيام) + المشتريات<span class="drawer-item-sub">وصفات بالمقادير + تبديل وجبات + أسعار السوق</span></span>
-        <span style="color:var(--accent-gold);">✦</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
       </button>
       <button type="button" id="btnDrawerDrinks" class="drawer-item">
         <span>مشروبات وسناكس وحلويات<span class="drawer-item-sub">شاي بالسكر واللبن + قهوة + سناكس سريعة</span></span>
-        <span style="color:var(--accent-gold);">☕</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg></span>
       </button>
       <button type="button" id="btnDrawerProgressHub" class="drawer-item">
         <span>المتابعة الأسبوعية والتطور (Check-In)<span class="drawer-item-sub">تعديل السعرات التلقائي + صور قبل/بعد + القياسات</span></span>
-        <span style="color:var(--emerald);">📈</span>
+        <span class="drawer-ico-wrap emerald"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></span>
       </button>
       <button type="button" data-drawer-action="open-auth" class="drawer-item">
         <span>حسابك والنسخة الاحتياطية<span class="drawer-item-sub">تسجيل الدخول وحفظ بياناتك محلياً</span></span>
-        <span style="color:var(--accent-gold);">●</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></span>
       </button>
       <button type="button" id="btnDrawerInstallApp" class="drawer-item" style="border-color:rgba(201,169,110,0.42);background:rgba(201,169,110,0.08);">
         <span>تثبيت التطبيق على موبايلك<span id="drawerInstallSub" class="drawer-item-sub">يشتغل كأبلكيشن Full Screen أوفلاين (Android & iOS)</span></span>
-        <span style="color:var(--accent-gold);">⬇</span>
+        <span class="drawer-ico-wrap"><svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
       </button>
     </div>
   </aside>
@@ -2995,7 +3059,7 @@
       <div id="drinksCustomView" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
         <button type="button" id="btnDrinkBack" style="align-self:flex-start;font-size:12px;color:var(--accent-gold);font-weight:700;">→ رجوع للقائمة</button>
         <div style="padding:14px;border-radius:14px;background:var(--bg-elevated);border:1px solid rgba(201,169,110,0.3);text-align:center;">
-          <div id="dcIcon" style="font-size:30px;margin-bottom:4px;">☕</div>
+          <div id="dcIcon" style="font-size:30px;margin-bottom:4px;"></div>
           <h3 id="dcName" style="margin:0;font-size:17px;">شاي</h3>
           <p id="dcSub" style="margin:2px 0 0;font-size:11.5px;color:var(--ink-secondary);">الكوباية ≈ 200 مل</p>
         </div>
@@ -3064,7 +3128,7 @@
       <!-- TAB 2: LOCAL BEFORE/AFTER PROGRESS PHOTOS -->
       <div id="phubPanelPhotos" class="phub-panel hidden">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-          <span style="font-size:11.5px;color:var(--ink-secondary);">🔒 الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.</span>
+          <span style="font-size:11.5px;color:var(--ink-secondary);"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg> <span>الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.</span></span>
           <label class="btn-primary" style="padding:6px 12px;font-size:11.5px;cursor:pointer;">
             + إضافة صورة اليوم
             <input id="progressPhotoInput" type="file" accept="image/*" class="hidden">
@@ -3122,8 +3186,8 @@
       <div id="phubPanelReport" class="phub-panel hidden">
         <div id="weeklyReportText" class="weekly-report-box"></div>
         <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
-          <button type="button" id="btnCopyWeeklyReport" class="btn-primary" style="flex:1;justify-content:center;font-size:12.5px;">نسخ التقرير 📋</button>
-          <a id="btnWhatsappReport" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;justify-content:center;text-decoration:none;font-size:12.5px;border-color:rgba(52,211,153,0.45);color:var(--emerald);">مشاركة واتساب ↗</a>
+          <button type="button" id="btnCopyWeeklyReport" class="btn-primary" style="flex:1;justify-content:center;font-size:12.5px;"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> <span>نسخ التقرير</span></button>
+          <a id="btnWhatsappReport" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;justify-content:center;text-decoration:none;font-size:12.5px;border-color:rgba(52,211,153,0.45);color:var(--emerald);"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg> <span>مشاركة واتساب</span></a>
         </div>
       </div>
     </div>
@@ -3173,7 +3237,7 @@
           <p id="streakSubText" style="margin:2px 0 0;font-size:11px;color:var(--ink-secondary);">اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين</p>
         </div>
         <div id="streakDaysRow" class="streak-days-row"></div>
-        <span id="streakCountBadge" class="streak-badge">🔥 0 أيام</span>
+        <span id="streakCountBadge" class="streak-badge"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg> <span>0 أيام</span></span>
       </div>
       <div class="hero-grid">
 
@@ -3330,10 +3394,10 @@
             <div id="liveSessionBar" class="live-session-bar no-print">
               <div style="display:flex;align-items:center;gap:8px;">
                 <span class="live-dot"></span>
-                <button type="button" id="btnToggleLiveSession" class="live-btn">▶ بدء التمرينة المباشرة</button>
+                <button type="button" id="btnToggleLiveSession" class="live-btn"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> <span>بدء التمرينة المباشرة</span></button>
                 <span id="liveSessionClock" class="font-mono" dir="ltr" style="font-size:12px;color:var(--ink-secondary);font-weight:700;">00:00</span>
               </div>
-              <button type="button" id="btnToggleAutoRest" class="auto-rest-pill on">⏱ راحة تلقائية: ON</button>
+              <button type="button" id="btnToggleAutoRest" class="auto-rest-pill on"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg> <span>راحة تلقائية: ON</span></button>
             </div>
             <div style="padding:18px 20px;border-bottom:1px solid var(--border-hairline);">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
@@ -3403,8 +3467,8 @@
           <h2 style="margin:0;font-size:clamp(22px,3vw,30px);">التغذية وخطة الأكل المصرية</h2>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="btnOpenDrinksModal" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(201,169,110,0.45);color:var(--accent-gold);">☕ مشروبات وحلويات</button>
-          <button type="button" id="btnOpenProgressHub" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(52,211,153,0.45);color:var(--emerald);">📈 المتابعة والتطور</button>
+          <button type="button" id="btnOpenDrinksModal" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(201,169,110,0.45);color:var(--accent-gold);"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg> <span>مشروبات وحلويات</span></button>
+          <button type="button" id="btnOpenProgressHub" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(52,211,153,0.45);color:var(--emerald);"><svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg> <span>المتابعة والتطور</span></button>
           <button type="button" id="btnResetDayLog" class="btn-outline btn-muted" style="font-size:12px;padding:8px 14px;">تصفير سجل اليوم</button>
         </div>
       </div>
@@ -3640,7 +3704,7 @@
               <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">SMART 4-DAY EGYPTIAN MEAL PLAN</p>
               <h3 id="dietPlanGoalHdr" style="margin:0;font-size:16px;">خطة متظبطة أوتوماتيك على سعراتك وبروتينك</h3>
             </div>
-            <button type="button" id="btnShuffleDietDay" class="btn-outline" style="padding:5px 11px;font-size:11.5px;">🎲 اقتراح يوم جديد</button>
+            <button type="button" id="btnShuffleDietDay" class="btn-outline" style="padding:5px 11px;font-size:11.5px;"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg> <span>اقتراح يوم جديد</span></button>
           <span id="dietDailyCostBadge" class="streak-badge">التكلفة التقديرية ~135 جنيه / يوم</span>
           </div>
           <div id="dietDayPills" class="diet-day-pills"></div>
@@ -4237,8 +4301,7 @@
       'Sumo Goblet Squat': 'سومو سكوات للعضلة الضامة',
       'Side-Lying Adductor Lift': 'رفع رجل جانبي للعضلة الضامة',
       'Lying Leg Raises': 'رفع أرجل نائم للبطن السفلي',
-      'Dead Bug Core Control': 'تمرين Dead Bug لثبات البطن'
-    };
+      'Dead Bug Core Control': 'تمرين Dead Bug لثبات البطن'};
 
     const DAY_AR_NAMES = {
       'Anterior A': 'أمامي A (صدر + أماميات + باي)',
@@ -4281,8 +4344,7 @@
       'Arms Day': 'يوم الذراعين والسواعد',
       'Chest & Triceps': 'صدر + ترايسيبس',
       'Back & Biceps': 'ظهر + بايسيبس',
-      'Shoulders & Arms': 'أكتاف + ذراعين'
-    };
+      'Shoulders & Arms': 'أكتاف + ذراعين'};
 
     const MUSCLE_EN_MAP = {
       'صدر علوي': 'Upper Chest', 'صدر أوسط': 'Mid Chest', 'صدر داخلي': 'Inner Chest',
@@ -4300,8 +4362,7 @@
       'ترايسيبس (بيت)': 'Triceps (Home)', 'ترايسيبس جانبي (بيت)': 'Triceps (Home)', 'سواعد (بيت)': 'Forearms (Home)',
       'أماميات (بيت)': 'Quads (Home)', 'أماميات عزل (بيت)': 'Quads Iso (Home)',
       'خلفيات وقطنية (بيت)': 'Hamstrings (Home)', 'خلفيات (بيت)': 'Hamstrings (Home)',
-      'سمانة (بيت)': 'Calves (Home)', 'عضلة ضامة (بيت)': 'Adductors (Home)', 'بطن (بيت)': 'Core / Abs (Home)'
-    };
+      'سمانة (بيت)': 'Calves (Home)', 'عضلة ضامة (بيت)': 'Adductors (Home)', 'بطن (بيت)': 'Core / Abs (Home)'};
 
     const FOCUS_EN_META = {
       chest: { label: 'Chest', headline: 'Full Priority on Upper & Inner Chest', description: 'Places chest first when your nervous system is freshest across anterior and push sessions, balancing incline and flat angles for upper-chest thickness without shoulder strain.', tip: 'Always lead with a 30° Incline angle so the clavicular head gets peak neural drive. Keep scapulae retracted with a controlled eccentric into full stretch.' },
@@ -4466,7 +4527,7 @@
           btn.style.left = `${hs.x}%`;
           btn.style.top = `${hs.y}%`;
           btn.setAttribute('aria-label', hs.title);
-          btn.innerHTML = `<span class="hotspot-dot"></span><div class="hotspot-tooltip"><p style="margin:0;font-size:11px;font-weight:700;color:var(--ink-primary);">${hs.title}</p><p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--accent-gold);">${hs.ex}</p></div>`;
+          btn.innerHTML = `<span class="hotspot-dot"></span><div class="hotspot-tooltip"><p style="margin:0;font-size:11px;font-weight:700;color:var(--ink-primary);">${state.lang === 'en' ? hs.title.replace(/\s*\([^)]*[\u0600-\u06FF][^)]*\)/g, '').trim() : hs.title}</p><p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--accent-gold);">${hs.ex}</p></div>`;
           btn.addEventListener('click', (e) => {
             e.stopPropagation();
             const act = btn.classList.contains('active');
@@ -4619,12 +4680,12 @@
           if (prev.r >= maxRep) {
             overloadHtml = `<div class="overload-chip">${isEn ? `↑ Try +2.5kg (${prev.w + 2.5}kg)` : `↑ جرّب تزود +2.5kg (${prev.w + 2.5}kg)`}</div>`;
           } else {
-            overloadHtml = `<div class="overload-chip rep-aim">${isEn ? `🎯 Aim ${prev.r + 1} reps` : `🎯 استهدف ${prev.r + 1} عدات`}</div>`;
+            overloadHtml = `<div class="overload-chip rep-aim">${isEn ? `Aim ${prev.r + 1} reps` : `استهدف ${prev.r + 1} عدات`}</div>`;
           }
         }
         const repsWord = isEn ? 'reps' : 'عدات';
         const prevHtml = (prev
-          ? `<p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--ink-secondary);">LAST: <strong style="color:var(--ink-primary);">${prev.w}kg × ${prev.r}</strong> · 1RM <strong style="color:var(--accent-gold);">${prev.rm}kg</strong>${prev.isPr ? ' <span style="color:var(--emerald);">★ PR</span>' : ''}</p>`
+          ? `<p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--ink-secondary);">LAST: <strong style="color:var(--ink-primary);">${prev.w}kg × ${prev.r}</strong> · 1RM <strong style="color:var(--accent-gold);">${prev.rm}kg</strong>${prev.isPr ? ' <span style="color:var(--emerald);">PR</span>' : ''}</p>`
           : `<p style="margin:3px 0 0;font-size:11px;color:var(--ink-muted);">${dispMuscle} · ${ex.reps} ${repsWord}</p>`) + overloadHtml + warmupHtml;
 
         const saveLbl = isEn ? 'Save' : 'حفظ';
@@ -4652,7 +4713,7 @@
           : '';
         const savedNote = (state.exNotes && state.exNotes[curName]) ? state.exNotes[curName] : '';
         const noteHtml = savedNote
-          ? `<div class="ex-note-pill" data-edit-note="${escapeHtml(curName)}" title="${isEn ? 'Click to edit note' : 'اضغط لتعديل الملاحظة'}">📝 ${escapeHtml(savedNote)}</div>`
+          ? `<div class="ex-note-pill" data-edit-note="${escapeHtml(curName)}" title="${isEn ? 'Click to edit note' : 'اضغط لتعديل الملاحظة'}">${escapeHtml(savedNote)}</div>`
           : '';
         const isSetsOpen = Boolean(window.__openSetLoggers && window.__openSetLoggers[ex.uid]);
         const setsDoneCnt = curSetsArr.filter(s => s.done).length;
@@ -4688,7 +4749,7 @@
               ${ex.isPriority ? `<span class="focus-tag">${isEn ? 'FOCUS' : 'تركيز'}</span>` : ''}
               ${ex.isCustom ? `<span class="focus-tag">${isEn ? 'CUSTOM' : 'مخصص'}</span>` : ''}
               <button type="button" class="ex-mini-pill${isSetsOpen ? ' active' : ''}" data-toggle-sets="${ex.uid}">${setsBtnLbl} (${setsDoneCnt}/${curSetsArr.length})</button>
-              <button type="button" class="ex-mini-pill" data-edit-note="${escapeHtml(curName)}">📝 ${noteBtnLbl}</button>
+              <button type="button" class="ex-mini-pill" data-edit-note="${escapeHtml(curName)}">${noteBtnLbl}</button>
             </div>
             ${prevHtml}${lastSetsHtml}${noteHtml}${setLoggerBoxHtml}
           </td>
@@ -4843,8 +4904,7 @@
       tbody.querySelectorAll('[data-edit-note]').forEach(el => el.addEventListener('click', () => {
         const exName = el.dataset.editNote;
         const cur = (state.exNotes && state.exNotes[exName]) || '';
-        const promptMsg = state.lang === 'en'
-          ? `Exercise note for ${exName} (seat height, grip, cues):`
+        const promptMsg = state.lang === 'en'? `Exercise note for ${exName} (seat height, grip, cues):`
           : `ملاحظة التمرين لـ ${exName} (ارتفاع الكرسي، القبضة، تنبيه):`;
         const val = window.prompt(promptMsg, cur);
         if (val === null) return;
@@ -4867,8 +4927,7 @@
 
       const volTotals = { chest: 0, back: 0, legs: 0, arms: 0, shoulders: 0 };
       daysList.forEach(d => buildDayExercises(d, state.focus, state.style).forEach(ex => { if (volTotals[ex.group] !== undefined) volTotals[ex.group] += ex.sets; }));
-      const volLabels = state.lang === 'en'
-        ? { chest: 'Chest', back: 'Back', legs: 'Legs', arms: 'Arms & Forearms', shoulders: 'Shoulders' }
+      const volLabels = state.lang === 'en'? { chest: 'Chest', back: 'Back', legs: 'Legs', arms: 'Arms & Forearms', shoulders: 'Shoulders' }
         : { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', arms: 'الذراعين والسواعد', shoulders: 'الأكتاف' };
       const maxSets = Math.max(...Object.values(volTotals), 16);
       const volEl = document.getElementById('volumeBars');
@@ -4878,9 +4937,8 @@
         const pct = Math.min(100, Math.round((total / maxSets) * 100));
         const div = document.createElement('div');
         const zCls = total > 18 ? 'vol-zone-high' : (total >= 8 ? 'vol-zone-opt' : 'vol-zone-low');
-        const zLbl = state.lang === 'en'
-          ? (total > 18 ? 'High Focus ★' : (total >= 8 ? 'Optimal ✓' : 'Maint.'))
-          : (total > 18 ? 'تركيز عالي ★' : (total >= 8 ? 'مثالي ✓' : 'صيانة'));
+        const zLbl = state.lang === 'en'? (total > 18 ? 'High Focus ' : (total >= 8 ? 'Optimal ✓' : 'Maint.'))
+          : (total > 18 ? 'تركيز عالي ' : (total >= 8 ? 'مثالي ✓' : 'صيانة'));
         div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;"><span style="color:${isF ? 'var(--ink-primary)' : 'var(--ink-secondary)'};font-weight:${isF ? '700' : '400'};">${volLabels[grp]}<span class="vol-zone-pill ${zCls}">${zLbl}</span></span><span class="font-mono" dir="ltr" style="color:${isF ? 'var(--accent-gold)' : 'var(--ink-primary)'};">${total} sets/wk</span></div><div class="bar-track"><div class="bar-fill ${isF ? 'bar-gold' : 'bar-muted'}" style="width:${pct}%;"></div></div>`;
         volEl.appendChild(div);
       });
@@ -5015,26 +5073,21 @@
         document.getElementById('wtRate').textContent = `${rate > 0 ? '+' : ''}${rate.toFixed(2)} kg/wk`;
         if (sorted.length >= 4 && Math.abs(rate) <= 0.15) {
           document.getElementById('wtInsight').textContent = isEn
-            ? 'Your rolling average has plateaued — review calories or try a 5–7 day diet break at maintenance.'
-            : 'متوسطك ثابت تقريباً (Plateau) — راجع السعرات أو جرّب Diet Break 5–7 أيام على سعرات الثبات.';
+            ? 'Your rolling average has plateaued — review calories or try a 5–7 day diet break at maintenance.': 'متوسطك ثابت تقريباً (Plateau) — راجع السعرات أو جرّب Diet Break 5–7 أيام على سعرات الثبات.';
         } else if (rate < -0.15 && rate >= -0.9) {
           document.getElementById('wtInsight').textContent = isEn
-            ? 'Ideal, sustainable fat-loss pace that preserves muscle — stay on your current calories.'
-            : 'معدل نزول مثالي ومستدام بيحافظ على الكتلة العضلية — كمّل بنفس السعرات.';
+            ? 'Ideal, sustainable fat-loss pace that preserves muscle — stay on your current calories.': 'معدل نزول مثالي ومستدام بيحافظ على الكتلة العضلية — كمّل بنفس السعرات.';
         } else if (rate < -0.9) {
           document.getElementById('wtInsight').textContent = isEn
-            ? 'Losing weight a bit fast — watch your gym strength and keep protein high.'
-            : 'النزول سريع شوية — راقب أوزانك في الجيم وتأكد إن البروتين عالي.';
+            ? 'Losing weight a bit fast — watch your gym strength and keep protein high.': 'النزول سريع شوية — راقب أوزانك في الجيم وتأكد إن البروتين عالي.';
         } else {
           document.getElementById('wtInsight').textContent = isEn
-            ? 'Weight is trending upward — great if your goal is a lean bulk.'
-            : 'الوزن في اتجاه صاعد — ممتاز لو هدفك تضخيم نضيف.';
+            ? 'Weight is trending upward — great if your goal is a lean bulk.': 'الوزن في اتجاه صاعد — ممتاز لو هدفك تضخيم نضيف.';
         }
       } else {
         document.getElementById('wtRate').textContent = '-- kg/wk';
         document.getElementById('wtInsight').textContent = isEn
-          ? 'Weigh in each morning right after using the bathroom; after 2+ logs your true weekly trend appears.'
-          : 'سجّل وزنك الصبح بعد الحمام مباشرة؛ بعد تسجيلين أو أكتر بيظهرلك معدل التغير الأسبوعي الحقيقي.';
+          ? 'Weigh in each morning right after using the bathroom; after 2+ logs your true weekly trend appears.': 'سجّل وزنك الصبح بعد الحمام مباشرة؛ بعد تسجيلين أو أكتر بيظهرلك معدل التغير الأسبوعي الحقيقي.';
       }
 
       const pills = document.getElementById('wtRecentPills');
@@ -5719,7 +5772,7 @@
 
       const counts = {};
       used.forEach(p => { counts[p.w] = (counts[p.w] || 0) + 1; });
-      const summary = Object.entries(counts).map(([w, c]) => `<strong class="font-mono" dir="ltr" style="color:var(--accent-gold);">${w}kg × ${c}</strong>`).join('  +  ');
+      const summary = Object.entries(counts).map(([w, c]) => `<strong class="font-mono" dir="ltr" style="color:var(--accent-gold);">${w}kg × ${c}</strong>`).join('+  ');
       const actualTotal = bar + used.reduce((s, p) => s + p.w, 0) * 2;
       document.getElementById('plateBreakdown').innerHTML = used.length
         ? `<div style="margin-bottom:6px;">على كل جنب (<span class="font-mono" dir="ltr" style="color:var(--ink-primary);">${perSide} kg</span>):</div><div>${summary}</div><div style="margin-top:6px;font-size:11px;color:var(--ink-muted);">الإجمالي الفعلي مع البار (${bar}kg): <strong class="font-mono" style="color:var(--emerald);">${actualTotal} kg</strong></div>`
@@ -5841,7 +5894,7 @@
         { k: 'EXERCISES', v: `${doneEx} / ${exercises.length}` },
         { k: 'WORKING SETS', v: `${totalSets} SETS` },
         { k: 'VOLUME LIFTED', v: totalVol ? `${totalVol.toLocaleString()} kg` : `${state.style === 'hit' ? 'HIT' : 'VOL'}` },
-        { k: 'NEW PRs', v: prCount ? `${prCount} ★` : 'LOCKED IN' }
+        { k: 'NEW PRs', v: prCount ? `${prCount} ` : 'LOCKED IN' }
       ];
       stats.forEach((st, i) => {
         const col = i % 2, row = Math.floor(i / 2);
@@ -5936,7 +5989,7 @@
 
       const completedCount = Object.values(state.completedSets || {}).filter(Boolean).length;
       const streakDays = Math.max(1, Math.min(30, Math.ceil(completedCount / 4) + (state.weightHistory.length ? 1 : 0)));
-      document.getElementById('rdStreakVal').textContent = `${streakDays} أيام التزام 🔥`;
+      document.getElementById('rdStreakVal').textContent = `${streakDays} أيام التزام `;
       const sub = document.getElementById('drawerReadinessSub');
       if (sub) sub.textContent = `جاهزيتك اليوم: ${score}%`;
 
@@ -5995,8 +6048,7 @@
     function renderMealGen(shuffle) {
       if (shuffle) mealGenVariant = (mealGenVariant + 1) % MEAL_TEMPLATES.length;
       // Compute user's target calories using Mifflin-St Jeor
-      const bmr = state.gender === 'male'
-        ? (10 * state.weight + 6.25 * state.height - 5 * state.age + 5)
+      const bmr = state.gender === 'male'? (10 * state.weight + 6.25 * state.height - 5 * state.age + 5)
         : (10 * state.weight + 6.25 * state.height - 5 * state.age - 161);
       const targetCal = Math.max(1300, Math.round(bmr * state.activity + state.goalDelta));
 
@@ -6265,108 +6317,87 @@
       chest_incline: {
         anim: 'press_incline', tempo: '3-1-1-0',
         cues: ['اضبط البنش على زاوية 30° وثبّت لوح الكتف للخلف والأسفل.', 'انزل بالوزن ببطء (3 ثواني) بزاوية كوع 45° لحد مستوى أعلى الصدر.', 'ادفع لفوق في خط مستقيم من غير ما تفتح كوعك 90° أو ترفع كتفك.'],
-        mistake: 'رفع البنش لزاوية 45°+ بيحوّل الحمل للكتف الأمامي بدل الصدر العلوي.'
-      },
+        mistake: 'رفع البنش لزاوية 45°+ بيحوّل الحمل للكتف الأمامي بدل الصدر العلوي.'},
       chest_flat: {
         anim: 'press_flat', tempo: '3-1-1-0',
         cues: ['ثبّت رجلك على الأرض وافرد صدرك مع تقوّس خفيف طبيعي في أسفل الظهر.', 'انزل بالوزن لتحكم كامل لحد ما تحس بإطالة واضحة في ألياف الصدر.', 'ادفع بقوة لحد شبه فرد كامل للكوع مع عصر الصدر في القمة.'],
-        mistake: 'تنطيط الوزن على الصدر أو فتح الكوعين بشكل عمودي على الجذع.'
-      },
+        mistake: 'تنطيط الوزن على الصدر أو فتح الكوعين بشكل عمودي على الجذع.'},
       chest_fly: {
         anim: 'chest_fly', tempo: '3-1-1-1',
         cues: ['حافظ على ثنية خفيفة ثابتة في الكوع طول العدة كأنك بتحضن شجرة.', 'افتح دراعك ببطء لحد استطالة مريحة من غير ما كتفك يلف لقدام.', 'قرّب الكوعين من بعض في النص (مش كف الإيد بس) عشان تعصر الصدر.'],
-        mistake: 'ثني وفرد الكوع أثناء التمرين بيحوّل التفتيح لتمرين ضغط.'
-      },
+        mistake: 'ثني وفرد الكوع أثناء التمرين بيحوّل التفتيح لتمرين ضغط.'},
       back_lat_v: {
         anim: 'pulldown', tempo: '2-1-1-1',
         cues: ['امسك البار أوسع من عرض الكتف بشوية وميل جذعك للخلف 10–15°.', 'ابدأ الحركة بتنزيل الكتفين لتحت ثم اسحب بكوعك نحو الجنبين.', 'اوصل بالبار لأعلى الصدر واثبت ثانية قبل الصعود بتحكم كامل.'],
-        mistake: 'المرجحة بالظهر للخلف أو السحب بقوة البايسيبس بدل توجيه الكوع لتحت.'
-      },
+        mistake: 'المرجحة بالظهر للخلف أو السحب بقوة البايسيبس بدل توجيه الكوع لتحت.'},
       back_lat_h: {
         anim: 'row_horiz', tempo: '3-1-1-1',
         cues: ['ثبّت جسمك كويس واسحب المقبض في خط منخفض تجاه جيب البنطلون.', 'خلّي كوعك قريب جداً من جنبك عشان تستهدف ألياف المجنص السفلية.', 'مد دراعك لقدام في الاستطالة بس من غير ما تلف عمودك الفقري.'],
-        mistake: 'سحب الكوع لفوق ناحية الكتف بيقلل تفعيل المجنص ويشغّل الترابيس.'
-      },
+        mistake: 'سحب الكوع لفوق ناحية الكتف بيقلل تفعيل المجنص ويشغّل الترابيس.'},
       back_upper: {
         anim: 'row_horiz', tempo: '2-1-1-1',
         cues: ['ثبّت صدرك بالكامل على المسند واسحب بكوعين مفتوحين بزاوية 45–60°.', 'اعصر لوحي الكتف على بعض في نهاية السحب لمدة ثانية كاملة.', 'افرد دراعك ببطء لحد ما لوح الكتف يتمدد بالكامل للأمام.'],
-        mistake: 'رفع الصدر عن المسند أو استخدام وزن تقيل يخلي المدى الحركي نص عدة.'
-      },
+        mistake: 'رفع الصدر عن المسند أو استخدام وزن تقيل يخلي المدى الحركي نص عدة.'},
       shoulder_press: {
         anim: 'shoulder_press', tempo: '3-1-1-0',
         cues: ['قدّم كوعك شوية للأمام بزاوية 30° (مستوى اللوح) لحماية مفصل الكتف.', 'انزل لحد مستوى الدقن/الأذن بتحكم كامل من غير ما تقوس ضهرك.', 'ادفع لفوق لحد امتداد كامل مع ثبات الجذع والبطن مشدودة.'],
-        mistake: 'فرد الكوعين للجنب تماماً بيزوّد الضغط على أوتار الكتف.'
-      },
+        mistake: 'فرد الكوعين للجنب تماماً بيزوّد الضغط على أوتار الكتف.'},
       rear_delt: {
         anim: 'rear_delt', tempo: '2-1-1-1',
         cues: ['اضبط الكابل على مستوى الكتف وافتح دراعك للجنب والخلف في قوس واسع.', 'فكّر إنك بتدفع إيدك للخارج بعيد عن جسمك مش بتضم لوحي الكتف.', 'اثبت لحظة في أقصى انقباض وارجع ببطء من غير ما الوزن يقع.'],
-        mistake: 'عصر لوحي الكتف بقوة للداخل بيخلي الترابيس تسرق الشغل من الكتف الخلفي.'
-      },
+        mistake: 'عصر لوحي الكتف بقوة للداخل بيخلي الترابيس تسرق الشغل من الكتف الخلفي.'},
       side_delt: {
         anim: 'lateral_raise', tempo: '2-1-1-1',
         cues: ['ارفع دراعك بزاوية مائلة للأمام 30° (حرف Y) لحد مستوى الكتف فقط.', 'خلّي الكوع هو اللي بيقود الحركة مع ثنية خفيفة جداً ومستمرة.', 'انزل ببطء (2–3 ثواني) عشان تستفيد من التوتر في النزول.'],
-        mistake: 'رفع الكتفين ناحية الودان (Shrugging) أو المرجحة بالجذع.'
-      },
+        mistake: 'رفع الكتفين ناحية الودان (Shrugging) أو المرجحة بالجذع.'},
       biceps_inc: {
         anim: 'biceps_curl', tempo: '3-1-1-1',
         cues: ['اضبط البنش 45–60° وسيب دراعك متدلي ورا جسمك لتمديد الرأس الطويل.', 'ثبّت كوعك مكانه وارفع الدمبل بلف الكف لأعلى وعصر البايسيبس.', 'انزل ببطء لحد فرد شبه كامل للكوع عشان تاخد أقصى استطالة.'],
-        mistake: 'تقديم الكوع للأمام أثناء الرفع بيفقدك ميزة الاستطالة للـ Long Head.'
-      },
+        mistake: 'تقديم الكوع للأمام أثناء الرفع بيفقدك ميزة الاستطالة للـ Long Head.'},
       biceps_ham: {
         anim: 'biceps_curl', tempo: '2-1-1-1',
         cues: ['امسك الدمبل بقبضة محايدة (الإبهام لأعلى) وثبّت كوعك جنب جذعك.', 'ارفع الوزن بتحكم لحد انقباض البراكياليس والسواعد في القمة.', 'انزل ببطء كامل من غير ما تمرجح كتفك أو ضهرك.'],
-        mistake: 'المرجحة بالوسط عشان تشيل وزن أثقل من قدرتك الفعلية.'
-      },
+        mistake: 'المرجحة بالوسط عشان تشيل وزن أثقل من قدرتك الفعلية.'},
       triceps_oh: {
         anim: 'triceps_ext', tempo: '3-1-1-0',
         cues: ['ثبّت العضد فوق/خلف الراس عشان الرأس الطويل للترايسيبس يكون ممدود.', 'افرد الكوع بالكامل لقدام وفوق مع ثبات مفصل الكتف تماماً.', 'ارجع ببطء لأقصى ثني مريح للكوع عشان تاخد أعلى إطالة.'],
-        mistake: 'تحريك الكوعين للخارج أو تحريك الكتف بدل التركيز على مفصل الكوع بس.'
-      },
+        mistake: 'تحريك الكوعين للخارج أو تحريك الكتف بدل التركيز على مفصل الكوع بس.'},
       triceps_pd: {
         anim: 'triceps_ext', tempo: '2-1-1-1',
         cues: ['ثبّت كوعك لازق في جنبك وميل بجسمك ميل خفيف جداً للأمام.', 'اضغط البار لتحت لحد فرد كامل للكوع وعصر الترايسيبس ثانية.', 'اطلع بالساعد فقط لحد زاوية 90° تقريباً من غير ما كوعك يطلع لفوق.'],
-        mistake: 'الارتكاز بوزن جسمك فوق البار أو فتح الكوعين بعيد عن الجذع.'
-      },
+        mistake: 'الارتكاز بوزن جسمك فوق البار أو فتح الكوعين بعيد عن الجذع.'},
       forearms: {
         anim: 'biceps_curl', tempo: '2-1-1-1',
         cues: ['ثبّت ساعدك بالكامل على فخذك أو البنش وسيب الرسغ بس هو اللي يتحرك.', 'افتح صوابعك شوية في النزول وبعدين لف الرسغ لفوق بعصر واضح.', 'حافظ على حركة بطيئة ومضبوطة لحد الإحساس بحرقان الساعد.'],
-        mistake: 'تحريك الكوع أو الكتف مع الرسغ بيقلل العزل تماماً.'
-      },
+        mistake: 'تحريك الكوع أو الكتف مع الرسغ بيقلل العزل تماماً.'},
       quads_comp: {
         anim: 'leg_press', tempo: '3-1-1-0',
         cues: ['حط رجلك في النص السفلي للوحة بعرض الكتفين لزيادة ثني الركبة.', 'انزل ببطء لحد أقصى عمق من غير ما أسفل ضهرك يفصل عن المسند.', 'ادفع بكامل القدم ووقف قبل قفل مفصل الركبة تماماً في القمة.'],
-        mistake: 'قفل الركبة بالكامل بوزن تقيل أو رفع الحوض عن المسند في النزول.'
-      },
+        mistake: 'قفل الركبة بالكامل بوزن تقيل أو رفع الحوض عن المسند في النزول.'},
       quads_iso: {
         anim: 'leg_ext', tempo: '2-1-1-1',
         cues: ['اضبط مسند الضهر بحيث محور الجهاز يكون قصاد مفصل الركبة بالظبط.', 'امسك مقابض الكرسي بقوة عشان تثبّت حوضك وتمنع جسمك يترفع.', 'افرد رجلك بالكامل واثبت ثانية في القمة قبل النزول البطيء.'],
-        mistake: 'الركل السريع بالوزن (الاندفاع) بدون تحكم في النزول.'
-      },
+        mistake: 'الركل السريع بالوزن (الاندفاع) بدون تحكم في النزول.'},
       hams_hinge: {
         anim: 'hinge', tempo: '3-1-1-0',
         cues: ['اثنِ ركبتك ثنية خفيفة ثابتة وارجع بحوضك للخلف (Hip Hinge) وظهرك مستقيم.', 'خلّي البار/الدمبل ملامس لساقك وانزل لحد نص القصبة أو أقصى شد للخلفيات.', 'اطلع بدفع الحوض للأمام وعصر الجلوتس من غير ما تقوس ضهرك للخلف.'],
-        mistake: 'تقويس أسفل الظهر أو ثني الركبة زيادة فيتحول التمرين لسكوات.'
-      },
+        mistake: 'تقويس أسفل الظهر أو ثني الركبة زيادة فيتحول التمرين لسكوات.'},
       hams_curl: {
         anim: 'leg_curl', tempo: '2-1-1-1',
         cues: ['ثبّت الوسادة العلوية بقوة على الفخذين عشان حوضك ميتحركش.', 'اسحب كعبك للخلف وللأسفل لأقصى مدى حركي واثبت ثانية في الانقباض.', 'ارجع ببطء لحد فرد كامل للركبة عشان تاخد استطالة ممتازة للخلفيات.'],
-        mistake: 'رفع الحوض عن الكرسي أو سرعة الحركة في النصف الأول.'
-      },
+        mistake: 'رفع الحوض عن الكرسي أو سرعة الحركة في النصف الأول.'},
       calves: {
         anim: 'calf_raise', tempo: '2-2-1-1',
         cues: ['انزل بكعبك للآخر واثبت ثانيتين في أقصى استطالة تحت (ممنوع النط!).', 'اطلع على مشط رجلك لأعلى نقطة ممكنة واعصر السمانة ثانية.', 'حافظ على ركبتك مفرودة (أو شبه مفرودة) طول العدة.'],
-        mistake: 'التنطيط السريع بيخلي وتر أخيل يشيل الحمل بدل عضلة السمانة.'
-      },
+        mistake: 'التنطيط السريع بيخلي وتر أخيل يشيل الحمل بدل عضلة السمانة.'},
       adductors: {
         anim: 'chest_fly', tempo: '3-1-1-1',
         cues: ['ابدأ بأوسع فتحة مريحة عشان تاخد استطالة كاملة للعضلة الضامة.', 'ضم رجليك بتحكم تام واثبت ثانية في النص قبل الرجوع البطيء.', 'ثبّت ضهرك على المسند وما تميلش لقدام أثناء الضم.'],
-        mistake: 'خبط الأوزان في بعض بسرعة وعدم إعطاء العضلة وقت تحت التوتر.'
-      },
+        mistake: 'خبط الأوزان في بعض بسرعة وعدم إعطاء العضلة وقت تحت التوتر.'},
       abs: {
         anim: 'ab_crunch', tempo: '2-1-1-1',
         cues: ['ثبّت الحوض مكانك واثنِ العمود الفقري (قرّب القفص الصدري من الحوض).', 'طلّع النفس بالكامل وأنت بتنزل لتحت عشان تعصر عضلات البطن بعمق.', 'ارجع ببطء لحد استطالة البطن من غير ما تقعد على كعبك.'],
-        mistake: 'الانحناء من مفصل الحوض بظهر مفرود بيخلي عضلات الفخذ تشيل التمرين.'
-      }
+        mistake: 'الانحناء من مفصل الحوض بظهر مفرود بيخلي عضلات الفخذ تشيل التمرين.'}
     };
 
     function buildFormSvg(animType) {
@@ -6790,7 +6821,7 @@
       if (metaTc) metaTc.setAttribute('content', effectiveLight ? '#f5f2eb' : '#060607');
       document.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('active', b.dataset.themeOpt === state.theme));
       const hThemeBtn = document.getElementById('btnHeaderTheme');
-      if (hThemeBtn) hThemeBtn.textContent = effectiveLight ? '☀' : '☾';
+      if (hThemeBtn) hThemeBtn.innerHTML = effectiveLight ? '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>' : '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
       if (typeof renderWeightTracker === 'function' && typeof state !== 'undefined' && state.weightHistory) {
         try { renderWeightTracker(); } catch (_) {}
       }
@@ -6808,10 +6839,9 @@
         th_done: 'تم', th_ex: 'التمرين والسجل', th_sets: 'مجموعات', th_rir: 'RIR', th_log: 'الوزن × العدات', th_alt: 'بديل',
         env_gym: 'جيم · Gym', env_home: 'البيت · Home (وزن جسم / دمبلز)',
         style_hit: 'شدة عالية · 2 Sets', style_vol: 'حجم متوازن · 3 Sets',
-        live_start: '▶ بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
-        autorest_on: '⏱ راحة تلقائية: ON', autorest_off: '⏱ راحة تلقائية: OFF',
-        lang_badge: 'عربي'
-      },
+        live_start: 'بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
+        autorest_on: 'راحة تلقائية: ON', autorest_off: 'راحة تلقائية: OFF',
+        lang_badge: 'عربي'},
       mix: {
         menu: 'القائمة', nav_anatomy: 'التشريح والجداول', nav_calories: 'السعرات والوزن', nav_scanner: 'كاميرا السعرات',
         mob_anatomy: 'التشريح', mob_calories: 'السعرات', mob_scanner: 'الكاميرا', mob_tools: 'الأدوات',
@@ -6819,10 +6849,9 @@
         th_done: 'تم', th_ex: 'التمرين والسجل', th_sets: 'مجموعات', th_rir: 'RIR', th_log: 'الوزن × العدات', th_alt: 'بديل',
         env_gym: 'جيم · Gym', env_home: 'البيت · Home (وزن جسم / دمبلز)',
         style_hit: 'شدة عالية · 2 Sets', style_vol: 'حجم متوازن · 3 Sets',
-        live_start: '▶ بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
-        autorest_on: '⏱ راحة تلقائية: ON', autorest_off: '⏱ راحة تلقائية: OFF',
-        lang_badge: 'ميكس'
-      },
+        live_start: 'بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
+        autorest_on: 'راحة تلقائية: ON', autorest_off: 'راحة تلقائية: OFF',
+        lang_badge: 'ميكس'},
       en: {
         menu: 'Menu', nav_anatomy: 'Anatomy & Splits', nav_calories: 'Calories & Weight', nav_scanner: 'AI Food Cam',
         mob_anatomy: 'Anatomy', mob_calories: 'Calories', mob_scanner: 'Camera', mob_tools: 'Tools',
@@ -6830,17 +6859,55 @@
         th_done: 'Done', th_ex: 'Exercise & History', th_sets: 'Sets', th_rir: 'RIR', th_log: 'Weight × Reps', th_alt: 'Actions',
         env_gym: 'Gym Equipment', env_home: 'Home (Bodyweight & DB)',
         style_hit: 'High Intensity · 2 Sets', style_vol: 'Balanced Volume · 3 Sets',
-        live_start: '▶ Start Live Session', live_stop: '■ Finish Session',
-        autorest_on: '⏱ Auto-Rest: ON', autorest_off: '⏱ Auto-Rest: OFF',
-        lang_badge: 'EN'
-      }
+        live_start: 'Start Live Session', live_stop: '■ Finish Session',
+        autorest_on: 'Auto-Rest: ON', autorest_off: 'Auto-Rest: OFF',
+        lang_badge: 'EN'}
     };
 
 
     // =========================================================================
     // FULL 100% BILINGUAL ENGINE (STRICT ARABIC RTL <-> STRICT ENGLISH LTR)
     // =========================================================================
-    const AR_TO_EN = {"القائمة": "Menu", "التشريح والجداول": "Anatomy & Splits", "السعرات والوزن": "Calories & Weight", "كاميرا السعرات": "AI Meal Scanner", "ميكس": "EN", "عربي": "عربي", "ثبّت التطبيق على شاشتك الرئيسية": "Install App on Your Home Screen", "فهمت، تمام": "Got It", "تم الحفظ": "Saved", "تحديث جديد جاهز للتطبيق": "New App Update Ready", "تحديث الآن": "Update Now", "تسجيل الدخول لحسابك": "Sign In to Your Account", "كل أوزانك ووجباتك وسجل وزنك بتتحفظ تلقائياً تحت حسابك على الجهاز ده حتى لو قفلت النت، وتقدر تصدّرها JSON لأي جهاز تاني.": "All your weights, meals, and logs save automatically offline on this device, and you can export them as JSON anytime.", "تسجيل دخول": "Sign In", "حساب جديد": "Create Account", "اسم المستخدم": "Username", "كلمة المرور": "Password", "دخول وحفظ بياناتي": "Sign In & Save Data", "دخول سريع كضيف": "Quick Guest Access", "تسجيل خروج": "Sign Out", "سرعة عرض العدة:": "Rep Demo Speed:", "عادي 1.0×": "Normal 1.0×", "بطيء 0.5×": "Slow 0.5×", "تجنّب الغلطة دي:": "Avoid This Mistake:", "فيديو حقيقي (YouTube Shorts)": "Real Form Video (YouTube Shorts)", "أنت أوفلاين دلوقتي — الأنيميشن ونقاط الأداء شغالين معاك كاملين، وزر يوتيوب هيفتح تلقائياً أول ما النت يرجع.": "You're offline right now — form cues and animations still work, and YouTube opens once you're back online.", "القائمة والأدوات المتقدمة": "Menu & Pro Tools", "اللغة · LANGUAGE": "LANGUAGE", "عربي كامل": "عربي", "الإضاءة والمظهر · THEME": "APPEARANCE · THEME", "داكن ☾": "Dark ☾", "فاتح ☀": "Light ☀", "تلقائي ◐": "Auto ◐", "التمرين والأداء · TRAINING": "TRAINING & PERFORMANCE", "اختيار 1–3 نقاط ضعف + 45+ جدول": "Pick 1–3 weak points + 45+ splits", "تبديل جيم / البيت": "Switch Gym / Home", "الوضع الحالي: الجيم": "Current Mode: Gym", "الوضع الحالي: البيت": "Current Mode: Home", "حاسبة أقراص البار": "Barbell Plate Calculator", "اعرف تحط كام طارة على كل جنب": "Exact plates to load per side", "تشغيل مؤقت الراحة": "Launch Rest Timer", "عدّ تنازلي بالصوت بين المجموعات": "Audio countdown between sets", "فحص الجاهزية والاستشفاء": "Readiness & Recovery Check", "فحص النوم والطاقة والتعافي + Deload": "Sleep, energy, soreness + Deload", "بطاقة مشاركة التمرينة (PNG)": "Workout Share Card (PNG)", "تصميم ستوري جاهز للحفظ والمشاركة": "Story-ready card to save & share", "التغذية والقياسات · NUTRITION & BODY": "NUTRITION & BODY METRICS", "حاسبة السعرات والوزن": "Calorie & Weight Tracker", "31 أكلة مصرية + رادار ثبات الوزن": "31 Egyptian foods + plateau radar", "كاميرا السعرات بالـ AI": "AI Meal Scanner", "تحليل الصور + معايرة الجرامات والزيت": "Photo analysis + gram & oil tuning", "حاسبة نسبة الدهون": "Body Fat Calculator", "US Navy Body Fat % + الكتلة العضلية": "US Navy Body Fat % + Lean Mass", "مولّد يوم وجبات مصري كامل": "Full-Day Meal Generator", "4 وجبات متظبطة أوتوماتيك على سعراتك": "4 meals auto-scaled to your targets", "خطة الأكل (4 أيام) + المشتريات": "4-Day Diet Plan + Grocery List", "وصفات بالمقادير + تبديل وجبات + أسعار السوق": "Recipes, swaps & market prices", "مشروبات وسناكس وحلويات": "Drinks, Snacks & Sweets", "شاي بالسكر واللبن + قهوة + سناكس سريعة": "Tea, coffee, sugar/milk & quick snacks", "المتابعة الأسبوعية والتطور (Check-In)": "Weekly Check-In & Progress Hub", "تعديل السعرات التلقائي + صور قبل/بعد + القياسات": "Adaptive calories + before/after + tape", "حسابك والنسخة الاحتياطية": "Account & Local Backup", "تسجيل الدخول وحفظ بياناتك محلياً": "Sign in & save your data locally", "تثبيت التطبيق على موبايلك": "Install App on Your Phone", "يشتغل كأبلكيشن Full Screen أوفلاين (Android & iOS)": "Runs full-screen 100% offline (iOS & Android)", "الوزن المطلوب (kg)": "Target Weight (kg)", "وزن البار": "Barbell Weight", "20 kg (أوليمبي قياسي)": "20 kg (Standard Olympic)", "15 kg (سميث / متوسط)": "15 kg (Smith / Women's Bar)", "10 kg (بار زجزاج EZ)": "10 kg (EZ Curl Bar)", "حاسبة نسبة الدهون والكتلة العضلية": "Body Fat & Lean Mass Calculator", "محيط الوسط عند السرة (سم)": "Waist at Navel (cm)", "محيط الرقبة (سم)": "Neck Circumference (cm)", "تستخدم معادلة البحرية الأمريكية مع طولك ووزنك المسجلين في قسم السعرات لتقدير نسبة الدهون والوزن المستهدف للتنشيف.": "Uses the US Navy formula with your height & weight from Calories to estimate body fat % and target lean weight.", "بطاقة إنجاز التمرينة": "Workout Achievement Card", "حفظ البطاقة كصورة PNG": "Save Card as PNG", "إغلاق": "Close", "فحص الجاهزية قبل التمرين": "Pre-Workout Readiness Check", "ساعات النوم أمس": "Last Night's Sleep (hrs)", "مستوى الطاقة والتركيز (1–10)": "Energy & Focus Level (1–10)", "إجهاد العضلات / الوجع (1 خفيف — 10 شديد)": "Muscle Soreness (1 light — 10 severe)", "سلسلة التزامك (Workout Streak):": "Workout Streak:", "1 يوم": "1 Day", "يوم أكل مصري متظبط على سعراتك": "Full-Day Meal Plan Scaled to Your Targets", "أضف اليوم بالكامل لسجلي": "Log Entire Day", "خطة تانية ↻": "Another Plan ↻", "طريقة التحضير": "Recipe & Prep", "المقادير (بالجرام وبالمعيار المنزلي)": "Ingredients (Grams & Household Measures)", "الأوزان للأكل زي ما هو مكتوب (الأرز والمكرونة والبقوليات واللحمة بالوزن بعد الطبخ).": "Weights are listed as served (rice, pasta, legumes & meat are cooked weight).", "خطوات التحضير": "Preparation Steps", "أكلتها — سجّلها في يومي ✓": "I Ate This — Log to Today ✓", "بدّل الوجبة ببديل مكافئ": "Swap for a Macro-Matched Meal", "اختار أي بديل بنفس السعرات والبروتين تقريباً — بيتحدث تلقائياً في خطتك وقائمة المشتريات.": "Pick any equivalent swap — your 4-day plan and grocery list update automatically.", "الكل": "All", "مشروبات ساخنة": "Hot Drinks", "باردة وعصاير": "Cold & Juices", "سناكس وحلويات": "Snacks & Sweets", "فاكهة": "Fruits", "→ رجوع للقائمة": "← Back to List", "شاي": "Tea", "الكوباية ≈ 200 مل": "1 Cup ≈ 200 ml", "كام معلقة سكر في الكوباية؟ (16 سعرة / معلقة)": "Sugar spoons per cup? (16 kcal / tsp)", "1 معلقة": "1 tsp", "من غير لبن": "No Milk", "شوية لبن": "Splash of Milk", "نص لبن": "Half Milk", "الكمية / عدد الحصص": "Quantity / Servings", "18 سعرة": "18 kcal", "بروتين 0 جم · كارب 4 جم · دهون 0 جم": "Protein 0g · Carbs 4g · Fat 0g", "ضيفها ليومي ✓": "Add to Today ✓", "المتابعة الأسبوعية وتطور جسمك": "Weekly Check-In & Body Progress", "مراجعة ذكية": "Smart Check-In", "صور التطور": "Progress Photos", "القياسات": "Tape Measures", "تقرير الأسبوع": "Weekly Report", "تطبيق تعديل السعرات تلقائياً ✓": "Apply Calorie Adjustment ✓", "🔒 الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.": "🔒 Photos are compressed and stored 100% locally on your device — never uploaded.", "+ إضافة صورة اليوم": "+ Add Today's Photo", "ارفع صورتين (مثلاً أسبوع 1 وأسبوع 4) عشان يشتغل سلايدر المقارنة": "Upload 2 photos (e.g., Week 1 & Week 4) to unlock the interactive", "قبل / بعد": "Before / After", "مباشرة هنا.": "comparison slider right here.", "قبل": "Before", "بعد": "After", "الوسط عند السرة (سم)": "Waist at Navel (cm)", "الصدر (سم)": "Chest (cm)", "الذراع (سم)": "Arm (cm)", "الفخذ (سم)": "Thigh (cm)", "حفظ قياسات النهاردة ✓": "Save Today's Measurements ✓", "نسخ التقرير 📋": "Copy Report 📋", "مشاركة واتساب ↗": "Share WhatsApp ↗", "ابدأ": "Start", "ثبّت Anatomy Split كأبلكيشن على موبايلك": "Install Anatomy Split on Your Phone", "أيقونة مستقلة + فتح Full Screen + أوفلاين 100%": "Home Screen icon + Full Screen + 100% Offline", "تثبيت الآن": "Install Now", "التزامك الأسبوعي": "Weekly Consistency", "اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين": "Tap any day to toggle, or it logs automatically with your first exercise", "🔥 0 أيام": "🔥 0 Days", "نقاط ضعفك (اختار 1 إلى 3):": "Weak Points (Pick 1 to 3):", "صدر ✓": "Chest ✓", "ظهر": "Back", "ذراعين": "Arms", "أرجل": "Legs", "أكتاف": "Shoulders", "تركيز كامل على الصدر العلوي والداخلي": "Full Priority on Upper & Inner Chest", "لو الصدر نقطة ضعف عندك، الجدول بيحطه أول عضلة في أيام الدفع والجزء الأمامي بأعلى كفاءة عصبية، مع توزيع زوايا مائلة ومستوية عشان تبني امتلاء حقيقي بدون إجهاد لمفصل الكتف.": "When Chest is your priority, it opens every Push/Anterior session at peak neural drive with balanced incline and flat angles for full thickness without shoulder strain.", "أيام التمرين في الأسبوع": "Training Days / Week", "أسلوب الشدة والحجم": "Intensity & Volume Style", "شدة عالية · 2 Sets": "High Intensity · 2 Sets", "حجم متوازن · 3 Sets": "Balanced Volume · 3 Sets", "مكان التمرين (Gym / Home)": "Training Location (Gym / Home)", "جيم · Gym": "Gym", "البيت · Home (وزن جسم / دمبلز)": "Home (Bodyweight / Dumbbells)", "نظام التوزيع (Split System)": "Split System", "اعرض الجدول المفصّل": "View Full Split", "نسخ الجدول": "Copy Split", "طباعة / PDF": "Print / PDF", "بطاقة التمرين (Story PNG)": "Workout Card (Story PNG)", "جدول Anterior / Posterior — تركيز صدر": "Anterior / Posterior Split — Chest Focus", "المدة:": "Duration:", "45–55 دقيقة": "45–55 min", "التقدم:": "Progression:", "الراحة:": "Rest:", "2.5–3 د مركب · 90 ث عزل": "2.5–3m compounds · 90s isolation", "▶ بدء التمرينة المباشرة": "▶ Start Live Session", "⏱ راحة تلقائية: ON": "⏱ Auto-Rest: ON", "اليوم الأول": "Day 1", "تم": "Done", "التمرين والسجل": "Exercise & Log", "مجموعات": "Sets", "الوزن × العدات": "Weight × Reps", "بديل": "Swap", "توزيع المجموعات الأسبوعي": "Weekly Set Distribution", "توجيه التنفيذ الذكي": "Smart Execution Note", "التغذية وخطة الأكل المصرية": "Nutrition & Meal Planner", "☕ مشروبات وحلويات": "☕ Drinks & Snacks", "📈 المتابعة والتطور": "📈 Weekly Check-In", "تصفير سجل اليوم": "Reset Today's Log", "النهاردة": "Today", "خطة الأكل (4 أيام)": "4-Day Diet Plan", "المشتريات": "Grocery List", "بياناتك وهدفك": "Your Stats & Goal", "ذكر": "Male", "أنثى": "Female", "الوزن (كجم)": "Weight (kg)", "الطول (سم)": "Height (cm)", "السن": "Age", "مستوى النشاط الأسبوعي": "Weekly Activity Level", "خامل (بدون تمرين تقريباً)": "Sedentary (Little to no exercise)", "نشاط خفيف (1–3 أيام تمرين)": "Lightly Active (1–3 days/week)", "نشاط متوسط (4–5 أيام جيم + كارديو)": "Moderately Active (4–5 gym + cardio)", "نشاط عالي (6 أيام تمرين شديد)": "Very Active (6 intense days/week)", "نشاط رياضي مكثف جداً": "Athlete (Very heavy training)", "الهدف الحالي": "Current Goal", "تنشيف متوازن (-500)": "Balanced Cut (-500 kcal)", "تنشيف سريع (-700)": "Aggressive Cut (-700 kcal)", "ثبات وزن (0)": "Maintenance (0 kcal)", "تضخيم نضيف (+300)": "Lean Bulk (+300 kcal)", "نسبة البروتين لكل كجم": "Protein per kg", "سعراتك المستهدفة يومياً (متطابقة 100%)": "Daily Target Calories (100% Macro-Matched)", "بروتين": "Protein", "كارب": "Carbs", "دهون": "Fat", "تقدمك النهاردة من السجل": "Today's Logged Progress", "متبقي 2,350 سعرة": "2,350 kcal remaining", "السعرات": "Calories", "البروتين": "Protein", "الكارب": "Carbs", "الدهون": "Fat", "المية اليومية": "Daily Hydration", "كارديو النهاردة": "Today's Cardio", "30 دقيقة Incline Treadmill": "30 min Incline Treadmill", "لسه مخلصتش": "Not Done Yet", "متتبع الوزن الأسبوعي (بدون خداع ذبذبة المية)": "Weekly Weight Trend (No Water-Weight Noise)", "+ سجّل وزن الصبح": "+ Log Morning Weight", "متوسط آخر 7 أيام": "7-Day Rolling Avg", "معدل التغير الأسبوعي": "Weekly Rate of Change", "تشخيص الحالة": "Status Diagnosis", "سجّل وزنك الصبح بعد الحمام مباشرة؛ بعد تسجيلين أو أكتر بيظهرلك معدل التغير الأسبوعي الحقيقي.": "Weigh in each morning right after using the bathroom; after 2+ logs your true weekly trend appears.", "أضف أكلة من قاعدة الأكل المصري": "Add Food from Database", "سجل وجبات النهاردة": "Today's Food Log", "خطة متظبطة أوتوماتيك على سعراتك وبروتينك": "Auto-Scaled to Your Exact Calories & Protein", "التكلفة التقديرية ~135 جنيه / يوم": "Est. Cost ~135 EGP / day", "قائمة المشتريات الذكية": "Smart Grocery List", "تصفير": "Reset", "3 أيام": "3 Days", "5 أيام": "5 Days", "7 أيام (أسبوع)": "7 Days (Week)", "الأرز والبقوليات واللحوم بتتحول تلقائياً لوزن الشراء الني / الجاف.": "Rice, legumes & meats are automatically converted to raw / dry shopping weights.", "الإجمالي التقديري ≈ 0 جنيه": "Estimated Total ≈ 0 EGP", "صوّر أكلك واحسب سعراته بدقة": "Snap Your Meal & Count Calories Accurately", "إعدادات Gemini Vision API": "Gemini Vision API Settings", "تفعيل التحليل الحي بالذكاء الاصطناعي (يعمل تلقائياً عند وجود نت)": "Enable Live AI Photo Analysis (works automatically when online)", "ضيف مفتاح Google AI Studio المجاني عشان أي صورة ترفعها وانت فاتح نت تتحلل حياً. في حالة الأوفلاين بيفتح لك مُدقق الطبق اليدوي فوراً.": "Add your free Google AI Studio key to analyze uploaded meal photos live. When offline, the manual plate verifier opens instantly.", "احصل على مفتاح مجاني": "Get Free API Key", "حفظ المفتاح": "Save Key", "مسح": "Clear", "افتح الكاميرا أو اسحب صورة الطبق هنا": "Open Camera or Drop Your Meal Photo Here", "JPG, PNG, WEBP — يدعم تصوير الموبايل مباشرة": "JPG, PNG, WEBP — supports mobile camera directly", "اختيار صورة / كاميرا": "Choose Photo / Camera", "تحليل الصورة الآن": "Analyze Photo Now", "تغيير الصورة": "Change Photo", "أو جرّب فوراً على وجبة مصرية جاهزة (تعمل أوفلاين 100%):": "Or test instantly with a ready Egyptian meal (100% offline):", "غداء تنشيف: صدور فراخ + رز + سلطة": "Cut Lunch: Grilled Chicken + Rice + Salad", "فطار مصري: 3 بيض + جبنة قريش + عيش بلدي": "Egyptian Breakfast: 3 Eggs + Cottage Cheese + Baladi Bread", "طبق كشري مصري متوسط + صلصة وتقلية": "Medium Egyptian Koshary Bowl + Sauce", "ملحوظة دقة 100% (بأمانة علمية)": "100% Accuracy Note (Honest Science)", "أي كاميرا ذكاء اصطناعي بتدي تقدير بصري بدقة 75–85% بس بسبب الزيت المخفي والوزن التقريبي. عدّل الجرامات ومعلقة الزيت من السلايدر اللي جنب النتيجة عشان توصل لدقة 98–100%.": "Any AI camera estimates visuals at ~75–85% accuracy due to hidden cooking oil and portion variance. Fine-tune grams and oil teaspoons beside the result to reach 98–100% accuracy.", "نتيجة التحليل ومُدقق الجرامات": "Analysis Result & Gram Verifier", "ارفع صورة أو اختار وجبة تجريبية عشان تشوف التفصيل الكامل": "Upload a photo or pick a sample meal to see the full breakdown", "مفيش عناصر محللة لسه — ارفع صورة أكلك أو اختار وجبة من اليمين": "No items analyzed yet — upload a meal photo or pick a sample meal", "تعديل الدهون المخفية (زيت / سمنة)": "Hidden Cooking Fat Adjustment (Oil / Ghee)", "0 معلقة صغيرة (+0 kcal)": "0 tsp (+0 kcal)", "+ مكون": "+ Ingredient", "أضف الوجبة لسجل النهاردة": "Add Meal to Today's Log", "تطوير": "Built by", "عمر عبد الباقي": "Omar Abdelbaki", "· يعمل أوفلاين بالكامل": "· 100% Offline Ready", "تصدير نسخة احتياطية (JSON)": "Export Backup (JSON)", "استرجاع نسخة": "Restore Backup", "التشريح": "Anatomy", "الكاميرا": "Scanner", "الأدوات": "Tools"};
+    
+    const UI_SVG = {
+      coffee: '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 8h1a4 4 0 1 1 0 8h-1"/><path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>',
+      cup: '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 8 1.75 12.28a2 2 0 0 0 2 1.72h4.54a2 2 0 0 0 2-1.72L18 8"/><path d="M5 8h14"/><path d="M12 8V4l2-2"/></svg>',
+      cookie: '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10 4 4 0 0 1-5-5 4 4 0 0 1-5-5"/><path d="M8.5 8.5v.01"/><path d="M16 15.5v.01"/><path d="M12 12v.01"/><path d="M11 17v.01"/><path d="M7 14v.01"/></svg>',
+      leaf: '<svg class="ui-ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>',
+      utensils: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></svg>',
+      protein: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>',
+      grain: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 22 16 8"/><path d="M3.47 12.53 5 11l1.53 1.53a3.5 3.5 0 0 1 0 4.94L5 19l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/><path d="M7.47 8.53 9 7l1.53 1.53a3.5 3.5 0 0 1 0 4.94L9 15l-1.53-1.53a3.5 3.5 0 0 1 0-4.94Z"/></svg>',
+      droplet: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
+      flame: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>',
+      clock: '<svg class="ui-ico" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+      book: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>',
+      repeat: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 0 1 4-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg>',
+      shuffle: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/><polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/><line x1="4" y1="4" x2="9" y2="9"/></svg>',
+      play: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg>',
+      stop: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="2"/></svg>',
+      timer: '<svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="10" y1="2" x2="14" y2="2"/><line x1="12" y1="14" x2="15" y2="11"/><circle cx="12" cy="14" r="8"/></svg>',
+      sun: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>',
+      moon: '<svg class="ui-ico" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>'};
+    function getDrinkSvg(cat) {
+      if (cat === 'hot') return UI_SVG.coffee;
+      if (cat === 'cold') return UI_SVG.cup;
+      if (cat === 'fruit') return UI_SVG.leaf;
+      return UI_SVG.cookie;
+    }
+    function getSlotSvg(slot) {
+      if (slot === 'الفطار' || slot === 'Breakfast') return UI_SVG.sun;
+      if (slot === 'العشاء' || slot === 'Dinner') return UI_SVG.moon;
+      if (slot === 'سناك 1' || slot === 'Snack 1') return UI_SVG.coffee;
+      return UI_SVG.utensils;
+    }
+    function getAisleSvg(cat) {
+      if (cat === 'protein') return UI_SVG.protein;
+      if (cat === 'carbs') return UI_SVG.grain;
+      if (cat === 'dairy_legumes') return UI_SVG.droplet;
+      return UI_SVG.leaf;
+    }
+
+    const AR_TO_EN = {"القائمة": "Menu", "التشريح والجداول": "Anatomy & Splits", "السعرات والوزن": "Calories & Weight", "كاميرا السعرات": "AI Meal Scanner", "ميكس": "EN", "عربي": "عربي", "ثبّت التطبيق على شاشتك الرئيسية": "Install App on Your Home Screen", "فهمت، تمام": "Got It", "تم الحفظ": "Saved", "تحديث جديد جاهز للتطبيق": "New App Update Ready", "تحديث الآن": "Update Now", "تسجيل الدخول لحسابك": "Sign In to Your Account", "كل أوزانك ووجباتك وسجل وزنك بتتحفظ تلقائياً تحت حسابك على الجهاز ده حتى لو قفلت النت، وتقدر تصدّرها JSON لأي جهاز تاني.": "All your weights, meals, and logs save automatically offline on this device, and you can export them as JSON anytime.", "تسجيل دخول": "Sign In", "حساب جديد": "Create Account", "اسم المستخدم": "Username", "كلمة المرور": "Password", "دخول وحفظ بياناتي": "Sign In & Save Data", "دخول سريع كضيف": "Quick Guest Access", "تسجيل خروج": "Sign Out", "سرعة عرض العدة:": "Rep Demo Speed:", "عادي 1.0×": "Normal 1.0×", "بطيء 0.5×": "Slow 0.5×", "تجنّب الغلطة دي:": "Avoid This Mistake:", "فيديو حقيقي (YouTube Shorts)": "Real Form Video (YouTube Shorts)", "أنت أوفلاين دلوقتي — الأنيميشن ونقاط الأداء شغالين معاك كاملين، وزر يوتيوب هيفتح تلقائياً أول ما النت يرجع.": "You're offline right now — form cues and animations still work, and YouTube opens once you're back online.", "القائمة والأدوات المتقدمة": "Menu & Pro Tools", "اللغة · LANGUAGE": "LANGUAGE", "عربي كامل": "عربي", "الإضاءة والمظهر · THEME": "APPEARANCE · THEME", "داكن ": "Dark ", "فاتح ": "Light ", "تلقائي ◐": "Auto ◐", "التمرين والأداء · TRAINING": "TRAINING & PERFORMANCE", "اختيار 1–3 نقاط ضعف + 45+ جدول": "Pick 1–3 weak points + 45+ splits", "تبديل جيم / البيت": "Switch Gym / Home", "الوضع الحالي: الجيم": "Current Mode: Gym", "الوضع الحالي: البيت": "Current Mode: Home", "حاسبة أقراص البار": "Barbell Plate Calculator", "اعرف تحط كام طارة على كل جنب": "Exact plates to load per side", "تشغيل مؤقت الراحة": "Launch Rest Timer", "عدّ تنازلي بالصوت بين المجموعات": "Audio countdown between sets", "فحص الجاهزية والاستشفاء": "Readiness & Recovery Check", "فحص النوم والطاقة والتعافي + Deload": "Sleep, energy, soreness + Deload", "بطاقة مشاركة التمرينة (PNG)": "Workout Share Card (PNG)", "تصميم ستوري جاهز للحفظ والمشاركة": "Story-ready card to save & share", "التغذية والقياسات · NUTRITION & BODY": "NUTRITION & BODY METRICS", "حاسبة السعرات والوزن": "Calorie & Weight Tracker", "31 أكلة مصرية + رادار ثبات الوزن": "31 Egyptian foods + plateau radar", "كاميرا السعرات بالـ AI": "AI Meal Scanner", "تحليل الصور + معايرة الجرامات والزيت": "Photo analysis + gram & oil tuning", "حاسبة نسبة الدهون": "Body Fat Calculator", "US Navy Body Fat % + الكتلة العضلية": "US Navy Body Fat % + Lean Mass", "مولّد يوم وجبات مصري كامل": "Full-Day Meal Generator", "4 وجبات متظبطة أوتوماتيك على سعراتك": "4 meals auto-scaled to your targets", "خطة الأكل (4 أيام) + المشتريات": "4-Day Diet Plan + Grocery List", "وصفات بالمقادير + تبديل وجبات + أسعار السوق": "Recipes, swaps & market prices", "مشروبات وسناكس وحلويات": "Drinks, Snacks & Sweets", "شاي بالسكر واللبن + قهوة + سناكس سريعة": "Tea, coffee, sugar/milk & quick snacks", "المتابعة الأسبوعية والتطور (Check-In)": "Weekly Check-In & Progress Hub", "تعديل السعرات التلقائي + صور قبل/بعد + القياسات": "Adaptive calories + before/after + tape", "حسابك والنسخة الاحتياطية": "Account & Local Backup", "تسجيل الدخول وحفظ بياناتك محلياً": "Sign in & save your data locally", "تثبيت التطبيق على موبايلك": "Install App on Your Phone", "يشتغل كأبلكيشن Full Screen أوفلاين (Android & iOS)": "Runs full-screen 100% offline (iOS & Android)", "الوزن المطلوب (kg)": "Target Weight (kg)", "وزن البار": "Barbell Weight", "20 kg (أوليمبي قياسي)": "20 kg (Standard Olympic)", "15 kg (سميث / متوسط)": "15 kg (Smith / Women's Bar)", "10 kg (بار زجزاج EZ)": "10 kg (EZ Curl Bar)", "حاسبة نسبة الدهون والكتلة العضلية": "Body Fat & Lean Mass Calculator", "محيط الوسط عند السرة (سم)": "Waist at Navel (cm)", "محيط الرقبة (سم)": "Neck Circumference (cm)", "تستخدم معادلة البحرية الأمريكية مع طولك ووزنك المسجلين في قسم السعرات لتقدير نسبة الدهون والوزن المستهدف للتنشيف.": "Uses the US Navy formula with your height & weight from Calories to estimate body fat % and target lean weight.", "بطاقة إنجاز التمرينة": "Workout Achievement Card", "حفظ البطاقة كصورة PNG": "Save Card as PNG", "إغلاق": "Close", "فحص الجاهزية قبل التمرين": "Pre-Workout Readiness Check", "ساعات النوم أمس": "Last Night's Sleep (hrs)", "مستوى الطاقة والتركيز (1–10)": "Energy & Focus Level (1–10)", "إجهاد العضلات / الوجع (1 خفيف — 10 شديد)": "Muscle Soreness (1 light — 10 severe)", "سلسلة التزامك (Workout Streak):": "Workout Streak:", "1 يوم": "1 Day", "يوم أكل مصري متظبط على سعراتك": "Full-Day Meal Plan Scaled to Your Targets", "أضف اليوم بالكامل لسجلي": "Log Entire Day", "خطة تانية ↻": "Another Plan ↻", "طريقة التحضير": "Recipe & Prep", "المقادير (بالجرام وبالمعيار المنزلي)": "Ingredients (Grams & Household Measures)", "الأوزان للأكل زي ما هو مكتوب (الأرز والمكرونة والبقوليات واللحمة بالوزن بعد الطبخ).": "Weights are listed as served (rice, pasta, legumes & meat are cooked weight).", "خطوات التحضير": "Preparation Steps", "أكلتها — سجّلها في يومي ✓": "I Ate This — Log to Today ✓", "بدّل الوجبة ببديل مكافئ": "Swap for a Macro-Matched Meal", "اختار أي بديل بنفس السعرات والبروتين تقريباً — بيتحدث تلقائياً في خطتك وقائمة المشتريات.": "Pick any equivalent swap — your 4-day plan and grocery list update automatically.", "الكل": "All", "مشروبات ساخنة": "Hot Drinks", "باردة وعصاير": "Cold & Juices", "سناكس وحلويات": "Snacks & Sweets", "فاكهة": "Fruits", "→ رجوع للقائمة": "← Back to List", "شاي": "Tea", "الكوباية ≈ 200 مل": "1 Cup ≈ 200 ml", "كام معلقة سكر في الكوباية؟ (16 سعرة / معلقة)": "Sugar spoons per cup? (16 kcal / tsp)", "1 معلقة": "1 tsp", "من غير لبن": "No Milk", "شوية لبن": "Splash of Milk", "نص لبن": "Half Milk", "الكمية / عدد الحصص": "Quantity / Servings", "18 سعرة": "18 kcal", "بروتين 0 جم · كارب 4 جم · دهون 0 جم": "Protein 0g · Carbs 4g · Fat 0g", "ضيفها ليومي ✓": "Add to Today ✓", "المتابعة الأسبوعية وتطور جسمك": "Weekly Check-In & Body Progress", "مراجعة ذكية": "Smart Check-In", "صور التطور": "Progress Photos", "القياسات": "Tape Measures", "تقرير الأسبوع": "Weekly Report", "تطبيق تعديل السعرات تلقائياً ✓": "Apply Calorie Adjustment ✓", "الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.": "Photos are compressed and stored 100% locally on your device — never uploaded.", "+ إضافة صورة اليوم": "+ Add Today's Photo", "ارفع صورتين (مثلاً أسبوع 1 وأسبوع 4) عشان يشتغل سلايدر المقارنة": "Upload 2 photos (e.g., Week 1 & Week 4) to unlock the interactive", "قبل / بعد": "Before / After", "مباشرة هنا.": "comparison slider right here.", "قبل": "Before", "بعد": "After", "الوسط عند السرة (سم)": "Waist at Navel (cm)", "الصدر (سم)": "Chest (cm)", "الذراع (سم)": "Arm (cm)", "الفخذ (سم)": "Thigh (cm)", "حفظ قياسات النهاردة ✓": "Save Today's Measurements ✓", "نسخ التقرير ": "Copy Report ", "مشاركة واتساب ↗": "Share WhatsApp ↗", "ابدأ": "Start", "ثبّت Anatomy Split كأبلكيشن على موبايلك": "Install Anatomy Split on Your Phone", "أيقونة مستقلة + فتح Full Screen + أوفلاين 100%": "Home Screen icon + Full Screen + 100% Offline", "تثبيت الآن": "Install Now", "التزامك الأسبوعي": "Weekly Consistency", "اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين": "Tap any day to toggle, or it logs automatically with your first exercise", "0 أيام": "0 Days", "نقاط ضعفك (اختار 1 إلى 3):": "Weak Points (Pick 1 to 3):", "صدر ✓": "Chest ✓", "ظهر": "Back", "ذراعين": "Arms", "أرجل": "Legs", "أكتاف": "Shoulders", "تركيز كامل على الصدر العلوي والداخلي": "Full Priority on Upper & Inner Chest", "لو الصدر نقطة ضعف عندك، الجدول بيحطه أول عضلة في أيام الدفع والجزء الأمامي بأعلى كفاءة عصبية، مع توزيع زوايا مائلة ومستوية عشان تبني امتلاء حقيقي بدون إجهاد لمفصل الكتف.": "When Chest is your priority, it opens every Push/Anterior session at peak neural drive with balanced incline and flat angles for full thickness without shoulder strain.", "أيام التمرين في الأسبوع": "Training Days / Week", "أسلوب الشدة والحجم": "Intensity & Volume Style", "شدة عالية · 2 Sets": "High Intensity · 2 Sets", "حجم متوازن · 3 Sets": "Balanced Volume · 3 Sets", "مكان التمرين (Gym / Home)": "Training Location (Gym / Home)", "جيم · Gym": "Gym", "البيت · Home (وزن جسم / دمبلز)": "Home (Bodyweight / Dumbbells)", "نظام التوزيع (Split System)": "Split System", "اعرض الجدول المفصّل": "View Full Split", "نسخ الجدول": "Copy Split", "طباعة / PDF": "Print / PDF", "بطاقة التمرين (Story PNG)": "Workout Card (Story PNG)", "جدول Anterior / Posterior — تركيز صدر": "Anterior / Posterior Split — Chest Focus", "المدة:": "Duration:", "45–55 دقيقة": "45–55 min", "التقدم:": "Progression:", "الراحة:": "Rest:", "2.5–3 د مركب · 90 ث عزل": "2.5–3m compounds · 90s isolation", "▶ بدء التمرينة المباشرة": "▶ Start Live Session", "راحة تلقائية: ON": "Auto-Rest: ON", "اليوم الأول": "Day 1", "تم": "Done", "التمرين والسجل": "Exercise & Log", "مجموعات": "Sets", "الوزن × العدات": "Weight × Reps", "بديل": "Swap", "توزيع المجموعات الأسبوعي": "Weekly Set Distribution", "توجيه التنفيذ الذكي": "Smart Execution Note", "التغذية وخطة الأكل المصرية": "Nutrition & Meal Planner", "مشروبات وحلويات": "Drinks & Snacks", "المتابعة والتطور": "Weekly Check-In", "تصفير سجل اليوم": "Reset Today's Log", "النهاردة": "Today", "خطة الأكل (4 أيام)": "4-Day Diet Plan", "المشتريات": "Grocery List", "بياناتك وهدفك": "Your Stats & Goal", "ذكر": "Male", "أنثى": "Female", "الوزن (كجم)": "Weight (kg)", "الطول (سم)": "Height (cm)", "السن": "Age", "مستوى النشاط الأسبوعي": "Weekly Activity Level", "خامل (بدون تمرين تقريباً)": "Sedentary (Little to no exercise)", "نشاط خفيف (1–3 أيام تمرين)": "Lightly Active (1–3 days/week)", "نشاط متوسط (4–5 أيام جيم + كارديو)": "Moderately Active (4–5 gym + cardio)", "نشاط عالي (6 أيام تمرين شديد)": "Very Active (6 intense days/week)", "نشاط رياضي مكثف جداً": "Athlete (Very heavy training)", "الهدف الحالي": "Current Goal", "تنشيف متوازن (-500)": "Balanced Cut (-500 kcal)", "تنشيف سريع (-700)": "Aggressive Cut (-700 kcal)", "ثبات وزن (0)": "Maintenance (0 kcal)", "تضخيم نضيف (+300)": "Lean Bulk (+300 kcal)", "نسبة البروتين لكل كجم": "Protein per kg", "سعراتك المستهدفة يومياً (متطابقة 100%)": "Daily Target Calories (100% Macro-Matched)", "بروتين": "Protein", "كارب": "Carbs", "دهون": "Fat", "تقدمك النهاردة من السجل": "Today's Logged Progress", "متبقي 2,350 سعرة": "2,350 kcal remaining", "السعرات": "Calories", "البروتين": "Protein", "الكارب": "Carbs", "الدهون": "Fat", "المية اليومية": "Daily Hydration", "كارديو النهاردة": "Today's Cardio", "30 دقيقة Incline Treadmill": "30 min Incline Treadmill", "لسه مخلصتش": "Not Done Yet", "متتبع الوزن الأسبوعي (بدون خداع ذبذبة المية)": "Weekly Weight Trend (No Water-Weight Noise)", "+ سجّل وزن الصبح": "+ Log Morning Weight", "متوسط آخر 7 أيام": "7-Day Rolling Avg", "معدل التغير الأسبوعي": "Weekly Rate of Change", "تشخيص الحالة": "Status Diagnosis", "سجّل وزنك الصبح بعد الحمام مباشرة؛ بعد تسجيلين أو أكتر بيظهرلك معدل التغير الأسبوعي الحقيقي.": "Weigh in each morning right after using the bathroom; after 2+ logs your true weekly trend appears.", "أضف أكلة من قاعدة الأكل المصري": "Add Food from Database", "سجل وجبات النهاردة": "Today's Food Log", "خطة متظبطة أوتوماتيك على سعراتك وبروتينك": "Auto-Scaled to Your Exact Calories & Protein", "التكلفة التقديرية ~135 جنيه / يوم": "Est. Cost ~135 EGP / day", "قائمة المشتريات الذكية": "Smart Grocery List", "تصفير": "Reset", "3 أيام": "3 Days", "5 أيام": "5 Days", "7 أيام (أسبوع)": "7 Days (Week)", "الأرز والبقوليات واللحوم بتتحول تلقائياً لوزن الشراء الني / الجاف.": "Rice, legumes & meats are automatically converted to raw / dry shopping weights.", "الإجمالي التقديري ≈ 0 جنيه": "Estimated Total ≈ 0 EGP", "صوّر أكلك واحسب سعراته بدقة": "Snap Your Meal & Count Calories Accurately", "إعدادات Gemini Vision API": "Gemini Vision API Settings", "تفعيل التحليل الحي بالذكاء الاصطناعي (يعمل تلقائياً عند وجود نت)": "Enable Live AI Photo Analysis (works automatically when online)", "ضيف مفتاح Google AI Studio المجاني عشان أي صورة ترفعها وانت فاتح نت تتحلل حياً. في حالة الأوفلاين بيفتح لك مُدقق الطبق اليدوي فوراً.": "Add your free Google AI Studio key to analyze uploaded meal photos live. When offline, the manual plate verifier opens instantly.", "احصل على مفتاح مجاني": "Get Free API Key", "حفظ المفتاح": "Save Key", "مسح": "Clear", "افتح الكاميرا أو اسحب صورة الطبق هنا": "Open Camera or Drop Your Meal Photo Here", "JPG, PNG, WEBP — يدعم تصوير الموبايل مباشرة": "JPG, PNG, WEBP — supports mobile camera directly", "اختيار صورة / كاميرا": "Choose Photo / Camera", "تحليل الصورة الآن": "Analyze Photo Now", "تغيير الصورة": "Change Photo", "أو جرّب فوراً على وجبة مصرية جاهزة (تعمل أوفلاين 100%):": "Or test instantly with a ready Egyptian meal (100% offline):", "غداء تنشيف: صدور فراخ + رز + سلطة": "Cut Lunch: Grilled Chicken + Rice + Salad", "فطار مصري: 3 بيض + جبنة قريش + عيش بلدي": "Egyptian Breakfast: 3 Eggs + Cottage Cheese + Baladi Bread", "طبق كشري مصري متوسط + صلصة وتقلية": "Medium Egyptian Koshary Bowl + Sauce", "ملحوظة دقة 100% (بأمانة علمية)": "100% Accuracy Note (Honest Science)", "أي كاميرا ذكاء اصطناعي بتدي تقدير بصري بدقة 75–85% بس بسبب الزيت المخفي والوزن التقريبي. عدّل الجرامات ومعلقة الزيت من السلايدر اللي جنب النتيجة عشان توصل لدقة 98–100%.": "Any AI camera estimates visuals at ~75–85% accuracy due to hidden cooking oil and portion variance. Fine-tune grams and oil teaspoons beside the result to reach 98–100% accuracy.", "نتيجة التحليل ومُدقق الجرامات": "Analysis Result & Gram Verifier", "ارفع صورة أو اختار وجبة تجريبية عشان تشوف التفصيل الكامل": "Upload a photo or pick a sample meal to see the full breakdown", "مفيش عناصر محللة لسه — ارفع صورة أكلك أو اختار وجبة من اليمين": "No items analyzed yet — upload a meal photo or pick a sample meal", "تعديل الدهون المخفية (زيت / سمنة)": "Hidden Cooking Fat Adjustment (Oil / Ghee)", "0 معلقة صغيرة (+0 kcal)": "0 tsp (+0 kcal)", "+ مكون": "+ Ingredient", "أضف الوجبة لسجل النهاردة": "Add Meal to Today's Log", "تطوير": "Built by", "عمر عبد الباقي": "Omar Abdelbaki", "· يعمل أوفلاين بالكامل": "· 100% Offline Ready", "تصدير نسخة احتياطية (JSON)": "Export Backup (JSON)", "استرجاع نسخة": "Restore Backup", "التشريح": "Anatomy", "الكاميرا": "Scanner", "الأدوات": "Tools", "داكن": "Dark", "فاتح": "Light", "تلقائي": "Auto", "مشروبات وحلويات": "Drinks & Snacks", "المتابعة والتطور": "Weekly Check-In", "الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.": "Photos are compressed and stored 100% locally on your device — never uploaded.", "نسخ التقرير": "Copy Report", "مشاركة واتساب": "Share WhatsApp", "0 أيام": "0 Days", "بدء التمرينة المباشرة": "Start Live Session", "راحة تلقائية: ON": "Auto-Rest: ON", "اقتراح يوم جديد": "Shuffle Day"};
     const ATTR_AR_TO_EN = {"فتح القائمة الجانبية": "Open Side Menu", "التنقل الرئيسي": "Main Navigation", "تغيير اللغة / Switch Language": "Switch Language", "تبديل المظهر / Toggle Theme": "Toggle Theme", "مؤقت الراحة": "Rest Timer", "إغلاق": "Close", "القائمة السريعة": "Quick Menu", "إغلاق القائمة": "Close Menu", "ابحث: شاي، قهوة، نسكافيه، بيبسي، شيبسي، بسبوسة...": "Search: tea, coffee, nescafe, pepsi, chips, basbousa...", "مقارنة قبل وبعد": "Before & After Comparison", "كتم الصوت": "Mute Sound", "إخفاء المؤقت": "Hide Timer", "العضلة السابقة": "Previous Muscle", "العضلة التالية": "Next Muscle", "توزيع الماكروز": "Macro Distribution", "كجم": "kg", "منحنى متوسط الوزن": "Weight Trend Chart", "ابحث: صدور فراخ، رز، عيش بلدي، جبنة قريش، فول، كشري...": "Search: chicken breast, rice, bread, cottage cheese, beans...", "التنقل السفلي للموبايل": "Mobile Bottom Navigation"};
     const FOOD_EN_MAP = {"chicken_breast": ["Grilled / Boiled Chicken Breast", "150g (1 piece)"], "chicken_thigh": ["Skinless Grilled Chicken Thigh", "150g"], "chicken_liver": ["Grilled / Boiled Chicken Liver", "150g"], "chicken_gizzards": ["Boiled Chicken Gizzards", "150g"], "tilapia": ["Grilled Tilapia Fillet (Net)", "200g"], "tuna_water": ["Drained Canned Tuna (Chunk)", "140g (1 can)"], "boiled_egg": ["Whole Boiled Egg", "50g (1 egg)"], "cottage_cheese": ["Qareesh Cottage Cheese", "100g"], "rice_white": ["Cooked White Rice", "100g (~4 tbsp)"], "rice_basmati": ["Cooked Basmati Rice", "100g (~4 tbsp)"], "baladi_bread": ["Egyptian Baladi Bread", "90g (1 loaf)"], "potato_boiled": ["Boiled Potato", "150g (1 medium)"], "sweet_potato": ["Baked Sweet Potato", "150g (1 medium)"], "oats": ["Rolled Oats (Dry)", "50g (~5 tbsp)"], "foul": ["Plain Fava Beans (No Oil)", "100g (~4 tbsp)"], "lentil_soup": ["Homemade Lentil Soup", "250g (1 bowl)"], "koshary": ["Egyptian Koshary (Rice+Pasta+Lentils)", "350g (medium bowl)"], "molokhia": ["Light Cooked Molokhia", "150g (1 bowl)"], "okra": ["Light Tomato Okra Stew", "150g (1 bowl)"], "zucchini": ["Light Stewed Zucchini", "150g (1 bowl)"], "green_salad": ["Green Salad (No Oil)", "200g (large bowl)"], "tahini": ["Raw Tahini Paste", "15g (1 tbsp)"], "peanuts": ["Roasted Peanuts", "25g (1 handful)"], "milk_full": ["Whole Milk", "200ml (1 cup)"], "greek_yogurt": ["Plain Greek Yogurt", "170g (1 tub)"], "dates": ["Dates", "24g (~3 dates)"], "guava": ["Guava", "150g (2 medium)"], "orange": ["Orange", "150g (1 medium)"], "popcorn_dry": ["Air-Popped Popcorn (No Oil)", "30g (large bowl)"], "beef_lean": ["Lean Boiled / Grilled Beef", "150g"], "whey_scoop": ["Whey Protein Scoop", "30g (1 scoop)"]};
     const MEAL_EN_MAP = {"bf_foul_eggs": "Fava Beans, Boiled Eggs & Baladi Bread", "bf_oats_yogurt": "Oats with Greek Yogurt & Dates", "bf_qareesh_eggs": "Qareesh Cottage Cheese, Eggs & Baladi Bread", "bf_white_beans_eggs": "White Beans, Boiled Eggs & Baladi Bread", "sn1_qareesh_cuc": "Cottage Cheese, Cucumber & Baladi Bread", "sn1_yogurt_fruit": "Greek Yogurt with Guava or Orange", "sn1_chickpea_salad": "Chickpea, Tomato & Cucumber Salad", "ln_chicken_rice": "Grilled Chicken Breast, White Rice & Salad", "ln_thighs_potato": "Skinless Chicken Thighs, Boiled Potato & Zucchini", "ln_tilapia_rice": "Grilled Tilapia, White Rice & Green Salad", "ln_beef_molokhia": "Lean Boiled Beef, White Rice & Molokhia", "dn_mackerel_potato": "Grilled Mackerel, Boiled Potato & Arugula", "dn_tuna_bread": "Drained Tuna, Baladi Bread & Salad", "dn_liver_potato": "Grilled Chicken Liver, Sweet Potato & Salad", "dn_eggs_qareesh_bread": "Light Protein Dinner: Cottage Cheese, Eggs & Potato"};
@@ -6848,11 +6915,10 @@
     const ING_EN_MAP = {"فول مدمس سادة": "Plain Fava Beans", "بيض مسلوق": "Boiled Eggs", "عيش بلدي مصري": "Egyptian Baladi Bread", "طماطم وخيار": "Tomato & Cucumber", "شوفان حبة كاملة": "Rolled Oats", "زبادي يوناني سادة": "Plain Greek Yogurt", "بلح / تمر": "Dates", "سوداني محمص": "Roasted Peanuts", "جبنة قريش": "Qareesh Cottage Cheese", "خيار وطماطم": "Cucumber & Tomato", "فاصوليا بيضاء مطبوخة": "Cooked White Beans", "طماطم": "Tomato", "خيار": "Cucumber", "جوافة / برتقال": "Guava / Orange", "حمص مطبوخ": "Cooked Chickpeas", "صدور فراخ مشوية": "Grilled Chicken Breast", "رز أبيض مطبوخ": "Cooked White Rice", "سلطة خضراء بدون زيت": "Green Salad (No Oil)", "زيت زيتون": "Olive Oil", "أفخاذ فراخ بدون جلد": "Skinless Chicken Thighs", "بطاطس مسلوقة": "Boiled Potatoes", "كوسة ني في ني": "Light Stewed Zucchini", "سمك بلطي مشوي (صافي)": "Grilled Tilapia Fillet", "سلطة خضراء": "Green Salad", "لحمة حمراء مسلوقة": "Lean Boiled Beef", "ملوخية خفيفة": "Light Molokhia", "ماكريل مشوي": "Grilled Mackerel", "جرجير وخيار": "Arugula & Cucumber", "تونة مصفاة (قطعة واحدة)": "Drained Canned Tuna", "طحينة خام": "Raw Tahini", "كبدة فراخ مشوية": "Grilled Chicken Liver", "بطاطا مشوية": "Baked Sweet Potato", "جرجير وطماطم": "Arugula & Tomato"};
     const SLOT_EN_MAP = { 'الفطار': 'Breakfast', 'سناك 1': 'Snack 1', 'الغداء': 'Lunch', 'العشاء': 'Dinner' };
     const AISLE_EN_MAP = {
-      protein: '🥩 Meat, Poultry, Fish & Eggs',
-      carbs: '🌾 Grains, Bread & Carbs',
-      dairy_legumes: '🧀 Dairy, Legumes & Pantry',
-      produce: '🥬 Fresh Produce & Fruits'
-    };
+      protein: 'Meat, Poultry, Fish & Eggs',
+      carbs: 'Grains, Bread & Carbs',
+      dairy_legumes: 'Dairy, Legumes & Pantry',
+      produce: 'Fresh Produce & Fruits'};
 
     function trFoodName(item) {
       if (state.lang === 'en' && FOOD_EN_MAP[item.id]) return FOOD_EN_MAP[item.id][0];
@@ -7141,7 +7207,7 @@
       });
       const cnt = rec.days.length;
       const badge = document.getElementById('streakCountBadge');
-      if (badge) badge.textContent = isEn ? `🔥 ${cnt} / 7 days` : `🔥 ${cnt} تمرينة الأسبوع ده`;
+      if (badge) badge.textContent = isEn ? `${cnt} / 7 days` : `${cnt} تمرينة الأسبوع ده`;
       const gr = document.getElementById('streakGreeting');
       const uName = (state.activeUser && state.activeUser !== 'guest') ? state.activeUser : '';
       if (gr) gr.textContent = isEn
@@ -7149,8 +7215,7 @@
         : (uName ? `التزامك الأسبوعي يا ${uName}` : 'التزامك الأسبوعي');
       const sub = document.getElementById('streakSubText');
       if (sub) sub.textContent = isEn
-        ? 'Tap any day to log or auto-updates when you train'
-        : 'اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين';
+        ? 'Tap any day to log or auto-updates when you train': 'اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين';
     }
 
     // Hook into exercise completion to auto-mark today trained
@@ -7165,7 +7230,7 @@
     const MEAL_POOL = {
       breakfast: [
         {
-          id: 'bf_foul_eggs', slot: 'الفطار', icon: '🍳', title: 'فول بالبيض المسلوق وعيش بلدي', prepMin: 10,
+          id: 'bf_foul_eggs', slot: 'الفطار', icon: '', title: 'فول بالبيض المسلوق وعيش بلدي', prepMin: 10,
           ings: [
             { name: 'فول مدمس سادة', g: 180, unitText: '¾ كوب فول', cal: 198, p: 13.7, c: 35.3, f: 0.7, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 55 },
             { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
@@ -7175,7 +7240,7 @@
           steps: ['اسلق 3 بيضات لمدة 8–9 دقائق.', 'سخّن الفول مع رشة كمون وليمون وملح وفلفل أسود بدون زيت زيادة.', 'قدّمه مع رغيف العيش البلدي وشرائح الطماطم والخيار.']
         },
         {
-          id: 'bf_oats_yogurt', slot: 'الفطار', icon: '🥣', title: 'شوفان بالزبادي اليوناني والتمر', prepMin: 5,
+          id: 'bf_oats_yogurt', slot: 'الفطار', icon: '', title: 'شوفان بالزبادي اليوناني والتمر', prepMin: 5,
           ings: [
             { name: 'شوفان حبة كاملة', g: 70, unitText: '1 كوب شوفان', cal: 272, p: 11.8, c: 46.4, f: 4.8, cat: 'carbs', rawFactor: 1.0, priceKg: 85 },
             { name: 'زبادي يوناني سادة', g: 220, unitText: '1¼ علبة زبادي', cal: 161, p: 22.0, c: 8.6, f: 4.2, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 120 },
@@ -7185,7 +7250,7 @@
           steps: ['اخلط الشوفان مع الزبادي اليوناني ومعلقتين ميه دافية أو لبن خفيف.', 'قطّع التمر فوقه ورشّ السوداني المحمص ورشة قرفة حسب الذوق.']
         },
         {
-          id: 'bf_qareesh_eggs', slot: 'الفطار', icon: '🧀', title: 'جبنة قريش بالبيض والعيش البلدي', prepMin: 8,
+          id: 'bf_qareesh_eggs', slot: 'الفطار', icon: '', title: 'جبنة قريش بالبيض والعيش البلدي', prepMin: 8,
           ings: [
             { name: 'جبنة قريش', g: 150, unitText: '8 معالق كبيرة', cal: 147, p: 17.3, c: 5.1, f: 6.5, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
             { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
@@ -7195,7 +7260,7 @@
           steps: ['اهرُس الجبنة القريش مع رشة زعتر أو كمون وقطع الطماطم.', 'اسلق البيض وقدّمه جنب الجبنة والعيش البلدي والخيار.']
         },
         {
-          id: 'bf_white_beans_eggs', slot: 'الفطار', icon: '🫘', title: 'فاصوليا بيضاء بالبيض وعيش بلدي', prepMin: 12,
+          id: 'bf_white_beans_eggs', slot: 'الفطار', icon: '', title: 'فاصوليا بيضاء بالبيض وعيش بلدي', prepMin: 12,
           ings: [
             { name: 'فاصوليا بيضاء مطبوخة', g: 220, unitText: '1¼ كوب فاصوليا', cal: 280, p: 19.0, c: 50.0, f: 1.0, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 85 },
             { name: 'بيض مسلوق', g: 100, unitText: '2 بيضة', cal: 155, p: 13.0, c: 1.1, f: 11.0, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
@@ -7207,7 +7272,7 @@
       ],
       snack1: [
         {
-          id: 'sn1_qareesh_cuc', slot: 'سناك 1', icon: '🥒', title: 'جبنة قريش وخيار وعيش صغير', prepMin: 3,
+          id: 'sn1_qareesh_cuc', slot: 'سناك 1', icon: '', title: 'جبنة قريش وخيار وعيش صغير', prepMin: 3,
           ings: [
             { name: 'جبنة قريش', g: 90, unitText: '5 معالق كبيرة', cal: 88, p: 10.4, c: 3.1, f: 3.9, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
             { name: 'خيار', g: 130, unitText: '1½ خيارة', cal: 20, p: 0.8, c: 4.5, f: 0.1, cat: 'produce', rawFactor: 1.0, priceKg: 20 },
@@ -7216,7 +7281,7 @@
           steps: ['قطّع الخيار شرائح وقدّمه مع الجبنة القريش والعيش البلدي.']
         },
         {
-          id: 'sn1_yogurt_fruit', slot: 'سناك 1', icon: '🍏', title: 'زبادي يوناني مع جوافة أو برتقال', prepMin: 2,
+          id: 'sn1_yogurt_fruit', slot: 'سناك 1', icon: '', title: 'زبادي يوناني مع جوافة أو برتقال', prepMin: 2,
           ings: [
             { name: 'زبادي يوناني سادة', g: 170, unitText: '1 علبة زبادي', cal: 124, p: 17.0, c: 6.6, f: 3.2, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 120 },
             { name: 'جوافة / برتقال', g: 160, unitText: '2 ثمرة وسط', cal: 95, p: 2.5, c: 21.0, f: 0.8, cat: 'produce', rawFactor: 1.0, priceKg: 25 }
@@ -7224,7 +7289,7 @@
           steps: ['اغسل الفاكهة وقطّعها وكلها مع علبة الزبادي اليوناني.']
         },
         {
-          id: 'sn1_chickpea_salad', slot: 'سناك 1', icon: '🥗', title: 'سلطة حمص بالطماطم والخيار', prepMin: 5,
+          id: 'sn1_chickpea_salad', slot: 'سناك 1', icon: '', title: 'سلطة حمص بالطماطم والخيار', prepMin: 5,
           ings: [
             { name: 'حمص مطبوخ', g: 150, unitText: '1 كوب حمص', cal: 246, p: 13.4, c: 41.0, f: 3.9, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 95 },
             { name: 'طماطم وخيار', g: 140, unitText: 'طماطماية + خيارة', cal: 24, p: 1.1, c: 5.0, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 20 }
@@ -7234,7 +7299,7 @@
       ],
       lunch: [
         {
-          id: 'ln_chicken_rice', slot: 'الغداء', icon: '🍗', title: 'صدور فراخ مشوية وأرز أبيض وسلطة', prepMin: 25,
+          id: 'ln_chicken_rice', slot: 'الغداء', icon: '', title: 'صدور فراخ مشوية وأرز أبيض وسلطة', prepMin: 25,
           ings: [
             { name: 'صدور فراخ مشوية', g: 200, unitText: 'قطعة كبيرة (200 جم)', cal: 330, p: 62.0, c: 0.0, f: 7.2, cat: 'protein', rawFactor: 1.25, priceKg: 210 },
             { name: 'رز أبيض مطبوخ', g: 250, unitText: '1¼ كوب رز (~10 معالق)', cal: 325, p: 6.8, c: 70.0, f: 0.8, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
@@ -7244,7 +7309,7 @@
           steps: ['تبّل صدور الفراخ بملح وفلفل وبابريكا وثوم بودر واشويها 6 دقائق لكل جنب على الجريل.', 'اسلق الأرز أو اطبخه بمعلقة زيت خفيفة.', 'قدّمه مع طبق السلطة الخضراء وعصرة ليمون.']
         },
         {
-          id: 'ln_thighs_potato', slot: 'الغداء', icon: '🥘', title: 'أفخاذ فراخ بدون جلد وبطاطس مسلوقة وكوسة', prepMin: 35,
+          id: 'ln_thighs_potato', slot: 'الغداء', icon: '', title: 'أفخاذ فراخ بدون جلد وبطاطس مسلوقة وكوسة', prepMin: 35,
           ings: [
             { name: 'أفخاذ فراخ بدون جلد', g: 190, unitText: '2 فخدة فراخ', cal: 371, p: 47.5, c: 0.0, f: 19.0, cat: 'protein', rawFactor: 1.25, priceKg: 145 },
             { name: 'بطاطس مسلوقة', g: 350, unitText: '2 حبة بطاطس كبار', cal: 305, p: 6.7, c: 70.0, f: 0.4, cat: 'carbs', rawFactor: 1.0, priceKg: 22 },
@@ -7253,7 +7318,7 @@
           steps: ['تبّل أفخاذ الفراخ بدون جلد بملح وفلفل وكمون وبصل واشويها في الفرن على 200° لمدة 30 دقيقة.', 'اسلق البطاطس حتى تطرى، وسوّي الكوسة ني في ني بصلصة خفيفة.']
         },
         {
-          id: 'ln_tilapia_rice', slot: 'الغداء', icon: '🐟', title: 'سمك بلطي مشوي وأرز وسلطة خضراء', prepMin: 25,
+          id: 'ln_tilapia_rice', slot: 'الغداء', icon: '', title: 'سمك بلطي مشوي وأرز وسلطة خضراء', prepMin: 25,
           ings: [
             { name: 'سمك بلطي مشوي (صافي)', g: 260, unitText: 'سمكتين وسط', cal: 333, p: 67.6, c: 0.0, f: 7.0, cat: 'protein', rawFactor: 1.35, priceKg: 110 },
             { name: 'رز أبيض مطبوخ', g: 260, unitText: '1⅓ كوب رز', cal: 338, p: 7.0, c: 72.8, f: 0.8, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
@@ -7262,7 +7327,7 @@
           steps: ['تبّل البلطي بالثوم والكمون والليمون واشويه في الفرن أو بالردة.', 'قدّمه مع الأرز المطبوخ وطبق السلطة الخضراء.']
         },
         {
-          id: 'ln_beef_molokhia', slot: 'الغداء', icon: '🥩', title: 'لحمة حمراء مسلوقة مع أرز وملوخية', prepMin: 45,
+          id: 'ln_beef_molokhia', slot: 'الغداء', icon: '', title: 'لحمة حمراء مسلوقة مع أرز وملوخية', prepMin: 45,
           ings: [
             { name: 'لحمة حمراء مسلوقة', g: 180, unitText: '3 قطع وسط', cal: 387, p: 52.2, c: 0.0, f: 18.0, cat: 'protein', rawFactor: 1.30, priceKg: 390 },
             { name: 'رز أبيض مطبوخ', g: 220, unitText: '1 كوب رز', cal: 286, p: 5.9, c: 61.6, f: 0.7, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
@@ -7273,7 +7338,7 @@
       ],
       dinner: [
         {
-          id: 'dn_mackerel_potato', slot: 'العشاء', icon: '🐠', title: 'ماكريل مشوي مع بطاطس مسلوقة وجرجير', prepMin: 25,
+          id: 'dn_mackerel_potato', slot: 'العشاء', icon: '', title: 'ماكريل مشوي مع بطاطس مسلوقة وجرجير', prepMin: 25,
           ings: [
             { name: 'ماكريل مشوي', g: 165, unitText: '1½ فيليه ماكريل', cal: 338, p: 36.0, c: 0.0, f: 21.0, cat: 'protein', rawFactor: 1.25, priceKg: 150 },
             { name: 'بطاطس مسلوقة', g: 260, unitText: 'حبتين بطاطس وسط', cal: 226, p: 4.9, c: 52.0, f: 0.3, cat: 'carbs', rawFactor: 1.0, priceKg: 22 },
@@ -7282,7 +7347,7 @@
           steps: ['تبّل الماكريل بالليمون والكمون والملح والفلفل واشويه في الفرن على 200° لمدة 15–18 دقيقة.', 'اسلق البطاطس وقدّمها مع الجرجير والخيار.']
         },
         {
-          id: 'dn_tuna_bread', slot: 'العشاء', icon: '🥫', title: 'تونة مصفاة بالعيش البلدي وسلطة', prepMin: 5,
+          id: 'dn_tuna_bread', slot: 'العشاء', icon: '', title: 'تونة مصفاة بالعيش البلدي وسلطة', prepMin: 5,
           ings: [
             { name: 'تونة مصفاة (قطعة واحدة)', g: 150, unitText: '1 علبة تونة', cal: 174, p: 38.3, c: 0.0, f: 1.2, cat: 'protein', rawFactor: 1.0, priceKg: 350 },
             { name: 'عيش بلدي مصري', g: 90, unitText: '1 رغيف بلدي', cal: 239, p: 8.1, c: 47.7, f: 1.4, cat: 'carbs', rawFactor: 1.0, priceKg: 25 },
@@ -7292,7 +7357,7 @@
           steps: ['صفّي علبة التونة تماماً من الزيت أو الماء.', 'اخلطها مع عصرة ليمون ورشة فلفل ومعلقة طحينة وقدّمها مع العيش البلدي والسلطة.']
         },
         {
-          id: 'dn_liver_potato', slot: 'العشاء', icon: '🍲', title: 'كبدة فراخ مشوية مع بطاطا وسلطة', prepMin: 18,
+          id: 'dn_liver_potato', slot: 'العشاء', icon: '', title: 'كبدة فراخ مشوية مع بطاطا وسلطة', prepMin: 18,
           ings: [
             { name: 'كبدة فراخ مشوية', g: 180, unitText: 'طبق وسط (180 جم)', cal: 301, p: 44.1, c: 1.6, f: 11.7, cat: 'protein', rawFactor: 1.25, priceKg: 130 },
             { name: 'بطاطا مشوية', g: 240, unitText: 'حبة بطاطا كبيرة', cal: 216, p: 4.8, c: 50.4, f: 0.4, cat: 'carbs', rawFactor: 1.0, priceKg: 18 },
@@ -7301,7 +7366,7 @@
           steps: ['شوّح كبدة الفراخ في طاسة غير لاصقة مع ثوم وفلفل أخضر وكمون وليمون بدون زيت زيادة.', 'قدّمها مع البطاطا المشوية والجرجير.']
         },
         {
-          id: 'dn_eggs_qareesh_bread', slot: 'العشاء', icon: '🥚', title: 'عشاء بروتين خفيف: جبنة قريش + بيض + بطاطس', prepMin: 10,
+          id: 'dn_eggs_qareesh_bread', slot: 'العشاء', icon: '', title: 'عشاء بروتين خفيف: جبنة قريش + بيض + بطاطس', prepMin: 10,
           ings: [
             { name: 'جبنة قريش', g: 160, unitText: '9 معالق كبيرة', cal: 157, p: 18.4, c: 5.4, f: 6.9, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
             { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
@@ -7440,7 +7505,7 @@
               <h4 style="margin:3px 0 2px;font-size:15.5px;">${escapeHtml(mTitle)}</h4>
               <p class="font-mono" dir="ltr" style="margin:0;font-size:11px;color:var(--ink-secondary);">${isEn ? `${scaled.totals.cal} kcal · P ${scaled.totals.p}g · C ${scaled.totals.c}g · F ${scaled.totals.f}g` : `${scaled.totals.cal} سعرة · ب ${scaled.totals.p} · ك ${scaled.totals.c} · د ${scaled.totals.f}`}</p>
             </div>
-            <button type="button" data-open-recipe="${slotKey}" class="btn-outline" style="padding:5px 11px;font-size:11.5px;">📖 ${isEn ? `Recipe (${scaled.prepMin}m)` : `الوصفة (${scaled.prepMin} د)`}</button>
+            <button type="button" data-open-recipe="${slotKey}" class="btn-outline" style="padding:5px 11px;font-size:11.5px;">${isEn ? `Recipe (${scaled.prepMin}m)` : `الوصفة (${scaled.prepMin} د)`}</button>
           </div>
           <div>
             ${scaled.ings.map(ing => `
@@ -7544,10 +7609,10 @@
 
       const isEn = state.lang === 'en';
       const cats = [
-        { key: 'protein', title: isEn ? AISLE_EN_MAP.protein : '🥩 لحوم وسمك وبيض' },
-        { key: 'carbs', title: isEn ? AISLE_EN_MAP.carbs : '🌾 نشويات وحبوب وعيش' },
-        { key: 'dairy_legumes', title: isEn ? AISLE_EN_MAP.dairy_legumes : '🧀 ألبان وبقوليات وزيوت' },
-        { key: 'produce', title: isEn ? AISLE_EN_MAP.produce : '🥗 خضار وفاكهة' }
+        { key: 'protein', title: isEn ? AISLE_EN_MAP.protein : 'لحوم وسمك وبيض' },
+        { key: 'carbs', title: isEn ? AISLE_EN_MAP.carbs : 'نشويات وحبوب وعيش' },
+        { key: 'dairy_legumes', title: isEn ? AISLE_EN_MAP.dairy_legumes : 'ألبان وبقوليات وزيوت' },
+        { key: 'produce', title: isEn ? AISLE_EN_MAP.produce : 'خضار وفاكهة' }
       ];
 
       const items = Object.values(agg);
@@ -7629,26 +7694,26 @@
 
     // -------------------- DRINKS & EGYPTIAN SNACKS CUSTOMIZER --------------------
     const DRINKS_SNACKS_DB = [
-      { id: 'tea', name: 'شاي أحمر', cat: 'hot', icon: '🍵', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
-      { id: 'green_tea', name: 'شاي أخضر', cat: 'hot', icon: '🫖', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
-      { id: 'turkish_coffee', name: 'قهوة تركي سادة', cat: 'hot', icon: '☕', unit: 'فنجان ≈ 70 مل', cal: 5, p: 0, c: 1, f: 0, isHot: true },
-      { id: 'nescafe_black', name: 'نسكافيه بلاك', cat: 'hot', icon: '☕', unit: 'مج ≈ 240 مل', cal: 4, p: 0, c: 1, f: 0, isHot: true },
-      { id: 'cappuccino', name: 'كابتشينو / لاتيه', cat: 'hot', icon: '🥛', unit: 'كوباية ≈ 240 مل', cal: 95, p: 5, c: 10, f: 4, isHot: true },
-      { id: 'herbal', name: 'ينسون / نعناع / كركديه', cat: 'hot', icon: '🌿', unit: 'كوباية ≈ 200 مل', cal: 3, p: 0, c: 1, f: 0, isHot: true },
-      { id: 'pepsi', name: 'بيبسي / كولا (كان)', cat: 'cold', icon: '🥤', unit: 'كان 330 مل', cal: 139, p: 0, c: 35, f: 0, isHot: false },
-      { id: 'pepsi_zero', name: 'بيبسي دايت / زيرو', cat: 'cold', icon: '🧊', unit: 'كان 330 مل', cal: 1, p: 0, c: 0, f: 0, isHot: false },
-      { id: 'sugarcane', name: 'عصير قصب فريش', cat: 'cold', icon: '🎋', unit: 'كوباية وسط 250 مل', cal: 180, p: 0, c: 45, f: 0, isHot: false },
-      { id: 'orange_juice', name: 'عصير برتقال فريش', cat: 'cold', icon: '🍊', unit: 'كوباية 250 مل', cal: 112, p: 1.7, c: 26, f: 0.5, isHot: false },
-      { id: 'chips', name: 'شيبسي (كيس صغير)', cat: 'snack', icon: '🥔', unit: 'كيس ≈ 45 جم', cal: 240, p: 3, c: 24, f: 15, isHot: false },
-      { id: 'hohos', name: 'هوهوز / توينكيز', cat: 'snack', icon: '🍫', unit: 'قطعة واحدة', cal: 150, p: 2, c: 22, f: 6, isHot: false },
-      { id: 'basbousa', name: 'بسبوسة (قطعة وسط)', cat: 'snack', icon: '🍮', unit: 'قطعة ≈ 80 جم', cal: 290, p: 4, c: 44, f: 11, isHot: false },
-      { id: 'konafa', name: 'كنافة (قطعة وسط)', cat: 'snack', icon: '🥧', unit: 'قطعة ≈ 80 جم', cal: 310, p: 4, c: 42, f: 14, isHot: false },
-      { id: 'dark_choc', name: 'شوكولاتة دارك 70%', cat: 'snack', icon: '🍫', unit: 'مربعين ≈ 20 جم', cal: 118, p: 1.6, c: 9, f: 8.5, isHot: false },
-      { id: 'popcorn', name: 'فشار بدون زيت', cat: 'snack', icon: '🍿', unit: 'طبق وسط 30 جم', cal: 116, p: 3.9, c: 23, f: 1.4, isHot: false },
-      { id: 'banana', name: 'موزة وسط', cat: 'fruit', icon: '🍌', unit: 'ثمرة ≈ 115 جم', cal: 102, p: 1.3, c: 26, f: 0.4, isHot: false },
-      { id: 'apple', name: 'تفاحة وسط', cat: 'fruit', icon: '🍎', unit: 'ثمرة ≈ 160 جم', cal: 83, p: 0.4, c: 22, f: 0.3, isHot: false },
-      { id: 'dates_snack', name: 'بلح / تمر (3 حبات)', cat: 'fruit', icon: '🌴', unit: '3 تمرات ≈ 24 جم', cal: 68, p: 0.6, c: 18, f: 0.1, isHot: false },
-      { id: 'peanuts_snack', name: 'سوداني محمص', cat: 'snack', icon: '🥜', unit: 'كبشة ≈ 25 جم', cal: 146, p: 6, c: 5.2, f: 12.2, isHot: false }
+      { id: 'tea', name: 'شاي أحمر', cat: 'hot', icon: '', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
+      { id: 'green_tea', name: 'شاي أخضر', cat: 'hot', icon: '', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
+      { id: 'turkish_coffee', name: 'قهوة تركي سادة', cat: 'hot', icon: '', unit: 'فنجان ≈ 70 مل', cal: 5, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'nescafe_black', name: 'نسكافيه بلاك', cat: 'hot', icon: '', unit: 'مج ≈ 240 مل', cal: 4, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'cappuccino', name: 'كابتشينو / لاتيه', cat: 'hot', icon: '', unit: 'كوباية ≈ 240 مل', cal: 95, p: 5, c: 10, f: 4, isHot: true },
+      { id: 'herbal', name: 'ينسون / نعناع / كركديه', cat: 'hot', icon: '', unit: 'كوباية ≈ 200 مل', cal: 3, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'pepsi', name: 'بيبسي / كولا (كان)', cat: 'cold', icon: '', unit: 'كان 330 مل', cal: 139, p: 0, c: 35, f: 0, isHot: false },
+      { id: 'pepsi_zero', name: 'بيبسي دايت / زيرو', cat: 'cold', icon: '', unit: 'كان 330 مل', cal: 1, p: 0, c: 0, f: 0, isHot: false },
+      { id: 'sugarcane', name: 'عصير قصب فريش', cat: 'cold', icon: '', unit: 'كوباية وسط 250 مل', cal: 180, p: 0, c: 45, f: 0, isHot: false },
+      { id: 'orange_juice', name: 'عصير برتقال فريش', cat: 'cold', icon: '', unit: 'كوباية 250 مل', cal: 112, p: 1.7, c: 26, f: 0.5, isHot: false },
+      { id: 'chips', name: 'شيبسي (كيس صغير)', cat: 'snack', icon: '', unit: 'كيس ≈ 45 جم', cal: 240, p: 3, c: 24, f: 15, isHot: false },
+      { id: 'hohos', name: 'هوهوز / توينكيز', cat: 'snack', icon: '', unit: 'قطعة واحدة', cal: 150, p: 2, c: 22, f: 6, isHot: false },
+      { id: 'basbousa', name: 'بسبوسة (قطعة وسط)', cat: 'snack', icon: '', unit: 'قطعة ≈ 80 جم', cal: 290, p: 4, c: 44, f: 11, isHot: false },
+      { id: 'konafa', name: 'كنافة (قطعة وسط)', cat: 'snack', icon: '', unit: 'قطعة ≈ 80 جم', cal: 310, p: 4, c: 42, f: 14, isHot: false },
+      { id: 'dark_choc', name: 'شوكولاتة دارك 70%', cat: 'snack', icon: '', unit: 'مربعين ≈ 20 جم', cal: 118, p: 1.6, c: 9, f: 8.5, isHot: false },
+      { id: 'popcorn', name: 'فشار بدون زيت', cat: 'snack', icon: '', unit: 'طبق وسط 30 جم', cal: 116, p: 3.9, c: 23, f: 1.4, isHot: false },
+      { id: 'banana', name: 'موزة وسط', cat: 'fruit', icon: '', unit: 'ثمرة ≈ 115 جم', cal: 102, p: 1.3, c: 26, f: 0.4, isHot: false },
+      { id: 'apple', name: 'تفاحة وسط', cat: 'fruit', icon: '', unit: 'ثمرة ≈ 160 جم', cal: 83, p: 0.4, c: 22, f: 0.3, isHot: false },
+      { id: 'dates_snack', name: 'بلح / تمر (3 حبات)', cat: 'fruit', icon: '', unit: '3 تمرات ≈ 24 جم', cal: 68, p: 0.6, c: 18, f: 0.1, isHot: false },
+      { id: 'peanuts_snack', name: 'سوداني محمص', cat: 'snack', icon: '', unit: 'كبشة ≈ 25 جم', cal: 146, p: 6, c: 5.2, f: 12.2, isHot: false }
     ];
 
     let drinkFilterCat = 'all';
@@ -7787,8 +7852,7 @@
           prevAvg: null,
           weeklyDiff: 0,
           headline: isEn ? 'Log your weight at least twice to unlock Smart Check-In' : 'سجّل وزنك مرتين على الأقل عشان التحليل الذكي يشتغل',
-          detail: isEn ? 'Weighing in 2–3 mornings per week lets the engine compute your rolling average and suggest exact calorie adjustments.' : 'كل ما تسجّل وزنك الصبح بعد الحمام مرتين أو 3 في الأسبوع، النظام بيحسب المتوسط الأسبوعي ويحددلك لو محتاج تنزّل أو ترفع السعرات بدقة.'
-        };
+          detail: isEn ? 'Weighing in 2–3 mornings per week lets the engine compute your rolling average and suggest exact calorie adjustments.' : 'كل ما تسجّل وزنك الصبح بعد الحمام مرتين أو 3 في الأسبوع، النظام بيحسب المتوسط الأسبوعي ويحددلك لو محتاج تنزّل أو ترفع السعرات بدقة.'};
       }
       const mid = Math.max(1, Math.floor(sorted.length / 2));
       const recentSlice = sorted.slice(-Math.min(7, sorted.length - mid));
@@ -8062,7 +8126,7 @@
         const dataUrl = await compressProgressPhoto(f);
         await PhotoDB.add({ date: getTodayDateKey(), weight: Number(state.weight) || 80, dataUrl });
         await renderProgressPhotosTab();
-        showToast(state.lang === 'en' ? 'Progress photo saved locally in IndexedDB 🔒' : 'تم حفظ صورة التطور بأمان في IndexedDB على جهازك فقط 🔒');
+        showToast(state.lang === 'en' ? 'Progress photo saved locally in IndexedDB ' : 'تم حفظ صورة التطور بأمان في IndexedDB على جهازك فقط ');
       } catch (_) {
         showToast('تعذر ضغط الصورة — جرب صورة أصغر');
       }
@@ -8140,7 +8204,7 @@
       const topLifts = Object.entries(state.liftLogs || {})
         .sort((a, b) => (b[1]?.rm || 0) - (a[1]?.rm || 0))
         .slice(0, 3)
-        .map(([name, v]) => `• ${name}: ${v.w}kg × ${v.r} (1RM: ${v.rm}kg${v.isPr ? ' ★ PR' : ''})`)
+        .map(([name, v]) => `• ${name}: ${v.w}kg × ${v.r} (1RM: ${v.rm}kg${v.isPr ? ' PR' : ''})`)
         .join('\n');
       const isEn = state.lang === 'en';
       const latestMeas = (state.bodyMeasures && state.bodyMeasures.length) ? state.bodyMeasures[state.bodyMeasures.length - 1] : null;
@@ -8149,17 +8213,17 @@
           ? `Tape (${latestMeas.date}): ${latestMeas.waist ? `Waist ${latestMeas.waist}cm ` : ''}${latestMeas.chest ? `| Chest ${latestMeas.chest}cm ` : ''}${latestMeas.arm ? `| Arm ${latestMeas.arm}cm ` : ''}${latestMeas.thigh ? `| Thigh ${latestMeas.thigh}cm` : ''}`
           : 'Tape: Not logged yet';
         return [
-          '📊 Weekly Check-In Report — Anatomy Split',
+          'Weekly Check-In Report — Anatomy Split',
           `Date: ${getTodayDateKey()}`,
           '────────────────────',
-          `🏋️ Split: ${splitDef.name} (${state.days} days)`,
-          `🔥 Weekly Streak: ${wk.days.length} / ${state.days} workouts`,
-          `⚖️ Rolling Weight: ${chk.recentAvg} kg${chk.prevAvg !== null ? ` (${chk.weeklyDiff >= 0 ? '+' : ''}${chk.weeklyDiff} kg)` : ''}`,
-          `🎯 Nutrition Target: ${t.targetCal} kcal · ${t.proteinG}g protein`,
-          `💧 Hydration: ${Number(state.waterLiters || 0).toFixed(1)} L · Cardio: ${state.cardioDone ? 'Done ✓' : 'Pending'}`,
-          `📏 ${measLine}`,
-          topLifts ? `🏆 Top Lifts (1RM):\n${topLifts}` : '',
-          `💡 Coach Note: ${chk.headline}`
+          `Split: ${splitDef.name} (${state.days} days)`,
+          `Weekly Streak: ${wk.days.length} / ${state.days} workouts`,
+          `Rolling Weight: ${chk.recentAvg} kg${chk.prevAvg !== null ? ` (${chk.weeklyDiff >= 0 ? '+' : ''}${chk.weeklyDiff} kg)` : ''}`,
+          `Nutrition Target: ${t.targetCal} kcal · ${t.proteinG}g protein`,
+          `Hydration: ${Number(state.waterLiters || 0).toFixed(1)} L · Cardio: ${state.cardioDone ? 'Done ✓' : 'Pending'}`,
+          `${measLine}`,
+          topLifts ? `Top Lifts (1RM):\n${topLifts}` : '',
+          `Coach Note: ${chk.headline}`
         ].filter(Boolean).join('\n');
       }
       const measLine = latestMeas
@@ -8167,17 +8231,17 @@
         : 'القياسات: لم تُسجّل بعد';
 
       return [
-        '📊 تقرير المتابعة الأسبوعية — Anatomy Split',
+        'تقرير المتابعة الأسبوعية — Anatomy Split',
         `التاريخ: ${getTodayDateKey()}`,
         '────────────────────',
-        `🏋️ النظام: ${splitDef.name} (${state.days} أيام)`,
-        `🔥 التزام الأسبوع: ${wk.days.length} / ${state.days} تمرينات`,
-        `⚖️ متوسط الوزن: ${chk.recentAvg} كجم${chk.prevAvg !== null ? ` (${chk.weeklyDiff >= 0 ? '+' : ''}${chk.weeklyDiff} كجم)` : ''}`,
-        `🎯 هدف التغذية: ${t.targetCal} سعرة · ${t.proteinG} جم بروتين`,
-        `💧 الميه اليوم: ${Number(state.waterLiters || 0).toFixed(1)} لتر · كارديو: ${state.cardioDone ? 'تم ✓' : 'لسه'}`,
-        `📏 ${measLine}`,
-        topLifts ? `🏆 أقوى الأوزان (1RM):\n${topLifts}` : '',
-        `💡 توصية الكوتش: ${chk.headline}`
+        `النظام: ${splitDef.name} (${state.days} أيام)`,
+        `التزام الأسبوع: ${wk.days.length} / ${state.days} تمرينات`,
+        `متوسط الوزن: ${chk.recentAvg} كجم${chk.prevAvg !== null ? ` (${chk.weeklyDiff >= 0 ? '+' : ''}${chk.weeklyDiff} كجم)` : ''}`,
+        `هدف التغذية: ${t.targetCal} سعرة · ${t.proteinG} جم بروتين`,
+        `الميه اليوم: ${Number(state.waterLiters || 0).toFixed(1)} لتر · كارديو: ${state.cardioDone ? 'تم ✓' : 'لسه'}`,
+        `${measLine}`,
+        topLifts ? `أقوى الأوزان (1RM):\n${topLifts}` : '',
+        `توصية الكوتش: ${chk.headline}`
       ].filter(Boolean).join('\n');
     }
 
@@ -8340,7 +8404,7 @@
       renderDietPlanTab();
       renderGroceryTab();
       triggerHaptic(25);
-      showToast(state.lang === 'en' ? 'Generated a fresh meal combo for this day!' : 'تم اقتراح تشكيلة وجبات جديدة لليوم ده 🎲');
+      showToast(state.lang === 'en' ? 'Generated a fresh meal combo for this day!' : 'تم اقتراح تشكيلة وجبات جديدة لليوم ده ');
     });
 
     // Keep new UI labels synced on language switch
@@ -8357,7 +8421,14 @@
       const cSub = document.getElementById('btnSaveCustomEx');
       if (cSub) cSub.textContent = isEn ? 'Add ✓' : 'إضافة ✓';
       const shBtn = document.getElementById('btnShuffleDietDay');
-      if (shBtn) shBtn.textContent = isEn ? '🎲 Shuffle Day' : '🎲 اقتراح يوم جديد';
+      if (shBtn) shBtn.innerHTML = `${UI_SVG.shuffle} <span>${isEn ? 'Shuffle Day' : 'اقتراح يوم جديد'}</span>`;
+      const scanSel = document.getElementById('addExtraItemSelect');
+      if (scanSel && typeof FOOD_DB !== 'undefined') {
+        const FOOD_EN_OPT = {"chicken_breast": "Grilled / Boiled Chicken Breast", "chicken_thigh": "Skinless Grilled Chicken Thigh", "chicken_liver": "Grilled / Boiled Chicken Liver", "chicken_gizzards": "Boiled Chicken Gizzards", "tilapia": "Grilled Tilapia Fillet (Net)", "tuna_water": "Drained Canned Tuna (Chunk)", "boiled_egg": "Whole Boiled Egg", "cottage_cheese": "Qareesh Cottage Cheese", "rice_white": "Cooked White Rice", "rice_basmati": "Cooked Basmati Rice", "baladi_bread": "Egyptian Baladi Bread", "potato_boiled": "Boiled Potato", "sweet_potato": "Baked Sweet Potato", "oats": "Rolled Oats (Dry)", "foul": "Plain Fava Beans (No Oil)", "lentil_soup": "Homemade Lentil Soup", "koshary": "Egyptian Koshary (Rice+Pasta+Lentils)", "molokhia": "Light Cooked Molokhia", "okra": "Light Tomato Okra Stew", "zucchini": "Light Stewed Zucchini", "green_salad": "Green Salad (No Oil)", "tahini": "Raw Tahini Paste", "peanuts": "Roasted Peanuts", "milk_full": "Whole Milk", "greek_yogurt": "Plain Greek Yogurt", "dates": "Dates", "guava": "Guava", "orange": "Orange", "popcorn_dry": "Air-Popped Popcorn (No Oil)", "beef_lean": "Lean Boiled / Grilled Beef", "whey_scoop": "Whey Protein Scoop"};
+        const curVal = scanSel.value;
+        scanSel.innerHTML = FOOD_DB.map(f => `<option value="${f.id}">${isEn ? (FOOD_EN_OPT[f.id] || f.name) : f.name}</option>`).join('');
+        if (curVal) scanSel.value = curVal;
+      }
       renderNutritionArchiveStrip();
     };
 
