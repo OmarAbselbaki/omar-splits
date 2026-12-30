@@ -8,11 +8,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Anatomy Split">
-  <link rel="manifest" href="./manifest.json?v=60">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=60">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=60">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=60">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=60">
+  <link rel="manifest" href="./manifest.json?v=63">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=63">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=63">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=63">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=63">
   <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
   <style>
     :root {
@@ -2832,7 +2832,7 @@
   <aside id="sideDrawer" class="side-drawer" aria-label="القائمة السريعة">
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-hairline);">
       <div>
-        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI</p>
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI · v6.3</p>
         <h3 style="margin:2px 0 0;font-size:16px;">القائمة والأدوات المتقدمة</h3>
       </div>
       <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -2842,16 +2842,16 @@
       <div>
         <p class="drawer-group-title" style="margin:0 0 6px;" data-i18n="pref_lang_title">اللغة · LANGUAGE</p>
         <div class="pref-seg-row pref-pills-2" id="langSwitcher">
-          <button type="button" data-lang-opt="ar" class="pref-pill active">عربي</button>
-          <button type="button" data-lang-opt="en" class="pref-pill">English</button>
+          <button type="button" data-lang-opt="ar" onclick="window.__setAppLang('ar')" class="pref-pill active">عربي</button>
+          <button type="button" data-lang-opt="en" onclick="window.__setAppLang('en')" class="pref-pill">English</button>
         </div>
       </div>
       <div>
         <p class="drawer-group-title" style="margin:0 0 6px;" data-i18n="pref_theme_title">الإضاءة والمظهر · THEME</p>
         <div class="pref-seg-row" id="themeSwitcher">
-          <button type="button" data-theme-opt="dark" class="pref-pill active btn-ico-inline" style="justify-content:center;" data-i18n="theme_dark"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>داكن</span></button>
-          <button type="button" data-theme-opt="light" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_light"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>فاتح</span></button>
-          <button type="button" data-theme-opt="auto" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_auto"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg><span>تلقائي</span></button>
+          <button type="button" data-theme-opt="dark" onclick="window.__setAppTheme('dark')" class="pref-pill active btn-ico-inline" style="justify-content:center;" data-i18n="theme_dark"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg><span>داكن</span></button>
+          <button type="button" data-theme-opt="light" onclick="window.__setAppTheme('light')" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_light"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg><span>فاتح</span></button>
+          <button type="button" data-theme-opt="auto" onclick="window.__setAppTheme('auto')" class="pref-pill btn-ico-inline" style="justify-content:center;" data-i18n="theme_auto"><svg class="ui-ico" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 18a6 6 0 0 0 0-12v12z"/></svg><span>تلقائي</span></button>
         </div>
       </div>
     </div>
@@ -4462,18 +4462,18 @@
         if (focus === 'chest') keys = ['chest_incline', 'chest_flat', 'chest_fly', 'quads_comp', 'side_delt', 'biceps_inc', 'abs'];
         if (focus === 'shoulders') keys = ['side_delt', 'shoulder_press', 'chest_incline', 'quads_comp', 'quads_iso', 'biceps_inc', 'abs'];
       } else if (ln.includes('posterior')) {
-        keys = ['back_lat_v', 'back_upper', 'rear_delt', 'hams_curl', 'hams_hinge', 'triceps_oh', 'calves'];
-        if (focus === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'rear_delt', 'hams_curl', 'triceps_oh', 'calves'];
+        keys = ['back_lat_v', 'back_upper', 'rear_delt', 'hams_curl', 'hams_hinge', 'triceps_oh', 'forearms', 'calves'];
+        if (focus === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'rear_delt', 'hams_curl', 'triceps_oh', 'forearms', 'calves'];
         if (focus === 'arms') keys = ['triceps_oh', 'triceps_pd', 'back_lat_v', 'back_upper', 'hams_curl', 'forearms', 'calves'];
-        if (focus === 'legs') keys = ['hams_hinge', 'hams_curl', 'calves', 'back_lat_v', 'back_upper', 'rear_delt', 'triceps_oh'];
-        if (focus === 'shoulders') keys = ['rear_delt', 'side_delt', 'back_lat_v', 'back_upper', 'hams_curl', 'triceps_oh', 'calves'];
+        if (focus === 'legs') keys = ['hams_hinge', 'hams_curl', 'calves', 'back_lat_v', 'back_upper', 'rear_delt', 'triceps_oh', 'forearms'];
+        if (focus === 'shoulders') keys = ['rear_delt', 'side_delt', 'back_lat_v', 'back_upper', 'hams_curl', 'triceps_oh', 'forearms', 'calves'];
       } else if (ln.includes('upper')) {
-        keys = ['chest_incline', 'back_lat_v', 'chest_fly', 'back_upper', 'side_delt', 'biceps_inc', 'triceps_oh'];
+        keys = ['chest_incline', 'back_lat_v', 'chest_fly', 'back_upper', 'side_delt', 'rear_delt', 'biceps_inc', 'triceps_oh'];
         if (focus === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'chest_incline', 'rear_delt', 'biceps_inc', 'triceps_oh'];
         if (focus === 'arms') keys = ['biceps_inc', 'triceps_oh', 'chest_incline', 'back_lat_v', 'side_delt', 'biceps_ham', 'triceps_pd'];
         if (focus === 'shoulders') keys = ['side_delt', 'shoulder_press', 'rear_delt', 'chest_incline', 'back_lat_v', 'biceps_inc', 'triceps_oh'];
       } else if (ln.includes('lower') || ln.includes('legs')) {
-        keys = ['quads_comp', 'hams_hinge', 'quads_iso', 'hams_curl', 'adductors', 'calves', 'abs'];
+        keys = ['quads_comp', 'hams_hinge', 'quads_iso', 'hams_curl', 'adductors', 'calves', 'forearms', 'abs'];
       } else if (ln.includes('push')) {
         keys = ['chest_incline', 'chest_flat', 'chest_fly', 'side_delt', 'triceps_oh', 'triceps_pd'];
         if (focus === 'arms') keys = ['triceps_oh', 'triceps_pd', 'side_delt', 'chest_incline', 'chest_fly'];
@@ -4487,7 +4487,7 @@
         if (focus === 'back') keys = ['back_lat_v', 'back_lat_h', 'back_upper', 'chest_incline', 'rear_delt', 'side_delt', 'abs'];
         if (focus === 'shoulders') keys = ['side_delt', 'shoulder_press', 'rear_delt', 'chest_incline', 'back_lat_v', 'back_upper', 'abs'];
       } else if (ln.includes('limbs')) {
-        keys = ['quads_comp', 'hams_curl', 'biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'calves'];
+        keys = ['quads_comp', 'hams_curl', 'biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'forearms', 'calves'];
         if (focus === 'arms') keys = ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'forearms', 'quads_comp', 'hams_curl'];
       } else if (ln.includes('chest & back')) {
         keys = ['chest_incline', 'back_lat_v', 'chest_flat', 'back_upper', 'chest_fly', 'back_lat_h'];
@@ -4529,7 +4529,9 @@
           if (keys.length < 6) keys.push('abs');
         }
       } else {
-        keys = ['chest_incline', 'back_lat_v', 'quads_comp', 'hams_curl', 'side_delt', 'biceps_inc', 'triceps_oh'];
+        keys = /\b[bd]\b/.test(ln)
+          ? ['chest_flat', 'back_upper', 'hams_hinge', 'quads_iso', 'rear_delt', 'biceps_ham', 'triceps_pd', 'forearms', 'calves']
+          : ['chest_incline', 'back_lat_v', 'quads_comp', 'hams_curl', 'side_delt', 'rear_delt', 'biceps_inc', 'triceps_oh', 'forearms', 'calves', 'abs'];
         if (focus === 'back') keys.unshift('back_lat_h');
         if (focus === 'chest') keys.splice(1, 0, 'chest_fly');
         if (focus === 'legs') keys.splice(0, 0, 'calves');
@@ -8483,33 +8485,37 @@
     };
 
     
-    // Bulletproof delegated tap handler for Side Drawer Language & Theme controls (iOS Safari safe)
-    (function attachDrawerPrefDelegation() {
-      const drawer = document.getElementById('sideDrawer');
-      if (!drawer || drawer.dataset.prefBound === '1') return;
-      drawer.dataset.prefBound = '1';
-      let lastPrefTapMs = 0;
-      const handlePrefTap = (e) => {
-        const langBtn = e.target.closest && e.target.closest('[data-lang-opt]');
-        const themeBtn = e.target.closest && e.target.closest('[data-theme-opt]');
-        if (!langBtn && !themeBtn) return;
-                e.preventDefault();
-        e.stopPropagation();
-        if (langBtn) {
-          const targetLang = langBtn.getAttribute('data-lang-opt') === 'en' ? 'en' : 'ar';
-          applyLanguage(targetLang);
-          showToast(targetLang === 'en' ? 'Language: English' : 'اللغة: عربي');
-        } else if (themeBtn) {
-          const targetTheme = themeBtn.getAttribute('data-theme-opt') || 'dark';
-          applyTheme(targetTheme);
-          showToast(state.lang === 'en'
-            ? `Theme: ${targetTheme}`
-            : (targetTheme === 'light' ? 'المظهر: فاتح' : (targetTheme === 'auto' ? 'المظهر: تلقائي حسب الجهاز' : 'المظهر: داكن')));
-        }
-        if (typeof triggerHaptic === 'function') triggerHaptic(12);
-      };
-      drawer.addEventListener('click', handlePrefTap, true);
-    })();
+    // Global zero-failure Language & Theme switches (inline onclick + iOS Safari native tap safe)
+    window.__setAppLang = function(langMode) {
+      const next = langMode === 'en' ? 'en' : 'ar';
+      try {
+        applyLanguage(next);
+      } catch (err) {
+        // Fallback so UI always switches direction & active pill even if a secondary renderer throws
+        state.lang = next;
+        document.documentElement.setAttribute('dir', next === 'en' ? 'ltr' : 'rtl');
+        document.documentElement.setAttribute('lang', next);
+        document.querySelectorAll('[data-lang-opt]').forEach(b => b.classList.toggle('active', b.getAttribute('data-lang-opt') === next));
+      }
+      if (typeof showToast === 'function') showToast(next === 'en' ? 'Language: English' : 'اللغة: عربي');
+      if (typeof triggerHaptic === 'function') triggerHaptic(12);
+    };
+    window.__setAppTheme = function(mode) {
+      const next = (mode === 'light' || mode === 'auto') ? mode : 'dark';
+      try {
+        applyTheme(next);
+      } catch (err) {
+        const effLight = next === 'light' || (next === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.setAttribute('data-theme', effLight ? 'light' : 'dark');
+        document.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('active', b.getAttribute('data-theme-opt') === next));
+      }
+      if (typeof showToast === 'function') {
+        showToast(state.lang === 'en'
+          ? `Theme: ${next}`
+          : (next === 'light' ? 'المظهر: فاتح' : (next === 'auto' ? 'المظهر: تلقائي حسب الجهاز' : 'المظهر: داكن')));
+      }
+      if (typeof triggerHaptic === 'function') triggerHaptic(12);
+    };
 
     // Boot cleanly (No forced login wall!)
     rolloverDailyNutritionIfNeeded();
@@ -8521,7 +8527,7 @@
     // Offline-First Service Worker Registration (PWA v5.5)
     if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=60', { scope: './' }).then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=63', { scope: './' }).then((reg) => {
           reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (!newWorker) return;
