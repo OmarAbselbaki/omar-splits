@@ -4,6 +4,15 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta id="metaThemeColor" name="theme-color" content="#060607">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anatomy Split">
+  <link rel="manifest" href="./manifest.json?v=54">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=54">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=54">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=54">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=54">
   <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -2598,6 +2607,54 @@
       gap: 6px;
     }
 
+  
+    /* =========================================================================
+       iOS SAFARI TOUCH, TAP-TARGET & ARABIC TYPOGRAPHY FIXES (v5.3)
+       ========================================================================= */
+    .drawer-group-title {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0 !important;
+      text-transform: none;
+      line-height: 1.5;
+      color: var(--accent-gold);
+      margin: 0 0 8px;
+      padding: 0 2px;
+      white-space: normal;
+      overflow-wrap: break-word;
+    }
+    html[dir="ltr"] .drawer-group-title {
+      letter-spacing: 0.12em !important;
+      text-transform: uppercase;
+      font-size: 10px;
+    }
+    .pref-pill {
+      min-height: 40px !important;
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+      position: relative;
+      z-index: 2;
+    }
+    .pref-pill > * {
+      pointer-events: none;
+    }
+    .drawer-item {
+      cursor: pointer;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .side-drawer {
+      -webkit-overflow-scrolling: touch;
+    }
+    .drawer-pref-card {
+      position: relative;
+      z-index: 5;
+      isolation: isolate;
+    }
+
   </style>
 </head>
 <body>
@@ -4616,7 +4673,11 @@
       const drawerEnvSub = document.getElementById('drawerEnvSub');
       if (drawerEnvSub) drawerEnvSub.textContent = isEn
         ? (state.env === 'home' ? 'Current: Home (BW & DB)' : 'Current: Gym Equipment')
-        : (state.env === 'home' ? 'الوضع الحالي: البيت (Home)' : 'الوضع الحالي: الجيم (Gym)');
+        : (state.env === 'home' ? 'الوضع الحالي: البيت (وزن جسم ودمبلز)' : 'الوضع الحالي: الجيم');
+      const __des = document.getElementById('drawerEnvSub');
+      if (__des) __des.textContent = isEn
+        ? (state.env === 'home' ? 'Current: Home (BW & DB)' : 'Current: Gym Equipment')
+        : (state.env === 'home' ? 'الوضع الحالي: البيت (وزن جسم ودمبلز)' : 'الوضع الحالي: الجيم');
       document.getElementById('planDuration').textContent = isEn
         ? (state.style === 'hit' ? '45–55 min' : '60–75 min')
         : (state.style === 'hit' ? '45–55 دقيقة' : '60–75 دقيقة');
@@ -7135,14 +7196,8 @@
       updateLiveSessionUI();
     });
 
-    document.querySelectorAll('[data-lang-opt]').forEach(b => b.addEventListener('click', () => {
-      applyLanguage(b.dataset.langOpt);
-      showToast(state.lang === 'en' ? 'Language: English' : (state.lang === 'ar' ? 'اللغة: عربي كامل' : 'اللغة: ميكس (عربي + تمارين EN)'));
-    }));
-    document.querySelectorAll('[data-theme-opt]').forEach(b => b.addEventListener('click', () => {
-      applyTheme(b.dataset.themeOpt);
-      showToast(state.lang === 'en' ? `Theme: ${b.dataset.themeOpt}` : (b.dataset.themeOpt === 'light' ? 'المظهر: فاتح (Light Mode)' : (b.dataset.themeOpt === 'auto' ? 'المظهر: تلقائي حسب الجهاز' : 'المظهر: داكن (Dark Mode)')));
-    }));
+    
+    
     document.getElementById('btnHeaderLang')?.addEventListener('click', () => {
       applyLanguage(state.lang === 'en' ? 'ar' : 'en');
     });
@@ -7728,7 +7783,7 @@
       if (!grid) return;
       grid.innerHTML = list.map(x => `
         <button type="button" data-pick-drink="${x.id}" class="drink-tile">
-          <span style="font-size:24px;">${x.icon}</span>
+          <div class="drink-ico-badge">${getDrinkSvg(x.cat)}</div>
           <strong style="font-size:12.5px;">${escapeHtml(trDrinkName(x))}</strong>
           <span style="font-size:10.5px;color:var(--ink-muted);">${escapeHtml(trDrinkUnit(x))}</span>
           <span class="font-mono" style="font-size:11px;color:var(--accent-gold);font-weight:700;">${x.cal} ${isEn ? 'kcal' : 'سعرة'}</span>
@@ -7813,7 +7868,7 @@
       const multStr = dcMult !== 1 ? ` ×${dcMult}` : '';
       state.dailyLog.push({
         uid: Date.now(),
-        name: `${selDrink.icon} ${selDrink.name}${extra}${multStr}`,
+        name: `${selDrink.name}${extra}${multStr}`,
         cal: selDrink._calc.cal, p: selDrink._calc.p, c: selDrink._calc.c, f: selDrink._calc.f
       });
       safeStorage.set('as_dailyLog', state.dailyLog);
@@ -8431,6 +8486,35 @@
       }
       renderNutritionArchiveStrip();
     };
+
+    
+    // Bulletproof delegated tap handler for Side Drawer Language & Theme controls (iOS Safari safe)
+    (function attachDrawerPrefDelegation() {
+      const drawer = document.getElementById('sideDrawer');
+      if (!drawer || drawer.dataset.prefBound === '1') return;
+      drawer.dataset.prefBound = '1';
+      let lastPrefTapMs = 0;
+      const handlePrefTap = (e) => {
+        const langBtn = e.target.closest && e.target.closest('[data-lang-opt]');
+        const themeBtn = e.target.closest && e.target.closest('[data-theme-opt]');
+        if (!langBtn && !themeBtn) return;
+                e.preventDefault();
+        e.stopPropagation();
+        if (langBtn) {
+          const targetLang = langBtn.getAttribute('data-lang-opt') === 'en' ? 'en' : 'ar';
+          applyLanguage(targetLang);
+          showToast(targetLang === 'en' ? 'Language: English' : 'اللغة: عربي');
+        } else if (themeBtn) {
+          const targetTheme = themeBtn.getAttribute('data-theme-opt') || 'dark';
+          applyTheme(targetTheme);
+          showToast(state.lang === 'en'
+            ? `Theme: ${targetTheme}`
+            : (targetTheme === 'light' ? 'المظهر: فاتح' : (targetTheme === 'auto' ? 'المظهر: تلقائي حسب الجهاز' : 'المظهر: داكن')));
+        }
+        if (typeof triggerHaptic === 'function') triggerHaptic(12);
+      };
+      drawer.addEventListener('click', handlePrefTap, true);
+    })();
 
     // Boot cleanly (No forced login wall!)
     rolloverDailyNutritionIfNeeded();
