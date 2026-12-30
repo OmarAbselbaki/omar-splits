@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>OMAR ABDELBAKI · ANATOMY OF A SPLIT (Offline Ready)</title>
+  <meta id="metaThemeColor" name="theme-color" content="#060607">
+  <link rel="manifest" href="./manifest.json?v=21">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=21">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=21">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=21">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Anatomy Split">
+  <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
   <style>
     :root {
       --bg-obsidian: #060607;
@@ -672,7 +681,7 @@
     }
 
     /* =========================================================================
-       v8 PRO PROPORTIONS, SPACING RHYTHM & MOBILE-FIRST RESPONSIVE SYSTEM
+       PRO PROPORTIONS, SPACING RHYTHM & MOBILE-FIRST RESPONSIVE SYSTEM
        ========================================================================= */
     .container { max-width: 1200px; padding: 0 16px; }
     .grid-2 > *, .grid-3 > *, .grid-4 > *, .config-two-col > *, .layout-12 > * { min-width: 0; }
@@ -1021,7 +1030,7 @@
 
 
     /* =========================================================================
-       v9 60FPS / 120FPS MOBILE PERFORMANCE ENGINE (iOS SAFARI + ANDROID CHROME)
+       60FPS / 120FPS MOBILE PERFORMANCE ENGINE (iOS SAFARI + ANDROID CHROME)
        ========================================================================= */
     .surface-card { contain: layout style; }
     .side-drawer, .scroll-list, .form-modal-card {
@@ -1089,7 +1098,7 @@
     }
 
 
-    /* v11 Native App Install Banner (Android 1-Tap WebAPK + iOS Safari Guide) */
+    /* Native App Install Banner (Android 1-Tap WebAPK + iOS Safari Guide) */
     .install-banner {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 10px 14px; margin: 12px 0 0; border-radius: 14px;
@@ -1103,7 +1112,7 @@
 
 
     /* =========================================================================
-       v12 NATIVE MOBILE UX POLISH (ZERO BLOCKED CONTENT, ZERO VANISHING BARS)
+       NATIVE MOBILE UX POLISH (ZERO BLOCKED CONTENT, ZERO VANISHING BARS)
        ========================================================================= */
     .header-timer-btn {
       display: none;
@@ -1178,7 +1187,7 @@
 
 
     /* =========================================================================
-       v13 iOS DYNAMIC ISLAND SAFE-AREA, FIXED MOBILE HEADER & ZERO OVERLAP
+       iOS DYNAMIC ISLAND SAFE-AREA, FIXED MOBILE HEADER & ZERO OVERLAP
        ========================================================================= */
     #headerUserLabel {
       display: inline-block;
@@ -1238,13 +1247,354 @@
       }
     }
 
+
+    /* =========================================================================
+       WARM IVORY LIGHT MODE, LTR SUPPORT & LIVE WORKOUT UX
+       ========================================================================= */
+    html[data-theme="light"] {
+      --bg-obsidian: #f5f2eb;
+      --bg-surface: #ffffff;
+      --bg-elevated: #ece7dc;
+      --border-hairline: rgba(20, 20, 24, 0.10);
+      --border-strong: rgba(20, 20, 24, 0.22);
+      --ink-primary: #141418;
+      --ink-secondary: #504f58;
+      --ink-muted: #76757f;
+      --accent-ivory: #1b1a1f;
+      --accent-gold: #9a7432;
+      --emerald: #059669;
+      --danger: #dc2626;
+    }
+    html[data-theme="light"] .site-header {
+      background: rgba(245, 242, 235, 0.92) !important;
+      border-bottom-color: rgba(20, 20, 24, 0.10);
+    }
+    html[data-theme="light"] .mobile-bottom-nav {
+      background: #ffffff !important;
+      border-top-color: rgba(20, 20, 24, 0.10);
+      box-shadow: 0 -6px 24px rgba(20, 20, 24, 0.06);
+    }
+    html[data-theme="light"] .side-drawer {
+      background: #ffffff;
+      box-shadow: 0 24px 60px rgba(20, 20, 24, 0.18);
+    }
+    html[data-theme="light"] .surface-card {
+      background: #ffffff;
+      box-shadow: 0 4px 20px rgba(20, 20, 24, 0.045);
+    }
+    html[data-theme="light"] .surface-elevated {
+      background: #f2eee5;
+    }
+    html[data-theme="light"] .btn-primary {
+      background: #141418;
+      color: #f5f2eb;
+    }
+    html[data-theme="light"] .btn-primary:hover {
+      background: #28272e;
+    }
+    html[data-theme="light"] .seg-btn.active,
+    html[data-theme="light"] .split-pill.active,
+    html[data-theme="light"] .day-tab.active {
+      background: #141418;
+      color: #f5f2eb;
+      border-color: #141418;
+    }
+    html[data-theme="light"] .mf-chip.selected {
+      background: #9a7432;
+      color: #ffffff;
+      border-color: #9a7432;
+    }
+    html[data-theme="light"] .focus-tag {
+      background: rgba(154, 116, 50, 0.12);
+      color: #846024;
+      border-color: rgba(154, 116, 50, 0.35);
+    }
+    html[data-theme="light"] .drawer-item {
+      background: #f7f4ee;
+      border-color: rgba(20, 20, 24, 0.09);
+    }
+    html[data-theme="light"] .drawer-item:hover {
+      background: #efeae0;
+    }
+    html[data-theme="light"] .rest-hud {
+      background: rgba(255, 255, 255, 0.96);
+      border-color: rgba(20, 20, 24, 0.14);
+      box-shadow: 0 12px 32px rgba(20, 20, 24, 0.14);
+    }
+    html[data-theme="light"] .toast {
+      background: #141418;
+      color: #f5f2eb;
+    }
+    html[data-theme="light"] .field-input,
+    html[data-theme="light"] .mini-input {
+      background: #f7f4ee;
+      color: #141418;
+      border-color: rgba(20, 20, 24, 0.15);
+    }
+    html[data-theme="light"] .anatomy-stage {
+      background: radial-gradient(circle at 50% 42%, #18181f 0%, #09090c 72%, #050507 100%);
+      border-color: rgba(20, 20, 24, 0.16);
+      box-shadow: 0 16px 38px rgba(20, 20, 24, 0.16);
+    }
+    html[data-theme="light"] .anatomy-stage .hud-pill,
+    html[data-theme="light"] .anatomy-stage .orbit-hud,
+    html[data-theme="light"] .anatomy-stage #anatomyMuscleCode {
+      color: #f4f1ea;
+    }
+    html[data-theme="light"] .warmup-chip {
+      background: rgba(154, 116, 50, 0.10);
+      border-color: rgba(154, 116, 50, 0.25);
+      color: #6b4e1e;
+    }
+    html[data-theme="light"] .form-stage {
+      background: #0d0d12;
+    }
+
+    /* LTR directional refinements for English Mode */
+    html[dir="ltr"] .side-drawer {
+      right: auto;
+      left: 0;
+      border-left: none;
+      border-right: 1px solid var(--border-hairline);
+      transform: translateX(-105%);
+    }
+    html[dir="ltr"] .side-drawer.open {
+      transform: translateX(0);
+    }
+    html[dir="ltr"] .modal-card .circle-btn,
+    html[dir="ltr"] .form-modal-card .circle-btn {
+      left: auto !important;
+      right: 16px !important;
+    }
+
+    /* Header Quick Controls (Desktop) */
+    .header-quick-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 30px;
+      padding: 0 9px;
+      border-radius: 999px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+    }
+    .header-quick-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--ink-primary);
+    }
+    @media (max-width: 859px) {
+      .desktop-only-quick { display: none !important; }
+    }
+
+    /* Drawer Appearance & Language Card */
+    .drawer-pref-card {
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .pref-seg-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+    .pref-pill {
+      height: 32px;
+      border-radius: 9px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-surface);
+      color: var(--ink-secondary);
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: all 0.18s ease;
+    }
+    .pref-pill.active {
+      background: var(--accent-gold);
+      color: #060607;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    /* Live Session Mode Bar */
+    .live-session-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border-hairline);
+      background: rgba(201, 169, 110, 0.05);
+    }
+    .live-session-bar.is-live {
+      background: rgba(52, 211, 153, 0.08);
+      border-bottom-color: rgba(52, 211, 153, 0.28);
+    }
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ink-muted);
+      display: inline-block;
+    }
+    .live-session-bar.is-live .live-dot {
+      background: var(--emerald);
+      box-shadow: 0 0 10px var(--emerald);
+      animation: livePulse 1.4s ease-in-out infinite;
+    }
+    @keyframes livePulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.82); }
+    }
+    .live-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1px solid var(--accent-gold);
+      color: var(--accent-gold);
+      background: rgba(201, 169, 110, 0.09);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .live-session-bar.is-live .live-btn {
+      border-color: var(--emerald);
+      color: #060607;
+      background: var(--emerald);
+    }
+    .auto-rest-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      border: 1px solid var(--border-hairline);
+      color: var(--ink-secondary);
+      background: var(--bg-surface);
+    }
+    .auto-rest-pill.on {
+      border-color: rgba(201, 169, 110, 0.45);
+      color: var(--accent-gold);
+    }
+
+    /* Smart Progressive Overload Hint Chip */
+    .overload-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: rgba(52, 211, 153, 0.12);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+    }
+    .overload-chip.rep-aim {
+      background: rgba(201, 169, 110, 0.10);
+      color: var(--accent-gold);
+      border-color: rgba(201, 169, 110, 0.28);
+    }
+    .plate-mini-btn {
+      font-size: 11px;
+      color: var(--accent-gold);
+      padding: 2px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(201, 169, 110, 0.30);
+      background: rgba(201, 169, 110, 0.08);
+    }
+
+    /* PWA Update Banner */
+    .pwa-update-bar {
+      position: fixed;
+      left: 50%;
+      bottom: calc(82px + env(safe-area-inset-bottom, 0px));
+      transform: translateX(-50%);
+      z-index: 95;
+      background: var(--ink-primary);
+      color: var(--bg-obsidian);
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+    }
+    .pwa-update-bar button {
+      background: var(--accent-gold);
+      color: #060607;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+
+    /* Universal Modal Header Safe-Zone (Zero text/close-button collision in RTL & LTR) */
+    .modal-card, .form-modal-card {
+      position: relative;
+    }
+    .modal-card > .circle-btn,
+    .form-modal-card > .circle-btn {
+      position: absolute !important;
+      top: 16px !important;
+      left: 16px !important;
+      right: auto !important;
+      width: 32px !important;
+      height: 32px !important;
+      display: inline-flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      line-height: 1 !important;
+      font-size: 17px !important;
+      padding: 0 !important;
+      z-index: 3;
+    }
+    .modal-card > div:first-of-type,
+    .form-modal-card > div:first-of-type {
+      padding-left: 48px !important;
+      padding-right: 0 !important;
+    }
+    .modal-card .eyebrow,
+    .form-modal-card .eyebrow {
+      text-align: right;
+      display: block;
+    }
+    html[dir="ltr"] .modal-card > .circle-btn,
+    html[dir="ltr"] .form-modal-card > .circle-btn {
+      left: auto !important;
+      right: 16px !important;
+    }
+    html[dir="ltr"] .modal-card > div:first-of-type,
+    html[dir="ltr"] .form-modal-card > div:first-of-type {
+      padding-left: 0 !important;
+      padding-right: 48px !important;
+    }
+    html[dir="ltr"] .modal-card .eyebrow,
+    html[dir="ltr"] .form-modal-card .eyebrow {
+      text-align: left;
+    }
+    html[dir="ltr"] #fgExerciseTitle,
+    html[dir="ltr"] #progExTitle {
+      text-align: left !important;
+    }
+
   </style>
-  <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#060607">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=14">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=14">
 </head>
 <body>
 
@@ -1277,12 +1627,14 @@
           <span>·</span>
           <span id="headerSplitSummary">5D · AP</span>
         </div>
+        <button type="button" id="btnHeaderLang" class="header-quick-btn desktop-only-quick" title="تغيير اللغة / Switch Language">ميكس</button>
+        <button type="button" id="btnHeaderTheme" class="header-quick-btn desktop-only-quick" title="تبديل المظهر / Toggle Theme">☾</button>
         <button type="button" id="btnHeaderTimer" class="header-timer-btn" aria-label="مؤقت الراحة">
           <span>⏱</span><span id="headerTimerText">90s</span>
         </button>
         <button type="button" id="btnOpenAuth" class="user-pill">
           <span class="status-dot"></span>
-          <span id="headerUserLabel">OMAR</span>
+          <span id="headerUserLabel">GUEST</span>
         </button>
       </div>
     </div>
@@ -1304,6 +1656,10 @@
 
   <!-- Toast -->
   <div id="toast" class="toast">تم الحفظ</div>
+  <div id="pwaUpdateBar" class="pwa-update-bar hidden">
+    <span id="pwaUpdateMsg">تحديث جديد جاهز للتطبيق</span>
+    <button type="button" id="btnPwaReload">تحديث الآن</button>
+  </div>
 
   <!-- Profile Vault / Login Modal -->
   <div id="authModal" class="modal-backdrop hidden">
@@ -1312,6 +1668,7 @@
       <div style="margin-bottom:20px;">
         <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 6px;">OMAR ABDELBAKI · PROFILE VAULT</p>
         <h2 id="authTitle" style="margin:0 0 6px;font-size:21px;">تسجيل الدخول لحسابك</h2>
+        <p id="authReasonBanner" class="hidden" style="margin:0 0 8px;padding:8px 11px;border-radius:10px;background:rgba(201,169,110,0.12);border:1px solid rgba(201,169,110,0.35);font-size:12px;font-weight:600;color:var(--accent-gold);line-height:1.5;"></p>
         <p style="margin:0;font-size:12px;color:var(--ink-secondary);line-height:1.6;">كل أوزانك ووجباتك وسجل وزنك بتتحفظ تلقائياً تحت حسابك على الجهاز ده حتى لو قفلت النت، وتقدر تصدّرها JSON لأي جهاز تاني.</p>
       </div>
 
@@ -1323,7 +1680,7 @@
       <form id="authForm" style="display:flex;flex-direction:column;gap:14px;">
         <div>
           <label for="authUser" class="field-label">اسم المستخدم</label>
-          <input id="authUser" type="text" required autocomplete="username" placeholder="omar" dir="ltr" class="field-input font-mono">
+          <input id="authUser" type="text" required autocomplete="username" placeholder="username" dir="ltr" class="field-input font-mono">
         </div>
         <div>
           <label for="authPass" class="field-label">كلمة المرور</label>
@@ -1334,7 +1691,7 @@
       </form>
 
       <div style="margin-top:16px;padding-top:12px;border-top:1px solid var(--border-hairline);display:flex;justify-content:space-between;font-size:12px;">
-        <button type="button" id="btnQuickOmar" style="color:var(--accent-gold);text-decoration:underline;">دخول سريع كـ Omar</button>
+        <button type="button" id="btnQuickOmar" style="color:var(--accent-gold);text-decoration:underline;">دخول سريع كضيف</button>
         <button type="button" id="btnLogoutProfile" style="color:var(--ink-secondary);">تسجيل خروج</button>
       </div>
     </div>
@@ -1423,8 +1780,27 @@
       <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;">×</button>
     </div>
 
+    <div class="drawer-pref-card">
+      <div>
+        <p class="drawer-group-title" style="margin:0 0 6px;" data-i18n="pref_lang_title">اللغة · LANGUAGE</p>
+        <div class="pref-seg-row" id="langSwitcher">
+          <button type="button" data-lang-opt="ar" class="pref-pill">عربي كامل</button>
+          <button type="button" data-lang-opt="mix" class="pref-pill active">ميكس</button>
+          <button type="button" data-lang-opt="en" class="pref-pill">English</button>
+        </div>
+      </div>
+      <div>
+        <p class="drawer-group-title" style="margin:0 0 6px;" data-i18n="pref_theme_title">الإضاءة والمظهر · THEME</p>
+        <div class="pref-seg-row" id="themeSwitcher">
+          <button type="button" data-theme-opt="dark" class="pref-pill active" data-i18n="theme_dark">داكن ☾</button>
+          <button type="button" data-theme-opt="light" class="pref-pill" data-i18n="theme_light">فاتح ☀</button>
+          <button type="button" data-theme-opt="auto" class="pref-pill" data-i18n="theme_auto">تلقائي ◐</button>
+        </div>
+      </div>
+    </div>
+
     <div>
-      <p class="drawer-group-title">التمرين والأداء · TRAINING</p>
+      <p class="drawer-group-title" data-i18n="drawer_training">التمرين والأداء · TRAINING</p>
       <button type="button" data-drawer-action="view-anatomy" class="drawer-item">
         <span>التشريح والجداول<span class="drawer-item-sub">اختيار 1–3 نقاط ضعف + 45+ جدول</span></span>
         <span style="color:var(--accent-gold);">←</span>
@@ -1442,7 +1818,7 @@
         <span style="color:var(--accent-gold);">⏱</span>
       </button>
       <button type="button" data-drawer-action="open-readiness" class="drawer-item">
-        <span>فحص الجاهزية والاستشفاء<span id="drawerReadinessSub" class="drawer-item-sub">Whoop-Style Readiness + Deload</span></span>
+        <span>فحص الجاهزية والاستشفاء<span id="drawerReadinessSub" class="drawer-item-sub">فحص النوم والطاقة والتعافي + Deload</span></span>
         <span style="color:var(--emerald);">✦</span>
       </button>
       <button type="button" data-drawer-action="open-share" class="drawer-item">
@@ -1541,7 +1917,7 @@
     </div>
   </div>
 
-  <!-- Shareable Workout Summary Card Modal (Whoop / Hevy Style PNG) -->
+  <!-- Shareable Workout Summary Card Modal (Story PNG) -->
   <div id="shareCardModal" class="modal-backdrop hidden">
     <div class="surface-card form-modal-card">
       <button type="button" id="btnCloseShareCard" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
@@ -1559,7 +1935,7 @@
     </div>
   </div>
 
-  <!-- Pre-Workout Readiness & Deload Check-In Modal (Whoop / RP Style) -->
+  <!-- Pre-Workout Readiness & Deload Check-In Modal -->
   <div id="readinessModal" class="modal-backdrop hidden">
     <div class="surface-card form-modal-card">
       <button type="button" id="btnCloseReadiness" aria-label="إغلاق" class="circle-btn" style="position:absolute;top:16px;left:16px;width:30px;height:30px;">×</button>
@@ -1688,7 +2064,7 @@
         <div class="hero-controls">
           <div class="reveal-1">
             <div class="eyebrow-row" dir="ltr">
-              <span class="eyebrow">CHOOSE YOUR FOCUS · OMAR EDITION</span>
+              <span class="eyebrow">CHOOSE YOUR FOCUS · ANATOMY SPLIT</span>
               <span class="font-mono kbd-hint" style="font-size:10px;color:var(--ink-muted);">← / → KEYS</span>
             </div>
             <div id="focusTabsWrap" class="focus-tabs-wrap" dir="ltr">
@@ -1800,6 +2176,14 @@
 
         <div class="layout-12 layout-12-plan">
           <div class="surface-card" style="overflow:hidden;">
+            <div id="liveSessionBar" class="live-session-bar no-print">
+              <div style="display:flex;align-items:center;gap:8px;">
+                <span class="live-dot"></span>
+                <button type="button" id="btnToggleLiveSession" class="live-btn">▶ بدء التمرينة المباشرة</button>
+                <span id="liveSessionClock" class="font-mono" dir="ltr" style="font-size:12px;color:var(--ink-secondary);font-weight:700;">00:00</span>
+              </div>
+              <button type="button" id="btnToggleAutoRest" class="auto-rest-pill on">⏱ راحة تلقائية: ON</button>
+            </div>
             <div style="padding:18px 20px;border-bottom:1px solid var(--border-hairline);">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
                 <div>
@@ -2209,7 +2593,7 @@
       <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;">
         <span class="font-mono" dir="ltr" style="letter-spacing:0.18em;">OMAR ABDELBAKI · ANATOMY OF A SPLIT</span>
         <span>|</span>
-        <span>نسخة أوفلاين + أونلاين مخصصة لـ <strong style="color:var(--ink-secondary);">عمر عبد الباقي</strong></span>
+        <span>تطوير <strong style="color:var(--ink-secondary);">عمر عبد الباقي</strong> · يعمل أوفلاين بالكامل</span>
       </div>
       <div class="no-print" style="display:flex;gap:8px;">
         <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden">
@@ -2366,12 +2750,14 @@
     };
 
     const SPLIT_DEFINITIONS = {
-      ap: { id: 'ap', name: 'Anterior / Posterior', short: 'AP', daysSupported: [4, 5, 6], schedule: { 4: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B'], 5: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B', 'Weak-Point Focus'], 6: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B', 'Anterior C', 'Posterior C'] } },
-      ul: { id: 'ul', name: 'Upper / Lower', short: 'UL', daysSupported: [3, 4, 5, 6], schedule: { 3: ['Upper A', 'Lower A', 'Full Body Focus'], 4: ['Upper A', 'Lower A', 'Upper B', 'Lower B'], 5: ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Weak-Point Focus'], 6: ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Upper C', 'Lower C'] } },
-      ppl: { id: 'ppl', name: 'Push / Pull / Legs', short: 'PPL', daysSupported: [3, 5, 6], schedule: { 3: ['Push', 'Pull', 'Legs'], 5: ['Push', 'Pull', 'Legs', 'Upper Focus', 'Lower Focus'], 6: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B'] } },
-      tl: { id: 'tl', name: 'Torso / Limbs', short: 'TL', daysSupported: [4, 5], schedule: { 4: ['Torso A', 'Limbs A', 'Torso B', 'Limbs B'], 5: ['Torso A', 'Limbs A', 'Torso B', 'Limbs B', 'Weak-Point Focus'] } },
-      fb: { id: 'fb', name: 'Full Body', short: 'FB', daysSupported: [3, 4], schedule: { 3: ['Full Body A', 'Full Body B', 'Full Body C'], 4: ['Full Body A', 'Full Body B', 'Full Body C', 'Full Body D'] } },
-      arnold: { id: 'arnold', name: 'Arnold Split', short: 'ARN', daysSupported: [6], schedule: { 6: ['Chest & Back A', 'Shoulders & Arms A', 'Legs A', 'Chest & Back B', 'Shoulders & Arms B', 'Legs B'] } }
+      ap: { id: 'ap', name: 'Anterior / Posterior', arName: 'أمامي / خلفي (AP)', short: 'AP', daysSupported: [4, 5, 6], schedule: { 4: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B'], 5: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B', 'Weak-Point Focus'], 6: ['Anterior A', 'Posterior A', 'Anterior B', 'Posterior B', 'Anterior C', 'Posterior C'] } },
+      ul: { id: 'ul', name: 'Upper / Lower', arName: 'علوي / سفلي (UL)', short: 'UL', daysSupported: [3, 4, 5, 6], schedule: { 3: ['Upper A', 'Lower A', 'Full Body Focus'], 4: ['Upper A', 'Lower A', 'Upper B', 'Lower B'], 5: ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Weak-Point Focus'], 6: ['Upper A', 'Lower A', 'Upper B', 'Lower B', 'Upper C', 'Lower C'] } },
+      ppl: { id: 'ppl', name: 'Push / Pull / Legs', arName: 'دفع / سحب / أرجل (PPL)', short: 'PPL', daysSupported: [3, 5, 6], schedule: { 3: ['Push', 'Pull', 'Legs'], 5: ['Push', 'Pull', 'Legs', 'Upper Focus', 'Lower Focus'], 6: ['Push A', 'Pull A', 'Legs A', 'Push B', 'Pull B', 'Legs B'] } },
+      bro: { id: 'bro', name: 'Bro Split', arName: 'برو سبليت (عضلة يومياً)', short: 'BRO', daysSupported: [4, 5], schedule: { 4: ['Chest & Triceps', 'Back & Biceps', 'Legs Day', 'Shoulders & Arms'], 5: ['Chest Day', 'Back Day', 'Shoulders Day', 'Legs Day', 'Arms Day'] } },
+      pplul: { id: 'pplul', name: 'PPL × Upper/Lower', arName: 'دفع/سحب/أرجل + علوي/سفلي', short: 'PPL×UL', daysSupported: [5], schedule: { 5: ['Push', 'Pull', 'Legs', 'Upper Focus', 'Lower Focus'] } },
+      tl: { id: 'tl', name: 'Torso / Limbs', arName: 'جذع / أطراف', short: 'TL', daysSupported: [4, 5], schedule: { 4: ['Torso A', 'Limbs A', 'Torso B', 'Limbs B'], 5: ['Torso A', 'Limbs A', 'Torso B', 'Limbs B', 'Weak-Point Focus'] } },
+      fb: { id: 'fb', name: 'Full Body', arName: 'جسم كامل (Full Body)', short: 'FB', daysSupported: [3, 4], schedule: { 3: ['Full Body A', 'Full Body B', 'Full Body C'], 4: ['Full Body A', 'Full Body B', 'Full Body C', 'Full Body D'] } },
+      arnold: { id: 'arnold', name: 'Arnold Split', arName: 'نظام أرنولد (Arnold)', short: 'ARN', daysSupported: [6], schedule: { 6: ['Chest & Back A', 'Shoulders & Arms A', 'Legs A', 'Chest & Back B', 'Shoulders & Arms B', 'Legs B'] } }
     };
 
     const EX_BANK = {
@@ -2486,11 +2872,239 @@
       weightHistory: safeStorage.get('as_weightHistory', []),
       waterLiters: safeStorage.get('as_waterLiters', 0),
       cardioDone: safeStorage.get('as_cardioDone', false),
-      activeUser: safeStorage.get('as_activeUser', 'omar'),
+      activeUser: safeStorage.get('as_activeUser', 'guest'),
       apiKey: safeStorage.get('as_gemini_key', ''),
       uploadedImageBase64: null, uploadedImageMime: 'image/jpeg',
-      scannedItems: [], oilSpoons: 0
+      scannedItems: [], oilSpoons: 0,
+      lang: safeStorage.get('as_lang', 'mix'),
+      theme: safeStorage.get('as_theme', 'dark'),
+      autoRest: safeStorage.get('as_autoRest', true)
     };
+
+    // =========================================================================
+    // 2B. MULTILINGUAL DICTIONARIES (AR / MIX / EN) & HELPERS
+    // =========================================================================
+    const EX_AR_NAMES = {
+      // Gym Primary (21)
+      'Incline Dumbbell Press': 'تجميع دمبل عالي (صدر علوي)',
+      'Flat Machine Chest Press': 'دفع صدر مستوي على الجهاز',
+      'Pec Deck Machine Fly': 'تفتيح صدر على جهاز الفراشة',
+      'Wide-Grip Cable Lat Pulldown': 'سحب عالي واسع للكابل (مجنص)',
+      'Single-Arm Cable Lat Row': 'سحب أرضي فردي بالكابل للمجنص',
+      'Chest-Supported T-Bar Row': 'تجديف T-Bar مسنود الصدر',
+      'Machine Shoulder Press': 'دفع أكتاف على الجهاز',
+      'Cable Reverse Fly': 'تفتيح خلفي بالكابل للكتف الخلفي',
+      'Cable Y-Raises': 'رفرفة جانبي Y بالكابل',
+      'Incline Dumbbell Curl': 'تبادل بايسيبس دمبل على دكة مائلة',
+      'Hammer Dumbbell Curl': 'هامر دمبل (براكياليس وسواعد)',
+      'Overhead Cable Triceps Extension': 'ترايسيبس خلف الرأس بالكابل',
+      'Straight-Bar Triceps Pushdown': 'دفع ترايسيبس بالمسطرة المستقيمة',
+      'Cable Wrist Curl': 'تمرين ريست بالكابل للسواعد',
+      '45° Leg Press': 'دفع أرجل مائل (Leg Press 45°)',
+      'Seated Leg Extension': 'رفرفة أماميات جالس على الجهاز',
+      'Romanian Deadlift (RDL)': 'ديدليفت روماني للخلفيات (RDL)',
+      'Seated Leg Curl': 'خلفيات أرجل جالس على الجهاز',
+      'Standing Calf Raise': 'سمانة واقف',
+      'Hip Adductor Machine': 'جهاز العضلة الضامة (الداخليات)',
+      'Rope Cable Crunch': 'بطن بالحبل على الكابل',
+      // Gym Alts (42)
+      'Incline Smith Press': 'بنش عالي على جهاز السميث',
+      'Incline Machine Press': 'دفع صدر علوي على الجهاز',
+      'Flat Dumbbell Press': 'تجميع صدر مستوي بالدمبل',
+      'Weighted Dips': 'متوازي صدر بوزن إضافي',
+      'Seated Cable Fly': 'تفتيح صدر جالس بالكابل',
+      'Low-to-High Cable Fly': 'تفتيح كابل من أسفل لأعلى',
+      'Weighted Pull-Ups': 'عقلة بوزن إضافي',
+      'Neutral-Grip Lat Pulldown': 'سحب عالي قبضة متوازية',
+      'Plate-Loaded High Row': 'سحب علوي حر بالأوزان (High Row)',
+      'Iliac Lat Pulldown': 'سحب مجنص سفلي فردي بالكابل',
+      'Seated Wide Cable Row': 'سحب أرضي واسع للظهر العلوي',
+      'Kelso Shrugs + Row': 'ترابيس كيلسو + تجديف',
+      'Seated DB Shoulder Press': 'دفع أكتاف جالس بالدمبل',
+      'Smith High Incline Press': 'دفع أكتاف على جهاز السميث',
+      'Reverse Pec Deck': 'فراشة خلفي للكتف الخلفي',
+      'Face Pulls': 'سحب حبل للوجه (Face Pull)',
+      'Dumbbell Lateral Raise': 'رفرفة جانبي بالدمبل',
+      'Machine Lateral Raise': 'رفرفة جانبي على الجهاز',
+      'Behind-the-Back Cable Curl': 'بايسيبس كابل خلف الجسم',
+      'Preacher Curl': 'بايسيبس ارتكاز (Preacher)',
+      'Rope Cable Hammer Curl': 'هامر بالحبل على الكابل',
+      'Reverse EZ-Bar Curl': 'بايسيبس مقلوب بالبار الزجزاج',
+      'Single-Arm Overhead DB Ext': 'ترايسيبس خلف الرأس فردي بالدمبل',
+      'EZ-Bar Skull Crushers': 'ترايسيبس فرنساوي نائم بالبار الزجزاج',
+      'JM Press (Smith)': 'ضغط JM للترايسيبس على السميث',
+      'Rope Triceps Pushdown': 'دفع ترايسيبس بالحبل على الكابل',
+      'Behind-the-Back Barbell Wrist Curl': 'سواعد بالبار خلف الظهر',
+      'Dead Hang Hold': 'تعلق ثابت على العقلة للقبضة',
+      'Hack Squat Machine': 'هاك سكوات على الجهاز',
+      'Pendulum Squat': 'بندول سكوات للأماميات',
+      'Sissy Squat Machine': 'سيسي سكوات للأماميات',
+      'Single-Leg Extension': 'رفرفة أماميات رجل واحدة',
+      '45° Back Extension': 'قطنية وخلفيات على بنش 45°',
+      'Stiff-Legged DB Deadlift': 'ديدليفت دمبل رجل شبه مفرودة',
+      'Lying Leg Curl': 'خلفيات أرجل نائم على الجهاز',
+      'Nordic Hamstring Curl': 'نورديك كيرل للخلفيات',
+      'Leg Press Calf Raise': 'سمانة على جهاز دفع الأرجل',
+      'Seated Calf Raise': 'سمانة جالس',
+      'Copenhagen Plank': 'بلانك كوبنهاجن للعضلة الضامة',
+      'Wide-Stance Leg Press': 'دفع أرجل فتحة واسعة',
+      'Hanging Leg Raise': 'رفع أرجل متعلق على العقلة للبطن',
+      'Decline Weighted Crunch': 'بطن مائل لأسفل بوزن',
+      // Home Primary (21)
+      'Decline Push-Ups (Feet Elevated)': 'ضغط مائل للصدر العلوي (رفع القدم)',
+      'Tempo / Weighted Push-Ups': 'ضغط بطيء أو بشنطة وزن (صدر أوسط)',
+      'Dumbbell Floor Fly': 'تفتيح صدر على الأرض بالدمبل',
+      'Doorframe Pull-Ups': 'عقلة منزلية للمجنص',
+      'Single-Arm Dumbbell Row': 'منشار دمبل فردي للمجنص',
+      'Wide-Elbow Dumbbell Row': 'تجديف دمبل كوع واسع للظهر العلوي',
+      'Pike Push-Ups': 'ضغط بايك للأكتاف (Pike Push-Ups)',
+      'Bent-Over DB Rear Delt Fly': 'رفرفة خلفي منحني بالدمبل',
+      'Dumbbell Supinated Curl': 'بايسيبس دمبل بلف المعصم',
+      'Overhead DB Triceps Extension': 'ترايسيبس خلف الرأس بالدمبل',
+      'Bench / Chair Triceps Dips': 'ترايسيبس ديبس على الكرسي',
+      'Dumbbell Wrist Curl': 'تمرين ريست بالدمبل للسواعد',
+      'Bulgarian Split Squat': 'سكوات بلغاري رجل واحدة',
+      'Reverse Nordic Curl': 'نورديك معكوس للأماميات',
+      'Single-Leg Dumbbell RDL': 'ديدليفت روماني فردي بالدمبل',
+      'Towel Sliding Leg Curl': 'سحب خلفيات بالفوطة على الأرض',
+      'Single-Leg Stair Calf Raise': 'سمانة فردي على السلم',
+      'Copenhagen Side Plank': 'بلانك جانبي كوبنهاجن للضامة',
+      'Hollow Body Crunch / Hold': 'ثبات وطحن بطن (Hollow Body)',
+      // Home Alts (42)
+      'Incline DB Floor Press': 'دفع دمبل علوي منزلي',
+      'Archer Push-Ups': 'ضغط آرتشر فردي للصدر',
+      'Dumbbell Floor Press': 'دفع صدر على الأرض بالدمبل',
+      'Chair Chest Dips': 'متوازي صدر بين كرسيين',
+      'Towel Sliding Fly': 'تفتيح صدر منزلي بالفوطة',
+      'Wide-Grip Push-Ups': 'ضغط صدر بفتحة واسعة',
+      'Dumbbell Pullover': 'بلوفر بالدمبل للمجنص',
+      'Towel Isometric Pull': 'شد ثابت بالفوطة للظهر',
+      'Backpack Bent-Over Row': 'تجديف منحني بشنطة وزن',
+      'Table Inverted Row': 'سحب أفقي تحت الترابيزة',
+      'Prone Superman Row': 'تجديف سوبرمان على البطن',
+      'Towel Face Pull': 'سحب للوجه بالفوطة للكتف الخلفي',
+      'Elevated Pike Push-Ups': 'ضغط بايك مرتفع للأكتاف',
+      'Prone Y-T-W Raises': 'رفرفة Y-T-W للكتف الخلفي',
+      'Backpack Rear Fly': 'رفرفة خلفي بشنطة وزن',
+      'Lean-Away Lateral Raise': 'رفرفة جانبي بميلان الجسم',
+      'Water-Bottle Lateral Raise': 'رفرفة جانبي بزجاجات مياه',
+      'Backpack Bicep Curl': 'بايسيبس بشنطة وزن',
+      'Chin-Up Negatives': 'نزول بطيء عقلة بايسيبس',
+      'Towel-Grip Backpack Curl': 'بايسيبس قبضة فوطة للسواعد',
+      'Cross-Body Hammer Curl': 'هامر مائل أمام الصدر',
+      'Diamond Push-Ups': 'ضغط ماسي (دايموند) للترايسيبس',
+      'Bodyweight Skull Crushers': 'ترايسيبس فرنساوي بوزن الجسم',
+      'Close-Grip Push-Ups': 'ضغط قبضة ضيقة للترايسيبس',
+      'DB Triceps Kickback': 'كيك باك ترايسيبس بالدمبل',
+      'Towel Squeeze Hold': 'عصر الفوطة للقبضة والسواعد',
+      'Reverse DB Wrist Curl': 'سواعد معكوس بالدمبل',
+      'Goblet Squat (DB/Backpack)': 'جوبلت سكوات بالدمبل أو الشنطة',
+      'Tempo Bodyweight Squat': 'سكوات بطيء بوزن الجسم',
+      'Weighted Wall Sit (45s)': 'ثبات حائط بوزن 45 ثانية',
+      'Chair Step-Ups': 'صعود على الكرسي للأماميات',
+      'Backpack Good Mornings': 'جود مورنينج بشنطة وزن للخلفيات',
+      'Glute Bridge March': 'جسر أرداف وخلفيات متبادل',
+      'Elevated Single-Leg Bridge': 'جسر خلفيات فردي مرتفع',
+      'Hamstring Walkouts': 'مشي كعوب للخلفيات على الأرض',
+      'Standing DB Calf Raise': 'سمانة واقف بالدمبل',
+      'Seated Weighted Calf Raise': 'سمانة جالس بوزن على الركبة',
+      'Sumo Goblet Squat': 'سومو سكوات للعضلة الضامة',
+      'Side-Lying Adductor Lift': 'رفع رجل جانبي للعضلة الضامة',
+      'Lying Leg Raises': 'رفع أرجل نائم للبطن السفلي',
+      'Dead Bug Core Control': 'تمرين Dead Bug لثبات البطن'
+    };
+
+    const DAY_AR_NAMES = {
+      'Anterior A': 'أمامي A (صدر + أماميات + باي)',
+      'Posterior A': 'خلفي A (ظهر + خلفيات + تراي)',
+      'Anterior B': 'أمامي B (صدر + أماميات + باي)',
+      'Posterior B': 'خلفي B (ظهر + خلفيات + تراي)',
+      'Anterior C': 'أمامي C',
+      'Posterior C': 'خلفي C',
+      'Upper A': 'علوي A',
+      'Lower A': 'سفلي A',
+      'Upper B': 'علوي B',
+      'Lower B': 'سفلي B',
+      'Upper C': 'علوي C',
+      'Lower C': 'سفلي C',
+      'Push': 'دفع (صدر + كتف + تراي)',
+      'Pull': 'سحب (ظهر + خلفي + باي)',
+      'Legs': 'أرجل كامل',
+      'Push A': 'دفع A', 'Pull A': 'سحب A', 'Legs A': 'أرجل A',
+      'Push B': 'دفع B', 'Pull B': 'سحب B', 'Legs B': 'أرجل B',
+      'Upper Focus': 'علوي (تركيز)',
+      'Lower Focus': 'سفلي (تركيز)',
+      'Full Body Focus': 'جسم كامل (تركيز)',
+      'Weak-Point Focus': 'يوم نقاط الضعف',
+      'Torso A': 'جذع A (صدر + ظهر + كتف)',
+      'Limbs A': 'أطراف A (أرجل + ذراعين)',
+      'Torso B': 'جذع B',
+      'Limbs B': 'أطراف B',
+      'Full Body A': 'جسم كامل A',
+      'Full Body B': 'جسم كامل B',
+      'Full Body C': 'جسم كامل C',
+      'Full Body D': 'جسم كامل D',
+      'Chest & Back A': 'صدر وظهر A',
+      'Shoulders & Arms A': 'أكتاف وذراعين A',
+      'Chest & Back B': 'صدر وظهر B',
+      'Shoulders & Arms B': 'أكتاف وذراعين B',
+      'Chest Day': 'يوم الصدر',
+      'Back Day': 'يوم الظهر',
+      'Shoulders Day': 'يوم الأكتاف',
+      'Legs Day': 'يوم الأرجل',
+      'Arms Day': 'يوم الذراعين والسواعد',
+      'Chest & Triceps': 'صدر + ترايسيبس',
+      'Back & Biceps': 'ظهر + بايسيبس',
+      'Shoulders & Arms': 'أكتاف + ذراعين'
+    };
+
+    const MUSCLE_EN_MAP = {
+      'صدر علوي': 'Upper Chest', 'صدر أوسط': 'Mid Chest', 'صدر داخلي': 'Inner Chest',
+      'مجنص (Lats)': 'Lats', 'مجنص سفلي': 'Lower Lats', 'ظهر علوي وترابيس': 'Upper Back & Traps',
+      'كتف أمامي وجانبي': 'Front & Side Delts', 'كتف خلفي': 'Rear Delts', 'كتف جانبي': 'Side Delts',
+      'بايسيبس (Long Head)': 'Biceps (Long Head)', 'براكياليس وسواعد': 'Brachialis & Forearms',
+      'ترايسيبس (Long Head)': 'Triceps (Long Head)', 'ترايسيبس جانبي': 'Lateral Triceps', 'سواعد': 'Forearms',
+      'أماميات (Quads)': 'Quads', 'أماميات (Rectus Femoris)': 'Quads (Rectus Femoris)',
+      'خلفيات وقطنية': 'Hamstrings & Lower Back', 'خلفيات (Hamstrings)': 'Hamstrings',
+      'سمانة (Calves)': 'Calves', 'عضلة ضامة': 'Adductors', 'بطن (Abs)': 'Core / Abs',
+      'صدر علوي (بيت)': 'Upper Chest (Home)', 'صدر أوسط (بيت)': 'Mid Chest (Home)', 'صدر داخلي (بيت)': 'Inner Chest (Home)',
+      'مجنص (بيت)': 'Lats (Home)', 'مجنص سفلي (بيت)': 'Lower Lats (Home)', 'ظهر علوي (بيت)': 'Upper Back (Home)',
+      'كتف أمامي وجانبي (بيت)': 'Front & Side Delts (Home)', 'كتف خلفي (بيت)': 'Rear Delts (Home)', 'كتف جانبي (بيت)': 'Side Delts (Home)',
+      'بايسيبس (بيت)': 'Biceps (Home)', 'براكياليس وسواعد (بيت)': 'Brachialis (Home)',
+      'ترايسيبس (بيت)': 'Triceps (Home)', 'ترايسيبس جانبي (بيت)': 'Triceps (Home)', 'سواعد (بيت)': 'Forearms (Home)',
+      'أماميات (بيت)': 'Quads (Home)', 'أماميات عزل (بيت)': 'Quads Iso (Home)',
+      'خلفيات وقطنية (بيت)': 'Hamstrings (Home)', 'خلفيات (بيت)': 'Hamstrings (Home)',
+      'سمانة (بيت)': 'Calves (Home)', 'عضلة ضامة (بيت)': 'Adductors (Home)', 'بطن (بيت)': 'Core / Abs (Home)'
+    };
+
+    const FOCUS_EN_META = {
+      chest: { label: 'Chest', headline: 'Full Priority on Upper & Inner Chest', description: 'Places chest first when your nervous system is freshest across anterior and push sessions, balancing incline and flat angles for upper-chest thickness without shoulder strain.', tip: 'Always lead with a 30° Incline angle so the clavicular head gets peak neural drive. Keep scapulae retracted with a controlled eccentric into full stretch.' },
+      back: { label: 'Back', headline: 'Maximum Lat Width & Upper-Back Density', description: 'Engineered to bring up lats and mid-back thickness: full-ROM vertical and sagittal pulls up front, pairing straps on heavy rows so grip never fails before your back.', tip: 'Use lifting straps on heavy pulls so forearms never give out early. Drive elbows down toward your hips and pause 1 second in peak contraction.' },
+      arms: { label: 'Arms', headline: 'Top Priority for Biceps, Triceps & Forearms', description: 'Instead of training arms exhausted at the end, this split puts them fresh at the top of priority days with direct long-head, brachialis, and forearm specialization.', tip: 'Training arms before heavy compounds on specialization days multiplies mechanical tension. Prioritize Overhead Extension and Incline DB Curls.' },
+      legs: { label: 'Legs', headline: 'Complete Legs — Quads, Hamstrings & Calves', description: 'Balances knee flexion for quads with hip hinges for hamstrings plus dedicated weekly sets for calves and adductors without frying lower-back recovery.', tip: 'Pick high-stability movements like Leg Press, Hack Squat, and Seated Leg Curl to push safely to 0–1 RIR. Pause 1 full second at the bottom of every calf rep.' },
+      shoulders: { label: 'Shoulders', headline: '3D Delts — Lateral & Rear Heads First', description: 'Doubles down on lateral and rear deltoid volume with high-tension cable work in the lengthened position while trimming junk front-delt pressing.', tip: 'Side delts thrive on high frequency with Cable Y-Raises set at hip height for peak tension right out of the stretch.' }
+    };
+
+    function formatExerciseName(canonicalEn) {
+      if (state.lang === 'ar') return EX_AR_NAMES[canonicalEn] || canonicalEn;
+      return canonicalEn;
+    }
+    function formatMuscleLabel(arMuscle) {
+      if (state.lang === 'en') return MUSCLE_EN_MAP[arMuscle] || arMuscle;
+      return arMuscle;
+    }
+    function formatDayName(enDay) {
+      if (state.lang === 'ar') return DAY_AR_NAMES[enDay] || enDay;
+      return enDay;
+    }
+    function formatSplitName(splitObj) {
+      if (!splitObj) return '';
+      if (state.lang === 'ar') return splitObj.arName || splitObj.name;
+      return splitObj.name;
+    }
+    function triggerHaptic(pattern = 30) {
+      try { if (navigator.vibrate) navigator.vibrate(pattern); } catch (_) {}
+    }
 
     // =========================================================================
     // 3. SPLIT BUILDER & ANATOMY VIEW
@@ -2536,8 +3150,20 @@
         if (focus === 'arms') keys = ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'forearms', 'quads_comp', 'hams_curl'];
       } else if (ln.includes('chest & back')) {
         keys = ['chest_incline', 'back_lat_v', 'chest_flat', 'back_upper', 'chest_fly', 'back_lat_h'];
+      } else if (ln.includes('chest & triceps')) {
+        keys = ['chest_incline', 'chest_flat', 'chest_fly', 'triceps_oh', 'triceps_pd', 'side_delt'];
+      } else if (ln.includes('back & biceps')) {
+        keys = ['back_lat_v', 'back_upper', 'back_lat_h', 'rear_delt', 'biceps_inc', 'biceps_ham', 'forearms'];
       } else if (ln.includes('shoulders & arms')) {
         keys = ['side_delt', 'shoulder_press', 'rear_delt', 'biceps_inc', 'triceps_oh', 'biceps_ham', 'forearms'];
+      } else if (ln.includes('chest day')) {
+        keys = ['chest_incline', 'chest_flat', 'chest_fly', 'triceps_oh', 'abs'];
+      } else if (ln.includes('back day')) {
+        keys = ['back_lat_v', 'back_upper', 'back_lat_h', 'rear_delt', 'forearms'];
+      } else if (ln.includes('shoulders day')) {
+        keys = ['shoulder_press', 'side_delt', 'rear_delt', 'abs'];
+      } else if (ln.includes('arms day')) {
+        keys = ['biceps_inc', 'triceps_oh', 'biceps_ham', 'triceps_pd', 'forearms'];
       } else if (ln.includes('weak-point')) {
         const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [focus];
         const weakPools = {
@@ -2634,17 +3260,21 @@
       requestAnimationFrame(() => positionSlidingBar(document.getElementById('focusSlidingBar'), activeFocusBtn, document.getElementById('focusTabsWrap')));
 
       const copyBox = document.getElementById('focusCopyBox');
+      const isEn = state.lang === 'en';
+      const enMeta = FOCUS_EN_META[state.focus] || FOCUS_EN_META.chest;
+      const curHeadline = isEn ? enMeta.headline : meta.headline;
+      const curDesc = isEn ? enMeta.description : meta.description;
       if (animateCopy) {
         copyBox.classList.add('swapping');
         if (copyAnimTimer) clearTimeout(copyAnimTimer);
         copyAnimTimer = setTimeout(() => {
-          document.getElementById('focusHeadline').textContent = meta.headline;
-          document.getElementById('focusDescription').textContent = meta.description;
+          document.getElementById('focusHeadline').textContent = curHeadline;
+          document.getElementById('focusDescription').textContent = curDesc;
           copyBox.classList.remove('swapping');
         }, 160);
       } else {
-        document.getElementById('focusHeadline').textContent = meta.headline;
-        document.getElementById('focusDescription').textContent = meta.description;
+        document.getElementById('focusHeadline').textContent = curHeadline;
+        document.getElementById('focusDescription').textContent = curDesc;
       }
 
       document.getElementById('anatomyMuscleCode').textContent = meta.code;
@@ -2664,7 +3294,7 @@
         const supported = s.daysSupported.includes(state.days);
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.textContent = s.name;
+        btn.textContent = formatSplitName(s);
         btn.disabled = !supported;
         btn.className = `split-pill${s.id === state.split ? ' active' : ''}`;
         if (supported) {
@@ -2684,21 +3314,29 @@
 
       const activeFocuses = (state.focuses && state.focuses.length) ? state.focuses : [state.focus];
       document.getElementById('planMetaTag').textContent = `${splitDef.name.toUpperCase()} · ${state.days} DAYS · ${state.env === 'home' ? 'HOME' : 'GYM'} · ${activeFocuses.map(x => x.toUpperCase()).join(' + ')}`;
-      const focusArNames = activeFocuses.map(f => (FOCUS_META[f] ? FOCUS_META[f].arLabel : f)).join(' + ');
-      document.getElementById('planTitle').textContent = `جدول ${splitDef.name} — تركيز ${focusArNames}`;
+      const focusNames = activeFocuses.map(f => isEn ? (FOCUS_EN_META[f]?.label || f) : (FOCUS_META[f]?.arLabel || f)).join(' + ');
+      document.getElementById('planTitle').textContent = isEn
+        ? `${splitDef.name} — ${focusNames} Priority`
+        : `جدول ${formatSplitName(splitDef)} — تركيز ${focusNames}`;
       document.querySelectorAll('.mf-chip').forEach(ch => {
         const isSel = activeFocuses.includes(ch.dataset.mf);
         ch.classList.toggle('selected', isSel);
-        const baseLbl = FOCUS_META[ch.dataset.mf] ? FOCUS_META[ch.dataset.mf].arLabel : ch.dataset.mf;
+        const baseLbl = isEn ? (FOCUS_EN_META[ch.dataset.mf]?.label || ch.dataset.mf) : (FOCUS_META[ch.dataset.mf]?.arLabel || ch.dataset.mf);
         ch.textContent = isSel ? `${baseLbl} ✓` : baseLbl;
       });
       const mfBadge = document.getElementById('mfCountBadge');
       if (mfBadge) mfBadge.textContent = `${activeFocuses.length} / 3 ACTIVE`;
       const drawerEnvSub = document.getElementById('drawerEnvSub');
-      if (drawerEnvSub) drawerEnvSub.textContent = state.env === 'home' ? 'الوضع الحالي: البيت (Home)' : 'الوضع الحالي: الجيم (Gym)';
-      document.getElementById('planDuration').textContent = state.style === 'hit' ? '45–55 دقيقة' : '60–75 دقيقة';
-      document.getElementById('planRest').textContent = state.style === 'hit' ? '2.5–3 د مركب · 90 ث عزل' : '2 د مركب · 60 ث عزل';
-      document.getElementById('coachTipText').textContent = meta.tip;
+      if (drawerEnvSub) drawerEnvSub.textContent = isEn
+        ? (state.env === 'home' ? 'Current: Home (BW & DB)' : 'Current: Gym Equipment')
+        : (state.env === 'home' ? 'الوضع الحالي: البيت (Home)' : 'الوضع الحالي: الجيم (Gym)');
+      document.getElementById('planDuration').textContent = isEn
+        ? (state.style === 'hit' ? '45–55 min' : '60–75 min')
+        : (state.style === 'hit' ? '45–55 دقيقة' : '60–75 دقيقة');
+      document.getElementById('planRest').textContent = isEn
+        ? (state.style === 'hit' ? '2.5–3m compound · 90s iso' : '2m compound · 60s iso')
+        : (state.style === 'hit' ? '2.5–3 د مركب · 90 ث عزل' : '2 د مركب · 60 ث عزل');
+      document.getElementById('coachTipText').textContent = isEn ? enMeta.tip : meta.tip;
 
       const dayTabsEl = document.getElementById('dayTabsContainer');
       dayTabsEl.innerHTML = '';
@@ -2706,15 +3344,20 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = `day-tab${idx === state.activeDayIdx ? ' active' : ''}`;
-        btn.innerHTML = `<span class="font-mono" style="opacity:0.7;margin-left:5px;">0${idx + 1}</span>${dName}`;
+        const dispDay = formatDayName(dName);
+        btn.innerHTML = `<span class="font-mono" style="opacity:0.7;margin-${isEn ? 'right' : 'left'}:5px;">0${idx + 1}</span>${dispDay}`;
         btn.addEventListener('click', () => { state.activeDayIdx = idx; renderAnatomyView(false); });
         dayTabsEl.appendChild(btn);
       });
 
       const activeDayName = daysList[state.activeDayIdx] || 'Day 1';
       const exercises = buildDayExercises(activeDayName, state.focus, state.style);
-      document.getElementById('activeDayTitle').textContent = `اليوم ${state.activeDayIdx + 1} — ${activeDayName}`;
-      document.getElementById('activeDaySubtitle').textContent = `${exercises.length} تمارين مختارة · سجّل وزنك وعداتك لحساب الـ 1RM التلقائي`;
+      document.getElementById('activeDayTitle').textContent = isEn
+        ? `Day ${state.activeDayIdx + 1} — ${activeDayName}`
+        : `اليوم ${state.activeDayIdx + 1} — ${formatDayName(activeDayName)}`;
+      document.getElementById('activeDaySubtitle').textContent = isEn
+        ? `${exercises.length} curated exercises · Log weight & reps for auto 1RM`
+        : `${exercises.length} تمارين مختارة · سجّل وزنك وعداتك لحساب الـ 1RM التلقائي`;
 
       const tbody = document.getElementById('exerciseTableBody');
       tbody.innerHTML = '';
@@ -2724,34 +3367,56 @@
         const swapIdx = state.swappedExercises[ex.uid] || 0;
         const allNames = [ex.baseName, ...ex.alts];
         const curName = allNames[swapIdx % allNames.length];
+        const dispName = formatExerciseName(curName);
+        const dispMuscle = formatMuscleLabel(ex.muscle);
         const isDone = Boolean(state.completedSets[ex.uid]);
         if (isDone) doneCount++;
 
         const prev = state.liftLogs[curName] || null;
         let warmupHtml = '';
         if (rowIdx < 2) {
+          const wLbl = isEn ? 'Warmup:' : 'تسخين ذكي:';
           if (prev && prev.w >= 10) {
             const w50 = Math.max(2.5, Math.round((prev.w * 0.5) / 2.5) * 2.5);
             const w75 = Math.max(5, Math.round((prev.w * 0.75) / 2.5) * 2.5);
-            warmupHtml = `<div class="warmup-chip" dir="rtl"><span>تسخين ذكي:</span><span class="font-mono" dir="ltr">${w50}kg×8 → ${w75}kg×4</span></div>`;
+            warmupHtml = `<div class="warmup-chip" dir="${isEn ? 'ltr' : 'rtl'}"><span>${wLbl}</span><span class="font-mono" dir="ltr">${w50}kg×8 → ${w75}kg×4</span></div>`;
           } else {
-            warmupHtml = `<div class="warmup-chip" dir="rtl"><span>تسخين ذكي:</span><span class="font-mono" dir="ltr">50%×8 → 75%×4</span></div>`;
+            warmupHtml = `<div class="warmup-chip" dir="${isEn ? 'ltr' : 'rtl'}"><span>${wLbl}</span><span class="font-mono" dir="ltr">50%×8 → 75%×4</span></div>`;
           }
         }
+        let overloadHtml = '';
+        if (prev && prev.w > 0 && prev.r > 0) {
+          const nums = String(ex.reps).match(/\d+/g);
+          const maxRep = nums && nums.length ? Number(nums[nums.length - 1]) : 10;
+          if (prev.r >= maxRep) {
+            overloadHtml = `<div class="overload-chip">${isEn ? `↑ Try +2.5kg (${prev.w + 2.5}kg)` : `↑ جرّب تزود +2.5kg (${prev.w + 2.5}kg)`}</div>`;
+          } else {
+            overloadHtml = `<div class="overload-chip rep-aim">${isEn ? `🎯 Aim ${prev.r + 1} reps` : `🎯 استهدف ${prev.r + 1} عدات`}</div>`;
+          }
+        }
+        const repsWord = isEn ? 'reps' : 'عدات';
         const prevHtml = (prev
           ? `<p class="font-mono" dir="ltr" style="margin:4px 0 0;font-size:10px;color:var(--ink-secondary);">LAST: <strong style="color:var(--ink-primary);">${prev.w}kg × ${prev.r}</strong> · 1RM <strong style="color:var(--accent-gold);">${prev.rm}kg</strong>${prev.isPr ? ' <span style="color:var(--emerald);">★ PR</span>' : ''}</p>`
-          : `<p style="margin:3px 0 0;font-size:11px;color:var(--ink-muted);">${ex.muscle} · ${ex.reps} عدات</p>`) + warmupHtml;
+          : `<p style="margin:3px 0 0;font-size:11px;color:var(--ink-muted);">${dispMuscle} · ${ex.reps} ${repsWord}</p>`) + overloadHtml + warmupHtml;
+
+        const saveLbl = isEn ? 'Save' : 'حفظ';
+        const formLbl = isEn ? 'Form' : 'الأداء';
+        const progLbl = isEn ? '1RM' : 'تطور';
+        const swapLbl = isEn ? 'Swap' : 'تبديل';
+        const nameDir = state.lang === 'ar' ? 'rtl' : 'ltr';
+        const nameFont = state.lang === 'ar' ? '' : 'font-latin';
+        const plateBtnHtml = (prev && prev.w >= 20) ? `<button type="button" data-plate-w="${prev.w}" class="plate-mini-btn" title="${isEn ? 'Barbell Plates' : 'حاسبة طارات البار'}">◎</button>` : '';
 
         const tr = document.createElement('tr');
         tr.className = `ex-row${isDone ? ' done' : ''}`;
         tr.style.animationDelay = `${rowIdx * 34}ms`;
         tr.innerHTML = `
-          <td class="col-check" style="text-align:center;"><button type="button" data-check="${ex.uid}" aria-label="تحديد كمكتمل" class="check-box${isDone ? ' checked' : ''}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button></td>
-          <td class="col-ex"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="font-latin" dir="ltr" style="font-weight:600;${isDone ? 'text-decoration:line-through;' : ''}">${curName}</span>${ex.isPriority ? '<span class="focus-tag">FOCUS</span>' : ''}</div>${prevHtml}</td>
+          <td class="col-check" style="text-align:center;"><button type="button" data-check="${ex.uid}" aria-label="${isEn ? 'Mark complete' : 'تحديد كمكتمل'}" class="check-box${isDone ? ' checked' : ''}"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></button></td>
+          <td class="col-ex"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;"><span class="${nameFont}" dir="${nameDir}" style="font-weight:600;${isDone ? 'text-decoration:line-through;' : ''}">${dispName}</span>${ex.isPriority ? `<span class="focus-tag">${isEn ? 'FOCUS' : (state.lang === 'ar' ? 'تركيز' : 'FOCUS')}</span>` : ''}</div>${prevHtml}</td>
           <td class="col-sets font-mono" style="text-align:center;font-size:12px;">${ex.sets}</td>
           <td class="col-rir font-mono" dir="ltr" style="text-align:center;font-size:12px;color:var(--accent-gold);">${ex.rir}</td>
-          <td class="col-log no-print" style="text-align:center;"><div style="display:inline-flex;align-items:center;gap:4px;" dir="ltr"><input type="number" step="0.5" min="1" max="500" placeholder="kg" value="${prev ? prev.w : ''}" data-log-w="${ex.uid}" class="mini-input" aria-label="الوزن"><span style="color:var(--ink-muted);font-size:10px;">×</span><input type="number" step="1" min="1" max="50" placeholder="reps" value="${prev ? prev.r : ''}" data-log-r="${ex.uid}" class="mini-input" style="width:44px;" aria-label="العدات"><button type="button" data-save-lift="${ex.uid}" data-lift-name="${curName}" class="mini-save-btn">حفظ</button></div></td>
-          <td class="col-actions no-print" style="text-align:left;"><div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"><button type="button" data-form-key="${ex.key}" data-form-name="${curName}" data-form-muscle="${ex.muscle}" class="form-btn" title="عرض شكل التمرين وطريقة الأداء"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>الأداء</button><button type="button" data-prog-name="${curName}" class="prog-btn" title="تطور أوزانك في التمرين">تطور</button><button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">تبديل</button></div></td>
+          <td class="col-log no-print" style="text-align:center;"><div style="display:inline-flex;align-items:center;gap:4px;" dir="ltr"><input type="number" step="0.5" min="1" max="500" placeholder="kg" value="${prev ? prev.w : ''}" data-log-w="${ex.uid}" class="mini-input" aria-label="kg"><span style="color:var(--ink-muted);font-size:10px;">×</span><input type="number" step="1" min="1" max="50" placeholder="reps" value="${prev ? prev.r : ''}" data-log-r="${ex.uid}" class="mini-input" style="width:44px;" aria-label="reps"><button type="button" data-save-lift="${ex.uid}" data-lift-name="${curName}" class="mini-save-btn">${saveLbl}</button></div></td>
+          <td class="col-actions no-print" style="text-align:${isEn ? 'right' : 'left'};"><div style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"><button type="button" data-form-key="${ex.key}" data-form-name="${dispName}" data-form-muscle="${dispMuscle}" class="form-btn" title="${isEn ? 'Form guide' : 'عرض شكل التمرين وطريقة الأداء'}"><svg width="10" height="10" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>${formLbl}</button><button type="button" data-prog-name="${curName}" class="prog-btn" title="${isEn ? '1RM history' : 'تطور أوزانك في التمرين'}">${progLbl}</button>${plateBtnHtml}<button type="button" data-swap="${ex.uid}" style="font-size:11px;color:var(--ink-secondary);text-decoration:underline;">${swapLbl}</button></div></td>
         `;
         tbody.appendChild(tr);
       });
@@ -2760,9 +3425,18 @@
       document.getElementById('activeDayProgressBar').style.width = `${exercises.length ? Math.round((doneCount / exercises.length) * 100) : 0}%`;
 
       tbody.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => {
-        state.completedSets[b.dataset.check] = !state.completedSets[b.dataset.check];
+        const nowDone = !state.completedSets[b.dataset.check];
+        state.completedSets[b.dataset.check] = nowDone;
         safeStorage.set('as_completed', state.completedSets);
+        triggerHaptic(30);
+        if (nowDone && state.autoRest && typeof startRestCountdown === 'function') startRestCountdown();
         renderAnatomyView(false);
+      }));
+
+      tbody.querySelectorAll('[data-plate-w]').forEach(b => b.addEventListener('click', () => {
+        const inp = document.getElementById('plateTargetInput');
+        if (inp) { inp.value = b.dataset.plateW; inp.dispatchEvent(new Event('input')); }
+        document.getElementById('plateModal')?.classList.remove('hidden');
       }));
 
       tbody.querySelectorAll('[data-form-key]').forEach(b => b.addEventListener('click', () => {
@@ -2786,8 +3460,12 @@
         safeStorage.set('as_liftLogs', state.liftLogs); safeStorage.set('as_liftHistory', state.liftHistory);
         safeStorage.set('as_liftHistory', state.liftHistory);
         safeStorage.set('as_completed', state.completedSets);
+        triggerHaptic(isPr ? [40, 40, 70] : 30);
+        if (state.autoRest && typeof startRestCountdown === 'function') startRestCountdown();
         renderAnatomyView(false);
-        showToast(isPr ? `رقم قياسي جديد! 1RM = ${rm}kg` : `تم الحفظ · 1RM التقديري ${rm}kg`);
+        showToast(isPr
+          ? (state.lang === 'en' ? `New PR! Est. 1RM = ${rm}kg` : `رقم قياسي جديد! 1RM = ${rm}kg`)
+          : (state.lang === 'en' ? `Saved · Est. 1RM ${rm}kg` : `تم الحفظ · 1RM التقديري ${rm}kg`));
       }));
 
       tbody.querySelectorAll('[data-prog-name]').forEach(b => b.addEventListener('click', () => {
@@ -2803,7 +3481,9 @@
 
       const volTotals = { chest: 0, back: 0, legs: 0, arms: 0, shoulders: 0 };
       daysList.forEach(d => buildDayExercises(d, state.focus, state.style).forEach(ex => { if (volTotals[ex.group] !== undefined) volTotals[ex.group] += ex.sets; }));
-      const volLabels = { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', arms: 'الذراعين والسواعد', shoulders: 'الأكتاف' };
+      const volLabels = state.lang === 'en'
+        ? { chest: 'Chest', back: 'Back', legs: 'Legs', arms: 'Arms & Forearms', shoulders: 'Shoulders' }
+        : { chest: 'الصدر', back: 'الظهر', legs: 'الأرجل', arms: 'الذراعين والسواعد', shoulders: 'الأكتاف' };
       const maxSets = Math.max(...Object.values(volTotals), 16);
       const volEl = document.getElementById('volumeBars');
       volEl.innerHTML = '';
@@ -2812,7 +3492,9 @@
         const pct = Math.min(100, Math.round((total / maxSets) * 100));
         const div = document.createElement('div');
         const zCls = total > 18 ? 'vol-zone-high' : (total >= 8 ? 'vol-zone-opt' : 'vol-zone-low');
-        const zLbl = total > 18 ? 'تركيز عالي ★' : (total >= 8 ? 'مثالي ✓' : 'صيانة');
+        const zLbl = state.lang === 'en'
+          ? (total > 18 ? 'High Focus ★' : (total >= 8 ? 'Optimal ✓' : 'Maint.'))
+          : (total > 18 ? 'تركيز عالي ★' : (total >= 8 ? 'مثالي ✓' : 'صيانة'));
         div.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;margin-bottom:5px;"><span style="color:${isF ? 'var(--ink-primary)' : 'var(--ink-secondary)'};font-weight:${isF ? '700' : '400'};">${volLabels[grp]}<span class="vol-zone-pill ${zCls}">${zLbl}</span></span><span class="font-mono" dir="ltr" style="color:${isF ? 'var(--accent-gold)' : 'var(--ink-primary)'};">${total} sets/wk</span></div><div class="bar-track"><div class="bar-fill ${isF ? 'bar-gold' : 'bar-muted'}" style="width:${pct}%;"></div></div>`;
         volEl.appendChild(div);
       });
@@ -3117,17 +3799,24 @@
       document.querySelectorAll('.timer-preset').forEach(x => x.classList.toggle('active', x === b));
       updateTimerUI();
     }));
+    function startRestCountdown(resetFull = true) {
+      stopTimer();
+      if (resetFull || timerState.remaining <= 0) timerState.remaining = timerState.total;
+      timerState.running = true; updateTimerUI();
+      timerState.intervalId = setInterval(() => {
+        timerState.remaining -= 1;
+        if (timerState.remaining <= 0) {
+          timerState.remaining = 0;
+          stopTimer();
+          playChime();
+          triggerHaptic([80, 60, 120]);
+          showToast(state.lang === 'en' ? 'Rest done — hit your next set!' : 'خلصت الراحة — ادخل المجموعة الجاية!');
+        } else updateTimerUI();
+      }, 1000);
+    }
     document.getElementById('btnToggleTimer').addEventListener('click', () => {
       if (timerState.running) stopTimer();
-      else {
-        if (timerState.remaining <= 0) timerState.remaining = timerState.total;
-        timerState.running = true; updateTimerUI();
-        timerState.intervalId = setInterval(() => {
-          timerState.remaining -= 1;
-          if (timerState.remaining <= 0) { timerState.remaining = 0; stopTimer(); playChime(); showToast('خلصت الراحة — ادخل المجموعة الجاية!'); }
-          else updateTimerUI();
-        }, 1000);
-      }
+      else startRestCountdown(timerState.remaining <= 0);
     });
     document.getElementById('btnMuteTimer').addEventListener('click', () => {
       timerState.muted = !timerState.muted;
@@ -3258,7 +3947,7 @@
 
     // Profile Vault & JSON Backup
     function collectSnapshot() {
-      return { focus: state.focus, focuses: state.focuses, env: state.env, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, liftHistory: state.liftHistory, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone };
+      return { focus: state.focus, focuses: state.focuses, env: state.env, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, liftHistory: state.liftHistory, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone, lang: state.lang, theme: state.theme };
     }
     function escapeHtml(val) {
       return String(val ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -3273,7 +3962,7 @@
     function sanitizeSnapshot(raw) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
       const validFocus = ['chest', 'back', 'arms', 'legs', 'shoulders'];
-      const validSplits = ['AP', 'UL', 'PPL', 'TL', 'FB', 'ARNOLD'];
+      const validSplits = ['ap', 'ul', 'ppl', 'bro', 'pplul', 'tl', 'fb', 'arnold'];
       const out = {};
       if (validFocus.includes(raw.focus)) out.focus = raw.focus;
       if (Array.isArray(raw.focuses)) {
@@ -3282,7 +3971,9 @@
       }
       if (raw.env === 'gym' || raw.env === 'home') out.env = raw.env;
       if (raw.days !== undefined) out.days = Math.round(clampNum(raw.days, 3, 6, state.days));
-      if (validSplits.includes(raw.split)) out.split = raw.split;
+      if (typeof raw.split === 'string' && validSplits.includes(raw.split.toLowerCase())) out.split = raw.split.toLowerCase();
+      if (raw.lang === 'ar' || raw.lang === 'mix' || raw.lang === 'en') out.lang = raw.lang;
+      if (raw.theme === 'dark' || raw.theme === 'light' || raw.theme === 'auto') out.theme = raw.theme;
       if (raw.style === 'hit' || raw.style === 'vol') out.style = raw.style;
       if (raw.gender === 'male' || raw.gender === 'female') out.gender = raw.gender;
       if (raw.weight !== undefined) out.weight = clampNum(raw.weight, 35, 220, state.weight);
@@ -3351,7 +4042,7 @@
       safeStorage.set('as_dailyLog', state.dailyLog); safeStorage.set('as_weightHistory', state.weightHistory); safeStorage.set('as_waterLiters', state.waterLiters); safeStorage.set('as_cardioDone', state.cardioDone);
       document.getElementById('inWeight').value = state.weight; document.getElementById('inHeight').value = state.height; document.getElementById('inAge').value = state.age;
       document.getElementById('inActivity').value = String(state.activity); document.getElementById('inProteinRatio').value = state.proteinRatio; document.getElementById('inWeighVal').value = state.weight;
-      renderAnatomyView(false); renderCalorieLab(); renderWaterAndCardio();
+      if (typeof applyTheme === 'function') applyTheme(state.theme); if (typeof applyLanguage === 'function') applyLanguage(state.lang); renderCalorieLab(); renderWaterAndCardio();
       return true;
     }
 
@@ -4043,15 +4734,35 @@
     });
 
     let authMode = 'login';
-    document.getElementById('btnOpenAuth').addEventListener('click', () => { saveCurrentUserProfileSnapshot(); document.getElementById('authErrorMsg').classList.add('hidden'); document.getElementById('authModal').classList.remove('hidden'); });
-    document.getElementById('btnCloseAuth').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
-    document.querySelectorAll('.auth-tab-btn').forEach(b => b.addEventListener('click', () => {
-      authMode = b.dataset.authTab;
+    const AUTH_INACTIVE_MS = 7 * 24 * 60 * 60 * 1000; // 7 days inactivity re-login
+
+    function setAuthTab(mode) {
+      authMode = mode === 'register' ? 'register' : 'login';
       document.querySelectorAll('.auth-tab-btn').forEach(x => x.classList.toggle('active', x.dataset.authTab === authMode));
       document.getElementById('authTitle').textContent = authMode === 'login' ? 'تسجيل الدخول لحسابك' : 'إنشاء حساب جديد';
       document.getElementById('authSubmitBtn').textContent = authMode === 'login' ? 'دخول وحفظ بياناتي' : 'إنشاء الحساب والبدء';
       document.getElementById('authErrorMsg').classList.add('hidden');
-    }));
+    }
+
+    function openAuthModal(mode = 'login', reasonText = '') {
+      saveCurrentUserProfileSnapshot();
+      setAuthTab(mode);
+      const banner = document.getElementById('authReasonBanner');
+      if (banner) {
+        if (reasonText) { banner.textContent = reasonText; banner.classList.remove('hidden'); }
+        else banner.classList.add('hidden');
+      }
+      document.getElementById('authModal').classList.remove('hidden');
+    }
+
+    function markAuthSessionActive() {
+      safeStorage.set('as_authConfirmed', 1);
+      safeStorage.set('as_lastActiveAt', Date.now());
+    }
+
+    document.getElementById('btnOpenAuth').addEventListener('click', () => openAuthModal('login', ''));
+    document.getElementById('btnCloseAuth').addEventListener('click', () => document.getElementById('authModal').classList.add('hidden'));
+    document.querySelectorAll('.auth-tab-btn').forEach(b => b.addEventListener('click', () => setAuthTab(b.dataset.authTab)));
     document.getElementById('authForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const rawU = document.getElementById('authUser').value.trim().toLowerCase();
@@ -4067,6 +4778,7 @@
         acc[u] = { salt, passHash, data: collectSnapshot() };
         safeStorage.set('as_vault_accounts', acc);
         state.activeUser = u; safeStorage.set('as_activeUser', u); document.getElementById('headerUserLabel').textContent = u.toUpperCase();
+        markAuthSessionActive();
         document.getElementById('authModal').classList.add('hidden'); showToast(`أهلاً يا ${u} — تم إنشاء حسابك بتشفير SHA-256`);
       } else {
         const valid = await verifyAccountPassword(acc[u], p);
@@ -4078,16 +4790,25 @@
           safeStorage.set('as_vault_accounts', acc);
         }
         state.activeUser = u; safeStorage.set('as_activeUser', u); applySnapshot(acc[u].data);
+        markAuthSessionActive();
         document.getElementById('headerUserLabel').textContent = u.toUpperCase(); document.getElementById('authModal').classList.add('hidden'); showToast(`تم الدخول كـ ${u}`);
       }
       document.getElementById('authPass').value = '';
     });
     document.getElementById('btnQuickOmar').addEventListener('click', () => {
-      saveCurrentUserProfileSnapshot(); const acc = getVaultAccounts(); state.activeUser = 'omar'; safeStorage.set('as_activeUser', 'omar');
-      if (acc.omar?.data) applySnapshot(acc.omar.data); document.getElementById('headerUserLabel').textContent = 'OMAR';
-      document.getElementById('authModal').classList.add('hidden'); showToast('تم الدخول لحساب Omar');
+      saveCurrentUserProfileSnapshot(); const acc = getVaultAccounts(); state.activeUser = 'guest'; safeStorage.set('as_activeUser', 'guest');
+      if (acc.guest?.data) applySnapshot(acc.guest.data); document.getElementById('headerUserLabel').textContent = 'GUEST';
+      markAuthSessionActive();
+      document.getElementById('authModal').classList.add('hidden'); showToast(state.lang === 'en' ? 'Signed in as Guest' : 'تم الدخول كضيف');
     });
-    document.getElementById('btnLogoutProfile').addEventListener('click', () => { saveCurrentUserProfileSnapshot(); showToast('تم حفظ بياناتك وتسجيل الخروج'); document.getElementById('authUser').value = ''; document.getElementById('authPass').value = ''; });
+    document.getElementById('btnLogoutProfile').addEventListener('click', () => {
+      saveCurrentUserProfileSnapshot();
+      safeStorage.set('as_authConfirmed', 0);
+      document.getElementById('authUser').value = '';
+      document.getElementById('authPass').value = '';
+      openAuthModal('login', 'تم حفظ بياناتك وتسجيل الخروج بنجاح — سجّل دخول وقت ما تحب.');
+      showToast('تم حفظ بياناتك وتسجيل الخروج');
+    });
     window.addEventListener('beforeunload', saveCurrentUserProfileSnapshot);
 
     // Populate extra item dropdown & hydrate
@@ -4095,7 +4816,7 @@
     FOOD_DB.forEach(f => { const o = document.createElement('option'); o.value = f.id; o.textContent = f.name; extraSel.appendChild(o); });
     document.getElementById('inWeight').value = state.weight; document.getElementById('inHeight').value = state.height; document.getElementById('inAge').value = state.age;
     document.getElementById('inActivity').value = String(state.activity); document.getElementById('inProteinRatio').value = state.proteinRatio;
-    document.getElementById('headerUserLabel').textContent = (state.activeUser || 'OMAR').toUpperCase();
+    document.getElementById('headerUserLabel').textContent = (state.activeUser || 'GUEST').toUpperCase();
 
     if ('IntersectionObserver' in window) {
       const io = new IntersectionObserver((entries) => entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } }), { threshold: 0.08 });
@@ -4612,7 +5333,7 @@
     document.getElementById('btnIosInstallOk')?.addEventListener('click', () => document.getElementById('iosInstallModal').classList.add('hidden'));
 
 
-    // v12 Mobile On-Demand Rest Timer & Tap-Outside Hotspot Dismiss
+    // Mobile On-Demand Rest Timer & Tap-Outside Hotspot Dismiss
     document.getElementById('btnHeaderTimer')?.addEventListener('click', () => {
       document.getElementById('restTimerHud')?.classList.toggle('mobile-open');
     });
@@ -4625,12 +5346,232 @@
       }
     });
 
+
+    // =========================================================================
+    // 10. THEME ENGINE (DARK / LIGHT / AUTO), LANGUAGE ENGINE & LIVE SESSION
+    // =========================================================================
+    const systemLightMql = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
+
+    function applyTheme(mode) {
+      state.theme = (mode === 'light' || mode === 'auto') ? mode : 'dark';
+      safeStorage.set('as_theme', state.theme);
+      const effectiveLight = state.theme === 'light' || (state.theme === 'auto' && systemLightMql && systemLightMql.matches);
+      document.documentElement.setAttribute('data-theme', effectiveLight ? 'light' : 'dark');
+      const metaTc = document.getElementById('metaThemeColor');
+      if (metaTc) metaTc.setAttribute('content', effectiveLight ? '#f5f2eb' : '#060607');
+      document.querySelectorAll('[data-theme-opt]').forEach(b => b.classList.toggle('active', b.dataset.themeOpt === state.theme));
+      const hThemeBtn = document.getElementById('btnHeaderTheme');
+      if (hThemeBtn) hThemeBtn.textContent = effectiveLight ? '☀' : '☾';
+    }
+
+    if (systemLightMql && systemLightMql.addEventListener) {
+      systemLightMql.addEventListener('change', () => { if (state.theme === 'auto') applyTheme('auto'); });
+    }
+
+    const UI_DICT = {
+      ar: {
+        menu: 'القائمة', nav_anatomy: 'التشريح والجداول', nav_calories: 'السعرات والوزن', nav_scanner: 'كاميرا السعرات',
+        mob_anatomy: 'التشريح', mob_calories: 'السعرات', mob_scanner: 'الكاميرا', mob_tools: 'الأدوات',
+        btn_scroll: 'اعرض الجدول المفصّل', btn_copy: 'نسخ الجدول', btn_print: 'طباعة / PDF', btn_share: 'بطاقة التمرين (Story PNG)',
+        th_done: 'تم', th_ex: 'التمرين والسجل', th_sets: 'مجموعات', th_rir: 'RIR', th_log: 'الوزن × العدات', th_alt: 'بديل',
+        env_gym: 'جيم · Gym', env_home: 'البيت · Home (وزن جسم / دمبلز)',
+        style_hit: 'شدة عالية · 2 Sets', style_vol: 'حجم متوازن · 3 Sets',
+        live_start: '▶ بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
+        autorest_on: '⏱ راحة تلقائية: ON', autorest_off: '⏱ راحة تلقائية: OFF',
+        lang_badge: 'عربي'
+      },
+      mix: {
+        menu: 'القائمة', nav_anatomy: 'التشريح والجداول', nav_calories: 'السعرات والوزن', nav_scanner: 'كاميرا السعرات',
+        mob_anatomy: 'التشريح', mob_calories: 'السعرات', mob_scanner: 'الكاميرا', mob_tools: 'الأدوات',
+        btn_scroll: 'اعرض الجدول المفصّل', btn_copy: 'نسخ الجدول', btn_print: 'طباعة / PDF', btn_share: 'بطاقة التمرين (Story PNG)',
+        th_done: 'تم', th_ex: 'التمرين والسجل', th_sets: 'مجموعات', th_rir: 'RIR', th_log: 'الوزن × العدات', th_alt: 'بديل',
+        env_gym: 'جيم · Gym', env_home: 'البيت · Home (وزن جسم / دمبلز)',
+        style_hit: 'شدة عالية · 2 Sets', style_vol: 'حجم متوازن · 3 Sets',
+        live_start: '▶ بدء التمرينة المباشرة', live_stop: '■ إنهاء التمرينة',
+        autorest_on: '⏱ راحة تلقائية: ON', autorest_off: '⏱ راحة تلقائية: OFF',
+        lang_badge: 'ميكس'
+      },
+      en: {
+        menu: 'Menu', nav_anatomy: 'Anatomy & Splits', nav_calories: 'Calories & Weight', nav_scanner: 'AI Food Cam',
+        mob_anatomy: 'Anatomy', mob_calories: 'Calories', mob_scanner: 'Camera', mob_tools: 'Tools',
+        btn_scroll: 'View Full Plan', btn_copy: 'Copy Plan', btn_print: 'Print / PDF', btn_share: 'Share Story Card',
+        th_done: 'Done', th_ex: 'Exercise & History', th_sets: 'Sets', th_rir: 'RIR', th_log: 'Weight × Reps', th_alt: 'Actions',
+        env_gym: 'Gym Equipment', env_home: 'Home (Bodyweight & DB)',
+        style_hit: 'High Intensity · 2 Sets', style_vol: 'Balanced Volume · 3 Sets',
+        live_start: '▶ Start Live Session', live_stop: '■ Finish Session',
+        autorest_on: '⏱ Auto-Rest: ON', autorest_off: '⏱ Auto-Rest: OFF',
+        lang_badge: 'EN'
+      }
+    };
+
+    function applyLanguage(langMode) {
+      state.lang = (langMode === 'ar' || langMode === 'en') ? langMode : 'mix';
+      safeStorage.set('as_lang', state.lang);
+      const isEn = state.lang === 'en';
+      document.documentElement.setAttribute('dir', isEn ? 'ltr' : 'rtl');
+      document.documentElement.setAttribute('lang', isEn ? 'en' : 'ar');
+      const d = UI_DICT[state.lang] || UI_DICT.mix;
+
+      document.querySelectorAll('[data-lang-opt]').forEach(b => b.classList.toggle('active', b.dataset.langOpt === state.lang));
+      const hLang = document.getElementById('btnHeaderLang');
+      if (hLang) hLang.textContent = d.lang_badge;
+
+      const menuSpan = document.querySelector('#btnOpenDrawer span');
+      if (menuSpan) menuSpan.textContent = d.menu;
+      const navBtns = document.querySelectorAll('#mainNav .nav-link');
+      if (navBtns[0]) navBtns[0].textContent = d.nav_anatomy;
+      if (navBtns[1]) navBtns[1].textContent = d.nav_calories;
+      if (navBtns[2]) navBtns[2].textContent = d.nav_scanner;
+
+      const mobLabels = document.querySelectorAll('#mobileBottomNav .mob-tab span:last-child');
+      if (mobLabels[0]) mobLabels[0].textContent = d.mob_anatomy;
+      if (mobLabels[1]) mobLabels[1].textContent = d.mob_calories;
+      if (mobLabels[2]) mobLabels[2].textContent = d.mob_scanner;
+      if (mobLabels[3]) mobLabels[3].textContent = d.mob_tools;
+
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      setTxt('btnScrollToPlan', d.btn_scroll);
+      setTxt('btnCopyPlan', d.btn_copy);
+      setTxt('btnPrintPlan', d.btn_print);
+      setTxt('btnOpenShareCard', d.btn_share);
+
+      const gymBtn = document.querySelector('.env-btn[data-env="gym"]');
+      const homeBtn = document.querySelector('.env-btn[data-env="home"]');
+      if (gymBtn) gymBtn.textContent = d.env_gym;
+      if (homeBtn) homeBtn.textContent = d.env_home;
+      const hitBtn = document.querySelector('.style-btn[data-style="hit"]');
+      const volBtn = document.querySelector('.style-btn[data-style="vol"]');
+      if (hitBtn) hitBtn.textContent = d.style_hit;
+      if (volBtn) volBtn.textContent = d.style_vol;
+
+      const ths = document.querySelectorAll('#planSection thead th');
+      if (ths.length >= 6) {
+        ths[0].textContent = d.th_done;
+        ths[1].textContent = d.th_ex;
+        ths[2].textContent = d.th_sets;
+        ths[3].textContent = d.th_rir;
+        ths[4].textContent = d.th_log;
+        ths[5].textContent = d.th_alt;
+      }
+
+      updateLiveSessionUI();
+      renderAnatomyView(false);
+      requestAnimationFrame(() => {
+        positionSlidingBar(document.getElementById('navSlidingBar'), document.querySelector('.nav-link.active'), document.getElementById('mainNav'));
+        positionSlidingBar(document.getElementById('focusSlidingBar'), document.querySelector('.focus-tab.active'), document.getElementById('focusTabsWrap'));
+      });
+    }
+
+    // Live Workout Session Stopwatch
+    const liveSession = { active: false, startMs: 0, timerId: null };
+    function formatElapsed(sec) {
+      const m = Math.floor(sec / 60), s = sec % 60;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+    function updateLiveSessionUI() {
+      const d = UI_DICT[state.lang] || UI_DICT.mix;
+      const bar = document.getElementById('liveSessionBar');
+      const btn = document.getElementById('btnToggleLiveSession');
+      const arBtn = document.getElementById('btnToggleAutoRest');
+      if (bar) bar.classList.toggle('is-live', liveSession.active);
+      if (btn) btn.textContent = liveSession.active ? d.live_stop : d.live_start;
+      if (arBtn) {
+        arBtn.classList.toggle('on', Boolean(state.autoRest));
+        arBtn.textContent = state.autoRest ? d.autorest_on : d.autorest_off;
+      }
+    }
+
+    document.getElementById('btnToggleLiveSession')?.addEventListener('click', () => {
+      if (!liveSession.active) {
+        liveSession.active = true;
+        liveSession.startMs = Date.now();
+        triggerHaptic(40);
+        liveSession.timerId = setInterval(() => {
+          const sec = Math.floor((Date.now() - liveSession.startMs) / 1000);
+          const clk = document.getElementById('liveSessionClock');
+          if (clk) clk.textContent = formatElapsed(sec);
+        }, 1000);
+        updateLiveSessionUI();
+        showToast(state.lang === 'en' ? 'Live workout session started!' : 'التمرينة المباشرة شغالة — عاش يا بطل!');
+      } else {
+        const sec = Math.floor((Date.now() - liveSession.startMs) / 1000);
+        if (liveSession.timerId) clearInterval(liveSession.timerId);
+        liveSession.active = false; liveSession.timerId = null;
+        triggerHaptic([50, 40, 80]);
+        updateLiveSessionUI();
+        const mins = Math.max(1, Math.round(sec / 60));
+        showToast(state.lang === 'en' ? `Session finished (${mins} min) — great work!` : `عاش! خلصت التمرينة في ${mins} دقيقة`);
+      }
+    });
+
+    document.getElementById('btnToggleAutoRest')?.addEventListener('click', () => {
+      state.autoRest = !state.autoRest;
+      safeStorage.set('as_autoRest', state.autoRest);
+      updateLiveSessionUI();
+    });
+
+    document.querySelectorAll('[data-lang-opt]').forEach(b => b.addEventListener('click', () => {
+      applyLanguage(b.dataset.langOpt);
+      showToast(state.lang === 'en' ? 'Language: English' : (state.lang === 'ar' ? 'اللغة: عربي كامل' : 'اللغة: ميكس (عربي + تمارين EN)'));
+    }));
+    document.querySelectorAll('[data-theme-opt]').forEach(b => b.addEventListener('click', () => {
+      applyTheme(b.dataset.themeOpt);
+      showToast(state.lang === 'en' ? `Theme: ${b.dataset.themeOpt}` : (b.dataset.themeOpt === 'light' ? 'المظهر: فاتح (Light Mode)' : (b.dataset.themeOpt === 'auto' ? 'المظهر: تلقائي حسب الجهاز' : 'المظهر: داكن (Dark Mode)')));
+    }));
+    document.getElementById('btnHeaderLang')?.addEventListener('click', () => {
+      const order = ['mix', 'ar', 'en'];
+      const next = order[(order.indexOf(state.lang) + 1) % order.length];
+      applyLanguage(next);
+    });
+    document.getElementById('btnHeaderTheme')?.addEventListener('click', () => {
+      const curLight = document.documentElement.getAttribute('data-theme') === 'light';
+      applyTheme(curLight ? 'dark' : 'light');
+    });
+
+    // Apply saved Theme & Language on boot
+    applyTheme(state.theme);
+    applyLanguage(state.lang);
+
+    // Session Gate: First-time visitor OR returning user inactive > 7 days
+    (function checkAutoAuthGate() {
+      const confirmed = Number(safeStorage.get('as_authConfirmed', 0)) === 1;
+      const lastActive = Number(safeStorage.get('as_lastActiveAt', 0));
+      const now = Date.now();
+      if (!confirmed) {
+        openAuthModal('register', 'أهلاً بيك في Anatomy Split! اعمل حسابك في ثواني أو سجّل دخول عشان جدولك وأوزانك تتحفظ بأمان.');
+      } else if (!lastActive || (now - lastActive) > AUTH_INACTIVE_MS) {
+        openAuthModal('login', 'وحشتنا! بقالك فترة مش بتفتح التطبيق — سجّل دخول تاني لتأمين بياناتك ومتابعة تمرينك.');
+      } else {
+        safeStorage.set('as_lastActiveAt', now);
+      }
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible' && Number(safeStorage.get('as_authConfirmed', 0)) === 1) {
+          safeStorage.set('as_lastActiveAt', Date.now());
+        }
+      });
+    })();
+
   </script>
 
   <script>
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
+        navigator.serviceWorker.register('./sw.js').then((reg) => {
+          reg.addEventListener('updatefound', () => {
+            const nw = reg.installing;
+            if (!nw) return;
+            nw.addEventListener('statechange', () => {
+              if (nw.state === 'installed' && navigator.serviceWorker.controller) {
+                const bar = document.getElementById('pwaUpdateBar');
+                if (bar) bar.classList.remove('hidden');
+                document.getElementById('btnPwaReload')?.addEventListener('click', () => {
+                  nw.postMessage({ type: 'SKIP_WAITING' });
+                  window.location.reload();
+                });
+              }
+            });
+          });
+        }).catch(() => {});
       });
     }
   </script>

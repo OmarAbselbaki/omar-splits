@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anatomy-split-omar-v14';
+const CACHE_NAME = 'anatomy-split-omar-v2-1';
 const APP_SHELL = [
   './',
   './index.html',
@@ -13,6 +13,12 @@ self.addEventListener('install', (event) => {
     caches.open(CACHE_NAME).then((cache) => cache.addAll(APP_SHELL))
   );
   self.skipWaiting();
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') {
+    self.skipWaiting();
+  }
 });
 
 self.addEventListener('activate', (event) => {
@@ -30,16 +36,12 @@ self.addEventListener('activate', (event) => {
 
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
-
-  // Always let Gemini Vision API & non-GET requests go straight to the network
   if (
     event.request.method !== 'GET' ||
     url.hostname.includes('generativelanguage.googleapis.com')
   ) {
     return;
   }
-
-  // Navigation requests: serve cached index.html offline, update cache when online
   if (event.request.mode === 'navigate') {
     event.respondWith(
       caches.match('./index.html').then((cached) => {
@@ -57,8 +59,6 @@ self.addEventListener('fetch', (event) => {
     );
     return;
   }
-
-  // Static app assets: cache-first, fallback to network
   event.respondWith(
     caches.match(event.request).then((cached) => {
       if (cached) return cached;
