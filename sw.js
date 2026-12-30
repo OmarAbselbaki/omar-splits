@@ -1,4 +1,4 @@
-const CACHE_NAME = 'anatomy-split-omar-v6-3';
+const CACHE_NAME = 'anatomy-split-omar-v7-0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -44,20 +44,37 @@ self.addEventListener('fetch', (event) => {
   const url = new URL(req.url);
   if (url.hostname.includes('generativelanguage.googleapis.com')) return;
 
-  // Navigation requests: serve cached index.html immediately (works 100% offline), refresh in background
+  // Navigation requests: Network-first (2.5s timeout) so fresh updates appear immediately online,
+  // with instant cached index.html fallback when offline (100% offline-first).
   if (req.mode === 'navigate' || (req.headers.get('accept') || '').includes('text/html')) {
     event.respondWith(
-      caches.match('./index.html', { ignoreSearch: true }).then((cached) => {
-        const net = fetch(req)
+      new Promise((resolve) => {
+        let settled = false;
+        const finish = (res) => { if (!settled && res) { settled = true; resolve(res); } };
+
+        const timer = setTimeout(() => {
+          caches.match('./index.html', { ignoreSearch: true })
+            .then((c) => c || caches.match('./', { ignoreSearch: true }))
+            .then((c) => { if (c) finish(c); });
+        }, 2500);
+
+        fetch(req, { cache: 'no-cache' })
           .then((res) => {
+            clearTimeout(timer);
             if (res && res.ok) {
               const copy = res.clone();
               caches.open(CACHE_NAME).then((c) => c.put('./index.html', copy));
+              finish(res);
+            } else {
+              caches.match('./index.html', { ignoreSearch: true }).then((c) => finish(c || res));
             }
-            return res;
           })
-          .catch(() => cached || caches.match('./', { ignoreSearch: true }));
-        return cached || net;
+          .catch(() => {
+            clearTimeout(timer);
+            caches.match('./index.html', { ignoreSearch: true })
+              .then((c) => c || caches.match('./', { ignoreSearch: true }))
+              .then((c) => finish(c || new Response('Offline', { status: 503 })));
+          });
       })
     );
     return;
