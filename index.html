@@ -4,10 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta id="metaThemeColor" name="theme-color" content="#060607">
-  <link rel="manifest" href="./manifest.json?v=21">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=21">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=21">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=21">
+  <link rel="manifest" href="./manifest.json?v=40">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=40">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=40">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=40">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -1594,6 +1594,375 @@
       text-align: left !important;
     }
 
+
+    /* =========================================================================
+       WEEKLY STREAK STRIP, 4-DAY DIET PLAN, GROCERY LIST & DRINKS CUSTOMIZER
+       ========================================================================= */
+    .streak-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 16px;
+      margin: 14px 0 18px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+    .streak-days-row {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .streak-day-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 8px;
+      border-radius: 11px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      min-width: 42px;
+      transition: all 0.18s ease;
+    }
+    .streak-day-btn .sd-lbl { font-size: 10px; color: var(--ink-secondary); font-weight: 600; }
+    .streak-day-btn .sd-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      border: 1.5px solid var(--border-strong);
+      background: transparent;
+    }
+    .streak-day-btn.is-today { border-color: var(--accent-gold); }
+    .streak-day-btn.done {
+      background: rgba(52, 211, 153, 0.12);
+      border-color: rgba(52, 211, 153, 0.45);
+    }
+    .streak-day-btn.done .sd-dot {
+      background: var(--emerald);
+      border-color: var(--emerald);
+      box-shadow: 0 0 8px rgba(52, 211, 153, 0.55);
+    }
+    .streak-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(201, 169, 110, 0.12);
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      color: var(--accent-gold);
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    /* Nutrition Sub-Tabs */
+    .cal-subtabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      padding: 5px;
+      border-radius: 14px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+    }
+    .cal-subtab-btn {
+      height: 38px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: all 0.2s ease;
+    }
+    .cal-subtab-btn.active {
+      background: var(--accent-gold);
+      color: #060607;
+    }
+    .cal-subpanel.hidden { display: none !important; }
+
+    /* Diet Plan Cards */
+    .diet-day-pills {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .diet-day-pills::-webkit-scrollbar { display: none; }
+    .diet-meal-card {
+      padding: 18px;
+      border-radius: 16px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .diet-meal-card.eaten {
+      border-color: rgba(52, 211, 153, 0.42);
+      background: rgba(52, 211, 153, 0.04);
+    }
+    .diet-ing-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 0;
+      border-bottom: 1px solid var(--border-hairline);
+      font-size: 12.5px;
+    }
+    .diet-ing-row:last-child { border-bottom: none; }
+    .diet-measure {
+      font-size: 11px;
+      color: var(--accent-gold);
+      font-weight: 600;
+    }
+    .diet-meal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .btn-eaten {
+      padding: 7px 15px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: var(--accent-gold);
+      color: #060607;
+    }
+    .btn-eaten.is-done {
+      background: rgba(52, 211, 153, 0.16);
+      color: var(--emerald);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+    }
+
+    /* Grocery List */
+    .grocery-group-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--accent-gold);
+      margin: 14px 0 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .grocery-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 7px;
+      cursor: pointer;
+    }
+    .grocery-item.checked { opacity: 0.55; }
+    .grocery-item.checked .gr-name { text-decoration: line-through; }
+
+    /* Drinks & Snacks Customizer */
+    .drink-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+    .drink-tile {
+      padding: 12px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      transition: border-color 0.18s ease;
+    }
+    .drink-tile:hover { border-color: var(--accent-gold); }
+    .drink-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+    .step-round-btn {
+      width: 34px; height: 34px; border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      font-size: 18px; font-weight: 700;
+      display: inline-flex; align-items: center; justify-content: center;
+    }
+    .mult-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+    .swap-option-card {
+      padding: 12px 14px;
+      border-radius: 13px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+
+    /* =========================================================================
+       PRO PROGRESS HUB: ADAPTIVE CHECK-IN, BEFORE/AFTER SLIDER & MEASUREMENTS
+       ========================================================================= */
+    .phub-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      margin-bottom: 14px;
+    }
+    .phub-tab-btn {
+      height: 32px;
+      border-radius: 9px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-secondary);
+      transition: all 0.18s ease;
+    }
+    .phub-tab-btn.active {
+      background: var(--accent-gold);
+      color: #060607;
+    }
+    .phub-panel.hidden { display: none !important; }
+
+    /* Before / After Comparison Slider */
+    .ba-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      max-height: 360px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #09090c;
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      user-select: none;
+    }
+    .ba-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .ba-after-wrap {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(0 0 0 50%);
+    }
+    .ba-divider {
+      position: absolute;
+      top: 0; bottom: 0;
+      left: 50%;
+      width: 2px;
+      background: var(--accent-gold);
+      box-shadow: 0 0 12px rgba(201, 169, 110, 0.85);
+      pointer-events: none;
+    }
+    .ba-divider::after {
+      content: '⇄';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      background: var(--accent-gold);
+      color: #060607;
+      font-size: 13px;
+      font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    }
+    .ba-tag {
+      position: absolute;
+      top: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(6, 6, 7, 0.78);
+      color: #f4f1ea;
+      font-size: 10.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
+    }
+    .ba-range {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      margin: 0;
+      z-index: 4;
+    }
+    .ba-thumb-row {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 6px 0 2px;
+    }
+    .ba-thumb {
+      flex-shrink: 0;
+      width: 66px;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-elevated);
+      text-align: center;
+      font-size: 9.5px;
+      padding-bottom: 4px;
+    }
+    .ba-thumb img { width: 100%; height: 64px; object-fit: cover; }
+
+    /* Measurements Delta Cards */
+    .meas-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .meas-card {
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-hairline);
+    }
+    .weekly-report-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-obsidian);
+      border: 1px solid var(--border-hairline);
+      font-size: 12px;
+      line-height: 1.75;
+      white-space: pre-wrap;
+      color: var(--ink-primary);
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
   </style>
 </head>
 <body>
@@ -1845,6 +2214,18 @@
         <span>مولّد يوم وجبات مصري كامل<span class="drawer-item-sub">4 وجبات متظبطة أوتوماتيك على سعراتك</span></span>
         <span style="color:var(--accent-gold);">★</span>
       </button>
+      <button type="button" id="btnDrawerDietPlan" class="drawer-item">
+        <span>خطة الأكل (4 أيام) + المشتريات<span class="drawer-item-sub">وصفات بالمقادير + تبديل وجبات + أسعار السوق</span></span>
+        <span style="color:var(--accent-gold);">✦</span>
+      </button>
+      <button type="button" id="btnDrawerDrinks" class="drawer-item">
+        <span>مشروبات وسناكس وحلويات<span class="drawer-item-sub">شاي بالسكر واللبن + قهوة + سناكس سريعة</span></span>
+        <span style="color:var(--accent-gold);">☕</span>
+      </button>
+      <button type="button" id="btnDrawerProgressHub" class="drawer-item">
+        <span>المتابعة الأسبوعية والتطور (Check-In)<span class="drawer-item-sub">تعديل السعرات التلقائي + صور قبل/بعد + القياسات</span></span>
+        <span style="color:var(--emerald);">📈</span>
+      </button>
       <button type="button" data-drawer-action="open-auth" class="drawer-item">
         <span>حسابك والنسخة الاحتياطية<span class="drawer-item-sub">تسجيل الدخول وحفظ بياناتك محلياً</span></span>
         <span style="color:var(--accent-gold);">●</span>
@@ -1986,6 +2367,198 @@
     </div>
   </div>
 
+
+  <!-- Meal Recipe Modal -->
+  <div id="recipeModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseRecipe" aria-label="إغلاق" class="circle-btn">×</button>
+      <div style="margin-bottom:14px;">
+        <p id="rcEyebrow" class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">RECIPE · 20 MIN</p>
+        <h2 id="rcTitle" style="margin:0;font-size:19px;">طريقة التحضير</h2>
+      </div>
+      <div id="rcMacroBar" style="padding:9px 12px;border-radius:11px;background:var(--bg-elevated);border:1px solid var(--border-hairline);font-size:12px;margin-bottom:12px;"></div>
+      <h4 style="margin:0 0 8px;font-size:13px;color:var(--accent-gold);">المقادير (بالجرام وبالمعيار المنزلي)</h4>
+      <div id="rcIngredients" style="margin-bottom:14px;"></div>
+      <p style="margin:0 0 12px;font-size:11px;color:var(--ink-muted);">الأوزان للأكل زي ما هو مكتوب (الأرز والمكرونة والبقوليات واللحمة بالوزن بعد الطبخ).</p>
+      <h4 style="margin:0 0 8px;font-size:13px;color:var(--accent-gold);">خطوات التحضير</h4>
+      <ol id="rcSteps" style="margin:0 0 16px;padding-inline-start:18px;font-size:13px;line-height:1.75;color:var(--ink-secondary);"></ol>
+      <button type="button" id="btnRecipeAte" class="btn-primary" style="width:100%;justify-content:center;">أكلتها — سجّلها في يومي ✓</button>
+    </div>
+  </div>
+
+  <!-- Smart Meal Swap Modal -->
+  <div id="mealSwapModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseMealSwap" aria-label="إغلاق" class="circle-btn">×</button>
+      <div style="margin-bottom:14px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">SMART MEAL SWAP · MACRO MATCHED</p>
+        <h2 id="msTitle" style="margin:0;font-size:19px;">بدّل الوجبة ببديل مكافئ</h2>
+      </div>
+      <p style="margin:0 0 12px;font-size:12px;color:var(--ink-secondary);">اختار أي بديل بنفس السعرات والبروتين تقريباً — بيتحدث تلقائياً في خطتك وقائمة المشتريات.</p>
+      <div id="msOptionsList" style="max-height:360px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- Drinks & Egyptian Snacks Customizer Modal -->
+  <div id="drinksModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card">
+      <button type="button" id="btnCloseDrinks" aria-label="إغلاق" class="circle-btn">×</button>
+      <div style="margin-bottom:14px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">DRINKS, SNACKS & TREATS</p>
+        <h2 style="margin:0;font-size:19px;">مشروبات وسناكس وحلويات</h2>
+      </div>
+
+      <!-- Picker View -->
+      <div id="drinksPickerView">
+        <input id="drinkSearchInput" type="search" placeholder="ابحث: شاي، قهوة، نسكافيه، بيبسي، شيبسي، بسبوسة..." class="field-input" style="margin-bottom:10px;">
+        <div id="drinkCatPills" style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;">
+          <button type="button" data-dcat="all" class="seg-btn active" style="height:28px;padding:0 11px;font-size:11px;">الكل</button>
+          <button type="button" data-dcat="hot" class="seg-btn" style="height:28px;padding:0 11px;font-size:11px;">مشروبات ساخنة</button>
+          <button type="button" data-dcat="cold" class="seg-btn" style="height:28px;padding:0 11px;font-size:11px;">باردة وعصاير</button>
+          <button type="button" data-dcat="snack" class="seg-btn" style="height:28px;padding:0 11px;font-size:11px;">سناكس وحلويات</button>
+          <button type="button" data-dcat="fruit" class="seg-btn" style="height:28px;padding:0 11px;font-size:11px;">فاكهة</button>
+        </div>
+        <div id="drinkGridList" class="drink-grid"></div>
+      </div>
+
+      <!-- Customizer View -->
+      <div id="drinksCustomView" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <button type="button" id="btnDrinkBack" style="align-self:flex-start;font-size:12px;color:var(--accent-gold);font-weight:700;">→ رجوع للقائمة</button>
+        <div style="padding:14px;border-radius:14px;background:var(--bg-elevated);border:1px solid rgba(201,169,110,0.3);text-align:center;">
+          <div id="dcIcon" style="font-size:30px;margin-bottom:4px;">☕</div>
+          <h3 id="dcName" style="margin:0;font-size:17px;">شاي</h3>
+          <p id="dcSub" style="margin:2px 0 0;font-size:11.5px;color:var(--ink-secondary);">الكوباية ≈ 200 مل</p>
+        </div>
+
+        <div id="dcHotControls" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div>
+            <p class="field-label" style="text-align:center;margin-bottom:6px;">كام معلقة سكر في الكوباية؟ (16 سعرة / معلقة)</p>
+            <div class="drink-stepper">
+              <button type="button" id="btnSugarMinus" class="step-round-btn">−</button>
+              <strong id="dcSugarVal" style="font-size:15px;min-width:95px;text-align:center;">1 معلقة</strong>
+              <button type="button" id="btnSugarPlus" class="step-round-btn">+</button>
+            </div>
+          </div>
+          <div class="grid-3" id="dcMilkGroup">
+            <button type="button" data-milk="0" class="seg-btn active" style="height:32px;font-size:11px;">من غير لبن</button>
+            <button type="button" data-milk="20" class="seg-btn" style="height:32px;font-size:11px;">شوية لبن</button>
+            <button type="button" data-milk="60" class="seg-btn" style="height:32px;font-size:11px;">نص لبن</button>
+          </div>
+        </div>
+
+        <div>
+          <p class="field-label" style="text-align:center;margin-bottom:6px;">الكمية / عدد الحصص</p>
+          <div class="mult-row" id="dcMultGroup" dir="ltr">
+            <button type="button" data-mult="0.5" class="seg-btn" style="height:30px;font-size:11px;">0.5×</button>
+            <button type="button" data-mult="1" class="seg-btn active" style="height:30px;font-size:11px;">1×</button>
+            <button type="button" data-mult="1.5" class="seg-btn" style="height:30px;font-size:11px;">1.5×</button>
+            <button type="button" data-mult="2" class="seg-btn" style="height:30px;font-size:11px;">2×</button>
+            <button type="button" data-mult="3" class="seg-btn" style="height:30px;font-size:11px;">3×</button>
+          </div>
+        </div>
+
+        <div style="text-align:center;padding:10px;border-radius:12px;background:var(--bg-obsidian);border:1px solid var(--border-hairline);">
+          <div id="dcTotalCal" class="font-mono" style="font-size:26px;font-weight:800;color:var(--accent-gold);">18 سعرة</div>
+          <div id="dcTotalMacros" style="font-size:11.5px;color:var(--ink-secondary);margin-top:2px;">بروتين 0 جم · كارب 4 جم · دهون 0 جم</div>
+        </div>
+
+        <button type="button" id="btnAddDrinkToLog" class="btn-primary" style="width:100%;justify-content:center;">ضيفها ليومي ✓</button>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Pro Coaching & Progress Hub Modal (Adaptive Check-In, Photos, Measurements, Weekly Report) -->
+  <div id="progressHubModal" class="modal-backdrop hidden">
+    <div class="surface-card form-modal-card" style="max-width:540px;">
+      <button type="button" id="btnCloseProgressHub" aria-label="إغلاق" class="circle-btn">×</button>
+      <div style="margin-bottom:14px;">
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">WEEKLY CHECK-IN · ADAPTIVE COACHING</p>
+        <h2 style="margin:0;font-size:19px;">المتابعة الأسبوعية وتطور جسمك</h2>
+      </div>
+
+      <div class="phub-tabs" id="phubTabs">
+        <button type="button" data-phub="checkin" class="phub-tab-btn active">مراجعة ذكية</button>
+        <button type="button" data-phub="photos" class="phub-tab-btn">صور التطور</button>
+        <button type="button" data-phub="measures" class="phub-tab-btn">القياسات</button>
+        <button type="button" data-phub="report" class="phub-tab-btn">تقرير الأسبوع</button>
+      </div>
+
+      <!-- TAB 1: ADAPTIVE WEEKLY CHECK-IN -->
+      <div id="phubPanelCheckin" class="phub-panel">
+        <div id="adaptiveCheckinCard" style="padding:14px;border-radius:14px;background:var(--bg-elevated);border:1px solid rgba(201,169,110,0.35);margin-bottom:12px;"></div>
+        <div id="adaptiveStatsRow" class="grid-2" style="gap:8px;margin-bottom:12px;"></div>
+        <button type="button" id="btnApplyAdaptiveCal" class="btn-primary hidden" style="width:100%;justify-content:center;">تطبيق تعديل السعرات تلقائياً ✓</button>
+      </div>
+
+      <!-- TAB 2: LOCAL BEFORE/AFTER PROGRESS PHOTOS -->
+      <div id="phubPanelPhotos" class="phub-panel hidden">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+          <span style="font-size:11.5px;color:var(--ink-secondary);">🔒 الصور مضغوطة ومحفوظة على جهازك فقط — لا تُرفع لأي سيرفر.</span>
+          <label class="btn-primary" style="padding:6px 12px;font-size:11.5px;cursor:pointer;">
+            + إضافة صورة اليوم
+            <input id="progressPhotoInput" type="file" accept="image/*" class="hidden">
+          </label>
+        </div>
+
+        <div id="baEmptyState" style="padding:26px 14px;text-align:center;border-radius:14px;border:1px dashed var(--border-strong);color:var(--ink-secondary);font-size:12.5px;">
+          ارفع صورتين (مثلاً أسبوع 1 وأسبوع 4) عشان يشتغل سلايدر المقارنة <strong>قبل / بعد</strong> مباشرة هنا.
+        </div>
+
+        <div id="baStageWrap" class="hidden">
+          <div class="ba-stage">
+            <img id="baBeforeImg" alt="قبل">
+            <div id="baAfterWrap" class="ba-after-wrap"><img id="baAfterImg" alt="بعد"></div>
+            <div id="baDivider" class="ba-divider"></div>
+            <span id="baBeforeTag" class="ba-tag" style="right:10px;">قبل</span>
+            <span id="baAfterTag" class="ba-tag" style="left:10px;">بعد</span>
+            <input id="baRangeSlider" type="range" min="0" max="100" value="50" class="ba-range" aria-label="مقارنة قبل وبعد">
+          </div>
+          <div class="grid-2" style="gap:8px;margin-top:8px;">
+            <select id="baBeforeSelect" class="field-input" style="font-size:11.5px;padding:6px 8px;"></select>
+            <select id="baAfterSelect" class="field-input" style="font-size:11.5px;padding:6px 8px;"></select>
+          </div>
+        </div>
+
+        <div id="baThumbRow" class="ba-thumb-row"></div>
+      </div>
+
+      <!-- TAB 3: BODY MEASUREMENTS TRACKER (cm) -->
+      <div id="phubPanelMeasures" class="phub-panel hidden">
+        <div id="measSummaryGrid" class="meas-grid"></div>
+        <div class="grid-2" style="gap:8px;margin-bottom:10px;">
+          <div>
+            <label for="inMeasWaist" class="field-label">الوسط عند السرة (سم)</label>
+            <input id="inMeasWaist" type="number" step="0.5" min="45" max="180" placeholder="90" dir="ltr" class="field-input font-mono">
+          </div>
+          <div>
+            <label for="inMeasChest" class="field-label">الصدر (سم)</label>
+            <input id="inMeasChest" type="number" step="0.5" min="60" max="180" placeholder="105" dir="ltr" class="field-input font-mono">
+          </div>
+          <div>
+            <label for="inMeasArm" class="field-label">الذراع (سم)</label>
+            <input id="inMeasArm" type="number" step="0.2" min="20" max="70" placeholder="38" dir="ltr" class="field-input font-mono">
+          </div>
+          <div>
+            <label for="inMeasThigh" class="field-label">الفخذ (سم)</label>
+            <input id="inMeasThigh" type="number" step="0.5" min="35" max="100" placeholder="60" dir="ltr" class="field-input font-mono">
+          </div>
+        </div>
+        <button type="button" id="btnSaveMeasures" class="btn-primary" style="width:100%;justify-content:center;margin-bottom:12px;">حفظ قياسات النهاردة ✓</button>
+        <div id="measHistoryList" style="display:flex;flex-direction:column;gap:6px;max-height:160px;overflow-y:auto;"></div>
+      </div>
+
+      <!-- TAB 4: WEEKLY COACH CHECK-IN REPORT -->
+      <div id="phubPanelReport" class="phub-panel hidden">
+        <div id="weeklyReportText" class="weekly-report-box"></div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap;">
+          <button type="button" id="btnCopyWeeklyReport" class="btn-primary" style="flex:1;justify-content:center;font-size:12.5px;">نسخ التقرير 📋</button>
+          <a id="btnWhatsappReport" href="#" target="_blank" rel="noopener noreferrer" class="btn-outline" style="flex:1;justify-content:center;text-decoration:none;font-size:12.5px;border-color:rgba(52,211,153,0.45);color:var(--emerald);">مشاركة واتساب ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Floating Rest Timer HUD -->
   <div id="restTimerHud" class="rest-hud no-print">
     <div style="position:relative;width:32px;height:32px;display:flex;align-items:center;justify-content:center;">
@@ -2024,6 +2597,14 @@
 
     <!-- ==================== VIEW 1: ANATOMY & SPLIT ENGINE ==================== -->
     <section id="view-anatomy" class="view-panel">
+      <div id="weeklyStreakStrip" class="streak-strip no-print">
+        <div>
+          <p id="streakGreeting" style="margin:0;font-size:13.5px;font-weight:700;">التزامك الأسبوعي</p>
+          <p id="streakSubText" style="margin:2px 0 0;font-size:11px;color:var(--ink-secondary);">اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين</p>
+        </div>
+        <div id="streakDaysRow" class="streak-days-row"></div>
+        <span id="streakCountBadge" class="streak-badge">🔥 0 أيام</span>
+      </div>
       <div class="hero-grid">
 
         <!-- 3D Anatomy Viewport -->
@@ -2233,14 +2814,26 @@
 
     <!-- ==================== VIEW 2: CALORIES, WATER, CARDIO & WEIGHT ==================== -->
     <section id="view-calories" class="view-panel hidden" style="padding-top:32px;display:flex;flex-direction:column;gap:26px;">
-      <div class="section-head" style="padding-bottom:20px;border-bottom:1px solid var(--border-hairline);margin-bottom:0;">
+      <div class="section-head" style="padding-bottom:18px;border-bottom:1px solid var(--border-hairline);margin-bottom:0;">
         <div>
-          <p class="eyebrow" dir="ltr" style="margin:0 0 6px;">NUTRITION & WEIGHT TREND · MIFFLIN-ST JEOR</p>
-          <h2 style="margin:0;font-size:clamp(22px,3vw,30px);">حاسبة السعرات ومتتبع الوزن الأسبوعي</h2>
+          <p class="eyebrow" dir="ltr" style="margin:0 0 6px;">NUTRITION, 4-DAY DIET PLAN & GROCERY</p>
+          <h2 style="margin:0;font-size:clamp(22px,3vw,30px);">التغذية وخطة الأكل المصرية</h2>
         </div>
-        <button type="button" id="btnResetDayLog" class="btn-outline btn-muted" style="font-size:12px;padding:8px 16px;">تصفير سجل أكل اليوم</button>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="btnOpenDrinksModal" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(201,169,110,0.45);color:var(--accent-gold);">☕ مشروبات وحلويات</button>
+          <button type="button" id="btnOpenProgressHub" class="btn-outline" style="font-size:12px;padding:8px 14px;border-color:rgba(52,211,153,0.45);color:var(--emerald);">📈 المتابعة والتطور</button>
+          <button type="button" id="btnResetDayLog" class="btn-outline btn-muted" style="font-size:12px;padding:8px 14px;">تصفير سجل اليوم</button>
+        </div>
       </div>
 
+      <div class="cal-subtabs no-print" id="calSubTabs">
+        <button type="button" data-cal-tab="today" class="cal-subtab-btn active">النهاردة</button>
+        <button type="button" data-cal-tab="plan" class="cal-subtab-btn">خطة الأكل (4 أيام)</button>
+        <button type="button" data-cal-tab="grocery" class="cal-subtab-btn">المشتريات</button>
+      </div>
+
+      <!-- SUB-PANEL 1: TODAY (Existing Calorie Lab untouched) -->
+      <div id="calPanelToday" class="cal-subpanel" style="display:flex;flex-direction:column;gap:26px;">
       <div class="layout-12 layout-12-cal">
         <!-- Inputs -->
         <div class="surface-card" style="padding:22px;display:flex;flex-direction:column;gap:18px;">
@@ -2452,6 +3045,49 @@
           </div>
           <div id="dailyLogList" style="display:flex;flex-direction:column;gap:10px;min-height:160px;"></div>
         </div>
+      </div>
+      </div><!-- /#calPanelToday -->
+
+      <!-- SUB-PANEL 2: 4-DAY DYNAMIC EGYPTIAN DIET PLAN -->
+      <div id="calPanelPlan" class="cal-subpanel hidden" style="display:flex;flex-direction:column;gap:18px;">
+        <div class="surface-card" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">SMART 4-DAY EGYPTIAN MEAL PLAN</p>
+              <h3 id="dietPlanGoalHdr" style="margin:0;font-size:16px;">خطة متظبطة أوتوماتيك على سعراتك وبروتينك</h3>
+            </div>
+            <span id="dietDailyCostBadge" class="streak-badge">التكلفة التقديرية ~135 جنيه / يوم</span>
+          </div>
+          <div id="dietDayPills" class="diet-day-pills"></div>
+          <div id="dietDaySummaryBar" style="margin-top:12px;padding:12px 14px;border-radius:12px;background:var(--bg-elevated);border:1px solid var(--border-hairline);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;font-size:12.5px;"></div>
+        </div>
+        <div id="dietMealsContainer" style="display:flex;flex-direction:column;gap:14px;"></div>
+      </div>
+
+      <!-- SUB-PANEL 3: SMART AUTO-GENERATED GROCERY LIST -->
+      <div id="calPanelGrocery" class="cal-subpanel hidden" style="display:flex;flex-direction:column;gap:16px;">
+        <div class="surface-card" style="padding:18px;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+            <div>
+              <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0 0 4px;">AUTO SUPERMARKET LIST · RAW WEIGHTS</p>
+              <h3 style="margin:0;font-size:17px;">قائمة المشتريات الذكية</h3>
+            </div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="groceryProgressTxt" class="font-mono" style="font-size:12px;color:var(--accent-gold);font-weight:700;">0 / 0</span>
+              <button type="button" id="btnResetGrocery" class="btn-outline btn-muted" style="padding:4px 10px;font-size:11px;">تصفير</button>
+            </div>
+          </div>
+          <div class="grid-3" id="groceryDaysGroup" style="margin-bottom:12px;">
+            <button type="button" data-gdays="3" class="seg-btn" style="height:34px;font-size:12px;">3 أيام</button>
+            <button type="button" data-gdays="5" class="seg-btn" style="height:34px;font-size:12px;">5 أيام</button>
+            <button type="button" data-gdays="7" class="seg-btn active" style="height:34px;font-size:12px;">7 أيام (أسبوع)</button>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;border-radius:11px;background:var(--bg-elevated);border:1px solid var(--border-hairline);font-size:12px;">
+            <span style="color:var(--ink-secondary);">الأرز والبقوليات واللحوم بتتحول تلقائياً لوزن الشراء الني / الجاف.</span>
+            <strong id="groceryTotalBudget" style="color:var(--accent-gold);">الإجمالي التقديري ≈ 0 جنيه</strong>
+          </div>
+        </div>
+        <div id="groceryListContainer"></div>
       </div>
     </section>
 
@@ -2878,7 +3514,8 @@
       scannedItems: [], oilSpoons: 0,
       lang: safeStorage.get('as_lang', 'mix'),
       theme: safeStorage.get('as_theme', 'dark'),
-      autoRest: safeStorage.get('as_autoRest', true)
+      autoRest: safeStorage.get('as_autoRest', true),
+      bodyMeasures: safeStorage.get('as_bodyMeasures', [])
     };
 
     // =========================================================================
@@ -3947,7 +4584,7 @@
 
     // Profile Vault & JSON Backup
     function collectSnapshot() {
-      return { focus: state.focus, focuses: state.focuses, env: state.env, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, liftHistory: state.liftHistory, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone, lang: state.lang, theme: state.theme };
+      return { focus: state.focus, focuses: state.focuses, env: state.env, days: state.days, split: state.split, style: state.style, completedSets: state.completedSets, swappedExercises: state.swappedExercises, liftLogs: state.liftLogs, liftHistory: state.liftHistory, gender: state.gender, weight: state.weight, height: state.height, age: state.age, activity: state.activity, goalDelta: state.goalDelta, proteinRatio: state.proteinRatio, dailyLog: state.dailyLog, weightHistory: state.weightHistory, waterLiters: state.waterLiters, cardioDone: state.cardioDone, lang: state.lang, theme: state.theme, bodyMeasures: state.bodyMeasures };
     }
     function escapeHtml(val) {
       return String(val ?? '').replace(/[&<>"']/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]));
@@ -4026,6 +4663,15 @@
       if (Array.isArray(raw.weightHistory)) {
         out.weightHistory = raw.weightHistory.slice(-180).filter(e => e && typeof e === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ''))).map(e => ({
           date: String(e.date), kg: +clampNum(e.kg, 35, 220, 75).toFixed(1)
+        }));
+      }
+      if (Array.isArray(raw.bodyMeasures)) {
+        out.bodyMeasures = raw.bodyMeasures.slice(-60).filter(e => e && typeof e === 'object' && /^\d{4}-\d{2}-\d{2}$/.test(String(e.date || ''))).map(e => ({
+          date: String(e.date),
+          waist: e.waist ? +clampNum(e.waist, 45, 180, 90).toFixed(1) : null,
+          chest: e.chest ? +clampNum(e.chest, 60, 180, 100).toFixed(1) : null,
+          arm: e.arm ? +clampNum(e.arm, 20, 70, 36).toFixed(1) : null,
+          thigh: e.thigh ? +clampNum(e.thigh, 35, 100, 58).toFixed(1) : null
         }));
       }
       return out;
@@ -5550,6 +6196,1024 @@
         }
       });
     })();
+
+
+    // =========================================================================
+    // 11. WEEKLY STREAK STRIP, 4-DAY EGYPTIAN DIET PLAN, SMART GROCERY & DRINKS
+    // =========================================================================
+    const WEEK_DAYS_AR = ['أحد', 'اثنين', 'ثلاث', 'أربع', 'خميس', 'جمعة', 'سبت'];
+    const WEEK_DAYS_EN = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+
+    function getWeekKey(d = new Date()) {
+      const dt = new Date(d);
+      const day = dt.getDay();
+      dt.setDate(dt.getDate() - day);
+      return dt.toISOString().slice(0, 10);
+    }
+
+    function getWeeklyTrainedMap() {
+      const wk = getWeekKey();
+      const stored = safeStorage.get('as_weekStreak', { wk, days: [] });
+      if (!stored || stored.wk !== wk || !Array.isArray(stored.days)) return { wk, days: [] };
+      return stored;
+    }
+
+    function markTodayTrained() {
+      const rec = getWeeklyTrainedMap();
+      const todayIdx = new Date().getDay();
+      if (!rec.days.includes(todayIdx)) {
+        rec.days.push(todayIdx);
+        safeStorage.set('as_weekStreak', rec);
+        renderWeeklyStreak();
+      }
+    }
+
+    function renderWeeklyStreak() {
+      const row = document.getElementById('streakDaysRow');
+      if (!row) return;
+      const rec = getWeeklyTrainedMap();
+      const todayIdx = new Date().getDay();
+      const isEn = state.lang === 'en';
+      const labels = isEn ? WEEK_DAYS_EN : WEEK_DAYS_AR;
+      row.innerHTML = '';
+      labels.forEach((lbl, idx) => {
+        const isDone = rec.days.includes(idx);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `streak-day-btn${isDone ? ' done' : ''}${idx === todayIdx ? ' is-today' : ''}`;
+        btn.innerHTML = `<span class="sd-lbl">${lbl}</span><span class="sd-dot"></span>`;
+        btn.addEventListener('click', () => {
+          const cur = getWeeklyTrainedMap();
+          if (cur.days.includes(idx)) cur.days = cur.days.filter(x => x !== idx);
+          else cur.days.push(idx);
+          safeStorage.set('as_weekStreak', cur);
+          triggerHaptic(25);
+          renderWeeklyStreak();
+        });
+        row.appendChild(btn);
+      });
+      const cnt = rec.days.length;
+      const badge = document.getElementById('streakCountBadge');
+      if (badge) badge.textContent = isEn ? `🔥 ${cnt} / 7 days` : `🔥 ${cnt} تمرينة الأسبوع ده`;
+      const gr = document.getElementById('streakGreeting');
+      const uName = (state.activeUser && state.activeUser !== 'guest') ? state.activeUser : '';
+      if (gr) gr.textContent = isEn
+        ? (uName ? `Weekly Consistency · ${uName}` : 'Weekly Consistency')
+        : (uName ? `التزامك الأسبوعي يا ${uName}` : 'التزامك الأسبوعي');
+      const sub = document.getElementById('streakSubText');
+      if (sub) sub.textContent = isEn
+        ? 'Tap any day to log or auto-updates when you train'
+        : 'اضغط على أي يوم لتسجيله أو بيتسجّل تلقائياً مع أول تمرين';
+    }
+
+    // Hook into exercise completion to auto-mark today trained
+    document.getElementById('exerciseTableBody')?.addEventListener('click', (e) => {
+      if (e.target.closest('[data-check]') || e.target.closest('[data-save-lift]')) {
+        markTodayTrained();
+      }
+    });
+
+    // -------------------- 4-DAY EGYPTIAN DIET PLAN DATABASE --------------------
+    // Each meal is normalized around ~2200 kcal daily baseline and auto-scales to user's computeTargets()!
+    const MEAL_POOL = {
+      breakfast: [
+        {
+          id: 'bf_foul_eggs', slot: 'الفطار', icon: '🍳', title: 'فول بالبيض المسلوق وعيش بلدي', prepMin: 10,
+          ings: [
+            { name: 'فول مدمس سادة', g: 180, unitText: '¾ كوب فول', cal: 198, p: 13.7, c: 35.3, f: 0.7, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 55 },
+            { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
+            { name: 'عيش بلدي مصري', g: 90, unitText: '1 رغيف بلدي', cal: 239, p: 8.1, c: 47.7, f: 1.4, cat: 'carbs', rawFactor: 1.0, priceKg: 25 },
+            { name: 'طماطم وخيار', g: 120, unitText: 'حبة طماطم + ½ خيارة', cal: 22, p: 1.0, c: 4.5, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 20 }
+          ],
+          steps: ['اسلق 3 بيضات لمدة 8–9 دقائق.', 'سخّن الفول مع رشة كمون وليمون وملح وفلفل أسود بدون زيت زيادة.', 'قدّمه مع رغيف العيش البلدي وشرائح الطماطم والخيار.']
+        },
+        {
+          id: 'bf_oats_yogurt', slot: 'الفطار', icon: '🥣', title: 'شوفان بالزبادي اليوناني والتمر', prepMin: 5,
+          ings: [
+            { name: 'شوفان حبة كاملة', g: 70, unitText: '1 كوب شوفان', cal: 272, p: 11.8, c: 46.4, f: 4.8, cat: 'carbs', rawFactor: 1.0, priceKg: 85 },
+            { name: 'زبادي يوناني سادة', g: 220, unitText: '1¼ علبة زبادي', cal: 161, p: 22.0, c: 8.6, f: 4.2, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 120 },
+            { name: 'بلح / تمر', g: 40, unitText: '4 بلحات', cal: 113, p: 1.0, c: 30.0, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 80 },
+            { name: 'سوداني محمص', g: 20, unitText: 'معلقتين كبار', cal: 117, p: 4.8, c: 4.2, f: 9.8, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 130 }
+          ],
+          steps: ['اخلط الشوفان مع الزبادي اليوناني ومعلقتين ميه دافية أو لبن خفيف.', 'قطّع التمر فوقه ورشّ السوداني المحمص ورشة قرفة حسب الذوق.']
+        },
+        {
+          id: 'bf_qareesh_eggs', slot: 'الفطار', icon: '🧀', title: 'جبنة قريش بالبيض والعيش البلدي', prepMin: 8,
+          ings: [
+            { name: 'جبنة قريش', g: 150, unitText: '8 معالق كبيرة', cal: 147, p: 17.3, c: 5.1, f: 6.5, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
+            { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
+            { name: 'عيش بلدي مصري', g: 90, unitText: '1 رغيف بلدي', cal: 239, p: 8.1, c: 47.7, f: 1.4, cat: 'carbs', rawFactor: 1.0, priceKg: 25 },
+            { name: 'خيار وطماطم', g: 130, unitText: 'خيارة + حبة طماطم', cal: 24, p: 1.1, c: 4.8, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 20 }
+          ],
+          steps: ['اهرُس الجبنة القريش مع رشة زعتر أو كمون وقطع الطماطم.', 'اسلق البيض وقدّمه جنب الجبنة والعيش البلدي والخيار.']
+        },
+        {
+          id: 'bf_white_beans_eggs', slot: 'الفطار', icon: '🫘', title: 'فاصوليا بيضاء بالبيض وعيش بلدي', prepMin: 12,
+          ings: [
+            { name: 'فاصوليا بيضاء مطبوخة', g: 220, unitText: '1¼ كوب فاصوليا', cal: 280, p: 19.0, c: 50.0, f: 1.0, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 85 },
+            { name: 'بيض مسلوق', g: 100, unitText: '2 بيضة', cal: 155, p: 13.0, c: 1.1, f: 11.0, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
+            { name: 'عيش بلدي مصري', g: 65, unitText: '¾ رغيف بلدي', cal: 172, p: 5.9, c: 34.5, f: 1.0, cat: 'carbs', rawFactor: 1.0, priceKg: 25 },
+            { name: 'طماطم', g: 80, unitText: '1 حبة طماطم', cal: 14, p: 0.7, c: 3.1, f: 0.1, cat: 'produce', rawFactor: 1.0, priceKg: 18 }
+          ],
+          steps: ['سخّن الفاصوليا المطبوخة مع عصرة ليمون وكمون.', 'قطّع البيض المسلوق والطماطم وقدّمهم مع العيش البلدي.']
+        }
+      ],
+      snack1: [
+        {
+          id: 'sn1_qareesh_cuc', slot: 'سناك 1', icon: '🥒', title: 'جبنة قريش وخيار وعيش صغير', prepMin: 3,
+          ings: [
+            { name: 'جبنة قريش', g: 90, unitText: '5 معالق كبيرة', cal: 88, p: 10.4, c: 3.1, f: 3.9, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
+            { name: 'خيار', g: 130, unitText: '1½ خيارة', cal: 20, p: 0.8, c: 4.5, f: 0.1, cat: 'produce', rawFactor: 1.0, priceKg: 20 },
+            { name: 'عيش بلدي مصري', g: 60, unitText: '⅔ رغيف بلدي', cal: 159, p: 5.4, c: 31.8, f: 0.9, cat: 'carbs', rawFactor: 1.0, priceKg: 25 }
+          ],
+          steps: ['قطّع الخيار شرائح وقدّمه مع الجبنة القريش والعيش البلدي.']
+        },
+        {
+          id: 'sn1_yogurt_fruit', slot: 'سناك 1', icon: '🍏', title: 'زبادي يوناني مع جوافة أو برتقال', prepMin: 2,
+          ings: [
+            { name: 'زبادي يوناني سادة', g: 170, unitText: '1 علبة زبادي', cal: 124, p: 17.0, c: 6.6, f: 3.2, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 120 },
+            { name: 'جوافة / برتقال', g: 160, unitText: '2 ثمرة وسط', cal: 95, p: 2.5, c: 21.0, f: 0.8, cat: 'produce', rawFactor: 1.0, priceKg: 25 }
+          ],
+          steps: ['اغسل الفاكهة وقطّعها وكلها مع علبة الزبادي اليوناني.']
+        },
+        {
+          id: 'sn1_chickpea_salad', slot: 'سناك 1', icon: '🥗', title: 'سلطة حمص بالطماطم والخيار', prepMin: 5,
+          ings: [
+            { name: 'حمص مطبوخ', g: 150, unitText: '1 كوب حمص', cal: 246, p: 13.4, c: 41.0, f: 3.9, cat: 'dairy_legumes', rawFactor: 0.45, priceKg: 95 },
+            { name: 'طماطم وخيار', g: 140, unitText: 'طماطماية + خيارة', cal: 24, p: 1.1, c: 5.0, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 20 }
+          ],
+          steps: ['صفّي الحمص المسلوق واخلطه مع الطماطم والخيار والليمون والكمون.']
+        }
+      ],
+      lunch: [
+        {
+          id: 'ln_chicken_rice', slot: 'الغداء', icon: '🍗', title: 'صدور فراخ مشوية وأرز أبيض وسلطة', prepMin: 25,
+          ings: [
+            { name: 'صدور فراخ مشوية', g: 200, unitText: 'قطعة كبيرة (200 جم)', cal: 330, p: 62.0, c: 0.0, f: 7.2, cat: 'protein', rawFactor: 1.25, priceKg: 210 },
+            { name: 'رز أبيض مطبوخ', g: 250, unitText: '1¼ كوب رز (~10 معالق)', cal: 325, p: 6.8, c: 70.0, f: 0.8, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
+            { name: 'سلطة خضراء بدون زيت', g: 200, unitText: 'طبق سلطة كبير', cal: 40, p: 2.4, c: 8.0, f: 0.4, cat: 'produce', rawFactor: 1.0, priceKg: 20 },
+            { name: 'زيت زيتون', g: 10, unitText: '⅔ معلقة كبيرة', cal: 88, p: 0.0, c: 0.0, f: 10.0, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 450 }
+          ],
+          steps: ['تبّل صدور الفراخ بملح وفلفل وبابريكا وثوم بودر واشويها 6 دقائق لكل جنب على الجريل.', 'اسلق الأرز أو اطبخه بمعلقة زيت خفيفة.', 'قدّمه مع طبق السلطة الخضراء وعصرة ليمون.']
+        },
+        {
+          id: 'ln_thighs_potato', slot: 'الغداء', icon: '🥘', title: 'أفخاذ فراخ بدون جلد وبطاطس مسلوقة وكوسة', prepMin: 35,
+          ings: [
+            { name: 'أفخاذ فراخ بدون جلد', g: 190, unitText: '2 فخدة فراخ', cal: 371, p: 47.5, c: 0.0, f: 19.0, cat: 'protein', rawFactor: 1.25, priceKg: 145 },
+            { name: 'بطاطس مسلوقة', g: 350, unitText: '2 حبة بطاطس كبار', cal: 305, p: 6.7, c: 70.0, f: 0.4, cat: 'carbs', rawFactor: 1.0, priceKg: 22 },
+            { name: 'كوسة ني في ني', g: 180, unitText: '1½ كوسة', cal: 76, p: 2.9, c: 11.7, f: 2.0, cat: 'produce', rawFactor: 1.0, priceKg: 24 }
+          ],
+          steps: ['تبّل أفخاذ الفراخ بدون جلد بملح وفلفل وكمون وبصل واشويها في الفرن على 200° لمدة 30 دقيقة.', 'اسلق البطاطس حتى تطرى، وسوّي الكوسة ني في ني بصلصة خفيفة.']
+        },
+        {
+          id: 'ln_tilapia_rice', slot: 'الغداء', icon: '🐟', title: 'سمك بلطي مشوي وأرز وسلطة خضراء', prepMin: 25,
+          ings: [
+            { name: 'سمك بلطي مشوي (صافي)', g: 260, unitText: 'سمكتين وسط', cal: 333, p: 67.6, c: 0.0, f: 7.0, cat: 'protein', rawFactor: 1.35, priceKg: 110 },
+            { name: 'رز أبيض مطبوخ', g: 260, unitText: '1⅓ كوب رز', cal: 338, p: 7.0, c: 72.8, f: 0.8, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
+            { name: 'سلطة خضراء', g: 200, unitText: 'طبق كبير', cal: 40, p: 2.4, c: 8.0, f: 0.4, cat: 'produce', rawFactor: 1.0, priceKg: 20 }
+          ],
+          steps: ['تبّل البلطي بالثوم والكمون والليمون واشويه في الفرن أو بالردة.', 'قدّمه مع الأرز المطبوخ وطبق السلطة الخضراء.']
+        },
+        {
+          id: 'ln_beef_molokhia', slot: 'الغداء', icon: '🥩', title: 'لحمة حمراء مسلوقة مع أرز وملوخية', prepMin: 45,
+          ings: [
+            { name: 'لحمة حمراء مسلوقة', g: 180, unitText: '3 قطع وسط', cal: 387, p: 52.2, c: 0.0, f: 18.0, cat: 'protein', rawFactor: 1.30, priceKg: 390 },
+            { name: 'رز أبيض مطبوخ', g: 220, unitText: '1 كوب رز', cal: 286, p: 5.9, c: 61.6, f: 0.7, cat: 'carbs', rawFactor: 0.40, priceKg: 35 },
+            { name: 'ملوخية خفيفة', g: 180, unitText: 'طبق ملوخية', cal: 104, p: 5.8, c: 10.8, f: 4.3, cat: 'produce', rawFactor: 1.0, priceKg: 25 }
+          ],
+          steps: ['اسلق اللحمة الحمراء مع بصل وورق لورا وحبهان حتى تستوي تماماً.', 'جهّز الملوخية بمرقة اللحمة مع طشة ثوم خفيفة جداً وقدّمها مع الأرز.']
+        }
+      ],
+      dinner: [
+        {
+          id: 'dn_mackerel_potato', slot: 'العشاء', icon: '🐠', title: 'ماكريل مشوي مع بطاطس مسلوقة وجرجير', prepMin: 25,
+          ings: [
+            { name: 'ماكريل مشوي', g: 165, unitText: '1½ فيليه ماكريل', cal: 338, p: 36.0, c: 0.0, f: 21.0, cat: 'protein', rawFactor: 1.25, priceKg: 150 },
+            { name: 'بطاطس مسلوقة', g: 260, unitText: 'حبتين بطاطس وسط', cal: 226, p: 4.9, c: 52.0, f: 0.3, cat: 'carbs', rawFactor: 1.0, priceKg: 22 },
+            { name: 'جرجير وخيار', g: 120, unitText: 'حفنة جرجير + خيارة', cal: 22, p: 1.4, c: 4.2, f: 0.3, cat: 'produce', rawFactor: 1.0, priceKg: 18 }
+          ],
+          steps: ['تبّل الماكريل بالليمون والكمون والملح والفلفل واشويه في الفرن على 200° لمدة 15–18 دقيقة.', 'اسلق البطاطس وقدّمها مع الجرجير والخيار.']
+        },
+        {
+          id: 'dn_tuna_bread', slot: 'العشاء', icon: '🥫', title: 'تونة مصفاة بالعيش البلدي وسلطة', prepMin: 5,
+          ings: [
+            { name: 'تونة مصفاة (قطعة واحدة)', g: 150, unitText: '1 علبة تونة', cal: 174, p: 38.3, c: 0.0, f: 1.2, cat: 'protein', rawFactor: 1.0, priceKg: 350 },
+            { name: 'عيش بلدي مصري', g: 90, unitText: '1 رغيف بلدي', cal: 239, p: 8.1, c: 47.7, f: 1.4, cat: 'carbs', rawFactor: 1.0, priceKg: 25 },
+            { name: 'سلطة خضراء', g: 180, unitText: 'طبق سلطة', cal: 36, p: 2.2, c: 7.2, f: 0.4, cat: 'produce', rawFactor: 1.0, priceKg: 20 },
+            { name: 'طحينة خام', g: 15, unitText: '1 معلقة كبيرة', cal: 89, p: 2.6, c: 3.2, f: 8.0, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 180 }
+          ],
+          steps: ['صفّي علبة التونة تماماً من الزيت أو الماء.', 'اخلطها مع عصرة ليمون ورشة فلفل ومعلقة طحينة وقدّمها مع العيش البلدي والسلطة.']
+        },
+        {
+          id: 'dn_liver_potato', slot: 'العشاء', icon: '🍲', title: 'كبدة فراخ مشوية مع بطاطا وسلطة', prepMin: 18,
+          ings: [
+            { name: 'كبدة فراخ مشوية', g: 180, unitText: 'طبق وسط (180 جم)', cal: 301, p: 44.1, c: 1.6, f: 11.7, cat: 'protein', rawFactor: 1.25, priceKg: 130 },
+            { name: 'بطاطا مشوية', g: 240, unitText: 'حبة بطاطا كبيرة', cal: 216, p: 4.8, c: 50.4, f: 0.4, cat: 'carbs', rawFactor: 1.0, priceKg: 18 },
+            { name: 'جرجير وطماطم', g: 120, unitText: 'جرجير + طماطماية', cal: 24, p: 1.3, c: 4.5, f: 0.2, cat: 'produce', rawFactor: 1.0, priceKg: 18 }
+          ],
+          steps: ['شوّح كبدة الفراخ في طاسة غير لاصقة مع ثوم وفلفل أخضر وكمون وليمون بدون زيت زيادة.', 'قدّمها مع البطاطا المشوية والجرجير.']
+        },
+        {
+          id: 'dn_eggs_qareesh_bread', slot: 'العشاء', icon: '🥚', title: 'عشاء بروتين خفيف: جبنة قريش + بيض + بطاطس', prepMin: 10,
+          ings: [
+            { name: 'جبنة قريش', g: 160, unitText: '9 معالق كبيرة', cal: 157, p: 18.4, c: 5.4, f: 6.9, cat: 'dairy_legumes', rawFactor: 1.0, priceKg: 90 },
+            { name: 'بيض مسلوق', g: 150, unitText: '3 بيضات', cal: 233, p: 19.5, c: 1.7, f: 16.5, cat: 'protein', rawFactor: 1.0, priceKg: 95, eggUnit: 50 },
+            { name: 'بطاطس مسلوقة', g: 180, unitText: 'حبة بطاطس وسط', cal: 157, p: 3.4, c: 36.0, f: 0.2, cat: 'carbs', rawFactor: 1.0, priceKg: 22 }
+          ],
+          steps: ['اسلق البيض والبطاطس، وقدّمهم مع الجبنة القريش ورشة كمون وزعتر.']
+        }
+      ]
+    };
+
+    const DEFAULT_4DAY_PLAN = [
+      { breakfast: 'bf_foul_eggs', snack1: 'sn1_qareesh_cuc', lunch: 'ln_chicken_rice', dinner: 'dn_mackerel_potato' },
+      { breakfast: 'bf_oats_yogurt', snack1: 'sn1_chickpea_salad', lunch: 'ln_thighs_potato', dinner: 'dn_tuna_bread' },
+      { breakfast: 'bf_qareesh_eggs', snack1: 'sn1_yogurt_fruit', lunch: 'ln_tilapia_rice', dinner: 'dn_liver_potato' },
+      { breakfast: 'bf_white_beans_eggs', snack1: 'sn1_qareesh_cuc', lunch: 'ln_beef_molokhia', dinner: 'dn_eggs_qareesh_bread' }
+    ];
+
+    let activeCalTab = 'today';
+    let activeDietDay = 0;
+    let groceryDays = 7;
+    let dietPlanOverrides = safeStorage.get('as_dietOverrides', {});
+    let eatenMealsMap = safeStorage.get('as_eatenMeals', {});
+    let groceryCheckedMap = safeStorage.get('as_groceryChecked', {});
+
+    function getMealBySlotAndId(slotKey, id) {
+      return (MEAL_POOL[slotKey] || []).find(m => m.id === id) || MEAL_POOL[slotKey][0];
+    }
+
+    function getDayPlanMeals(dayIdx) {
+      const base = DEFAULT_4DAY_PLAN[dayIdx % 4];
+      const ov = dietPlanOverrides[dayIdx] || {};
+      return ['breakfast', 'snack1', 'lunch', 'dinner'].map(slotKey => {
+        const mealId = ov[slotKey] || base[slotKey];
+        return { slotKey, meal: getMealBySlotAndId(slotKey, mealId) };
+      });
+    }
+
+    function scaleMealForTargets(meal, scale) {
+      const s = Math.max(0.65, Math.min(1.65, scale));
+      const ings = meal.ings.map(ing => {
+        const g = Math.max(10, Math.round((ing.g * s) / 5) * 5);
+        const ratio = g / ing.g;
+        return {
+          ...ing,
+          g,
+          cal: Math.round(ing.cal * ratio),
+          p: +(ing.p * ratio).toFixed(1),
+          c: +(ing.c * ratio).toFixed(1),
+          f: +(ing.f * ratio).toFixed(1),
+          costEgp: Math.max(2, Math.round((g * ing.rawFactor / 1000) * ing.priceKg))
+        };
+      });
+      const totals = ings.reduce((a, x) => ({
+        cal: a.cal + x.cal, p: a.p + x.p, c: a.c + x.c, f: a.f + x.f, cost: a.cost + x.costEgp
+      }), { cal: 0, p: 0, c: 0, f: 0, cost: 0 });
+      return { ...meal, ings, totals: { cal: Math.round(totals.cal), p: Math.round(totals.p), c: Math.round(totals.c), f: Math.round(totals.f), cost: Math.round(totals.cost) } };
+    }
+
+    function getTodayDateKey() { return new Date().toISOString().slice(0, 10); }
+
+    function logScaledMealAsEaten(scaledMeal, dayIdx, slotKey) {
+      const todayKey = getTodayDateKey();
+      const eatenKey = `${todayKey}_${dayIdx}_${slotKey}_${scaledMeal.id}`;
+      state.dailyLog.push({
+        uid: Date.now() + Math.floor(Math.random() * 1000),
+        name: `${scaledMeal.slot}: ${scaledMeal.title}`,
+        cal: scaledMeal.totals.cal,
+        p: scaledMeal.totals.p,
+        c: scaledMeal.totals.c,
+        f: scaledMeal.totals.f
+      });
+      safeStorage.set('as_dailyLog', state.dailyLog);
+      eatenMealsMap[eatenKey] = true;
+      safeStorage.set('as_eatenMeals', eatenMealsMap);
+      triggerHaptic(35);
+      renderCalorieLab();
+      renderDietPlanTab();
+      showToast(`عاش! اتسجّلت "${scaledMeal.title}" (${scaledMeal.totals.cal} سعرة)`);
+    }
+
+    function renderDietPlanTab() {
+      const t = computeTargets();
+      const dayEntries = getDayPlanMeals(activeDietDay);
+      const rawDayCal = dayEntries.reduce((s, e) => s + e.meal.ings.reduce((a, i) => a + i.cal, 0), 0);
+      const scale = t.targetCal / Math.max(1200, rawDayCal);
+      const scaledList = dayEntries.map(e => ({ slotKey: e.slotKey, scaled: scaleMealForTargets(e.meal, scale) }));
+
+      const tot = scaledList.reduce((a, x) => ({
+        cal: a.cal + x.scaled.totals.cal, p: a.p + x.scaled.totals.p, c: a.c + x.scaled.totals.c, f: a.f + x.scaled.totals.f, cost: a.cost + x.scaled.totals.cost
+      }), { cal: 0, p: 0, c: 0, f: 0, cost: 0 });
+
+      const hdr = document.getElementById('dietPlanGoalHdr');
+      if (hdr) hdr.textContent = `أهدافك اليومية: ${t.targetCal.toLocaleString('en-US')} سعرة · ${t.proteinG} جم بروتين`;
+      const costBadge = document.getElementById('dietDailyCostBadge');
+      if (costBadge) costBadge.textContent = `التكلفة التقديرية ≈ ${tot.cost} جنيه / يوم`;
+
+      const pills = document.getElementById('dietDayPills');
+      if (pills) {
+        pills.innerHTML = [0, 1, 2, 3].map(i => `
+          <button type="button" data-diet-day="${i}" class="day-tab${i === activeDietDay ? ' active' : ''}">
+            ${i === 0 ? 'يوم 1 · النهاردة' : `يوم ${i + 1}`}
+          </button>`).join('');
+        pills.querySelectorAll('[data-diet-day]').forEach(b => b.addEventListener('click', () => {
+          activeDietDay = Number(b.dataset.dietDay);
+          renderDietPlanTab();
+        }));
+      }
+
+      const sumBar = document.getElementById('dietDaySummaryBar');
+      if (sumBar) {
+        sumBar.innerHTML = `
+          <span><strong>إجمالي يوم ${activeDietDay + 1}:</strong> <span class="font-mono" style="color:var(--accent-gold);">${tot.cal} سعرة</span></span>
+          <span class="font-mono" dir="ltr">P ${tot.p}g · C ${tot.c}g · F ${tot.f}g</span>`;
+      }
+
+      const cont = document.getElementById('dietMealsContainer');
+      if (!cont) return;
+      const todayKey = getTodayDateKey();
+      cont.innerHTML = '';
+      scaledList.forEach(({ slotKey, scaled }) => {
+        const eatenKey = `${todayKey}_${activeDietDay}_${slotKey}_${scaled.id}`;
+        const isEaten = Boolean(eatenMealsMap[eatenKey]);
+        const card = document.createElement('div');
+        card.className = `diet-meal-card${isEaten ? ' eaten' : ''}`;
+        card.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;">
+            <div>
+              <span style="font-size:11px;color:var(--accent-gold);font-weight:700;">${scaled.icon} ${scaled.slot} · ≈ ${scaled.totals.cost} جنيه</span>
+              <h4 style="margin:3px 0 2px;font-size:15.5px;">${scaled.title}</h4>
+              <p class="font-mono" style="margin:0;font-size:11px;color:var(--ink-secondary);">${scaled.totals.cal} سعرة · ب ${scaled.totals.p} · ك ${scaled.totals.c} · د ${scaled.totals.f}</p>
+            </div>
+            <button type="button" data-open-recipe="${slotKey}" class="btn-outline" style="padding:5px 11px;font-size:11.5px;">📖 الوصفة (${scaled.prepMin} د)</button>
+          </div>
+          <div>
+            ${scaled.ings.map(ing => `
+              <div class="diet-ing-row">
+                <span><strong>${ing.name}</strong> — <span class="font-mono">${ing.g} جم</span></span>
+                <span class="diet-measure">≈ ${ing.unitText}</span>
+              </div>`).join('')}
+          </div>
+          <div class="diet-meal-actions">
+            <button type="button" data-ate-slot="${slotKey}" class="btn-eaten${isEaten ? ' is-done' : ''}">${isEaten ? 'اتسجّلت في يومك ✓' : 'أكلتها ✓'}</button>
+            <button type="button" data-swap-slot="${slotKey}" class="btn-outline" style="padding:6px 13px;font-size:11.5px;">⇄ بدّل الوجبة</button>
+          </div>
+        `;
+        card.querySelector('[data-ate-slot]').addEventListener('click', () => logScaledMealAsEaten(scaled, activeDietDay, slotKey));
+        card.querySelector('[data-open-recipe]').addEventListener('click', () => openRecipeModal(scaled, activeDietDay, slotKey));
+        card.querySelector('[data-swap-slot]').addEventListener('click', () => openMealSwapModal(activeDietDay, slotKey, scaled, scale));
+        cont.appendChild(card);
+      });
+    }
+
+    let currentRecipeAction = null;
+    function openRecipeModal(scaled, dayIdx, slotKey) {
+      document.getElementById('rcEyebrow').textContent = `${scaled.slot} · ${scaled.prepMin} MIN PREP`;
+      document.getElementById('rcTitle').textContent = scaled.title;
+      document.getElementById('rcMacroBar').innerHTML = `<strong style="color:var(--accent-gold);">${scaled.totals.cal} سعرة</strong> · بروتين ${scaled.totals.p} جم · كارب ${scaled.totals.c} جم · دهون ${scaled.totals.f} جم · ≈ ${scaled.totals.cost} جنيه`;
+      document.getElementById('rcIngredients').innerHTML = scaled.ings.map(ing => `
+        <div class="diet-ing-row">
+          <span>${ing.name}</span>
+          <span class="diet-measure">${ing.g} جم ≈ ${ing.unitText}</span>
+        </div>`).join('') + `<div class="diet-ing-row"><span style="color:var(--ink-secondary);">ملح، فلفل أسود، كمون، ليمون</span><span style="font-size:11px;color:var(--ink-muted);">حسب الذوق</span></div>`;
+      document.getElementById('rcSteps').innerHTML = scaled.steps.map(s => `<li style="margin-bottom:6px;">${s}</li>`).join('');
+      currentRecipeAction = () => {
+        logScaledMealAsEaten(scaled, dayIdx, slotKey);
+        document.getElementById('recipeModal').classList.add('hidden');
+      };
+      document.getElementById('recipeModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnRecipeAte')?.addEventListener('click', () => { if (currentRecipeAction) currentRecipeAction(); });
+    document.getElementById('btnCloseRecipe')?.addEventListener('click', () => document.getElementById('recipeModal').classList.add('hidden'));
+    document.getElementById('recipeModal')?.addEventListener('click', (e) => { if (e.target.id === 'recipeModal') document.getElementById('recipeModal').classList.add('hidden'); });
+
+    function openMealSwapModal(dayIdx, slotKey, curScaled, scale) {
+      document.getElementById('msTitle').textContent = `بدّل وجبة ${curScaled.slot}`;
+      const list = document.getElementById('msOptionsList');
+      list.innerHTML = '';
+      (MEAL_POOL[slotKey] || []).forEach(alt => {
+        if (alt.id === curScaled.id) return;
+        const altScaled = scaleMealForTargets(alt, scale);
+        const dCal = altScaled.totals.cal - curScaled.totals.cal;
+        const dPro = altScaled.totals.p - curScaled.totals.p;
+        const row = document.createElement('div');
+        row.className = 'swap-option-card';
+        row.innerHTML = `
+          <div style="min-width:0;">
+            <strong style="font-size:13.5px;display:block;">${altScaled.icon} ${altScaled.title}</strong>
+            <span class="font-mono" style="font-size:11px;color:var(--ink-secondary);">${altScaled.totals.cal} سعرة · ب ${altScaled.totals.p} · ك ${altScaled.totals.c} · ≈ ${altScaled.totals.cost} جنيه</span>
+            <div style="font-size:11px;color:var(--emerald);margin-top:3px;">✓ بيعوّض كويس · سعرات ${dCal >= 0 ? '+' : ''}${dCal} · بروتين ${dPro >= 0 ? '+' : ''}${dPro} جم</div>
+          </div>
+          <button type="button" class="btn-eaten" style="flex-shrink:0;">استخدم</button>
+        `;
+        row.querySelector('button').addEventListener('click', () => {
+          if (!dietPlanOverrides[dayIdx]) dietPlanOverrides[dayIdx] = {};
+          dietPlanOverrides[dayIdx][slotKey] = alt.id;
+          safeStorage.set('as_dietOverrides', dietPlanOverrides);
+          document.getElementById('mealSwapModal').classList.add('hidden');
+          renderDietPlanTab();
+          renderGroceryTab();
+          showToast(`تم تبديل الوجبة إلى "${alt.title}"`);
+        });
+        list.appendChild(row);
+      });
+      document.getElementById('mealSwapModal').classList.remove('hidden');
+    }
+    document.getElementById('btnCloseMealSwap')?.addEventListener('click', () => document.getElementById('mealSwapModal').classList.add('hidden'));
+    document.getElementById('mealSwapModal')?.addEventListener('click', (e) => { if (e.target.id === 'mealSwapModal') document.getElementById('mealSwapModal').classList.add('hidden'); });
+
+    // -------------------- SMART AUTO-AGGREGATED GROCERY LIST --------------------
+    function renderGroceryTab() {
+      const t = computeTargets();
+      const agg = {};
+      for (let d = 0; d < groceryDays; d++) {
+        const dayIdx = d % 4;
+        const entries = getDayPlanMeals(dayIdx);
+        const rawDayCal = entries.reduce((s, e) => s + e.meal.ings.reduce((a, i) => a + i.cal, 0), 0);
+        const scale = t.targetCal / Math.max(1200, rawDayCal);
+        entries.forEach(e => {
+          const scaled = scaleMealForTargets(e.meal, scale);
+          scaled.ings.forEach(ing => {
+            const buyG = Math.round(ing.g * ing.rawFactor);
+            if (!agg[ing.name]) agg[ing.name] = { name: ing.name, cat: ing.cat, totalG: 0, priceKg: ing.priceKg, eggUnit: ing.eggUnit || 0 };
+            agg[ing.name].totalG += buyG;
+          });
+        });
+      }
+
+      const cats = [
+        { key: 'protein', title: '🥩 لحوم وسمك وبيض' },
+        { key: 'carbs', title: '🌾 نشويات وحبوب وعيش' },
+        { key: 'dairy_legumes', title: '🧀 ألبان وبقوليات وزيوت' },
+        { key: 'produce', title: '🥗 خضار وفاكهة' }
+      ];
+
+      const items = Object.values(agg);
+      let checkedCount = 0, grandTotalEgp = 0;
+      items.forEach(it => {
+        it.egp = Math.max(5, Math.round((it.totalG / 1000) * it.priceKg));
+        grandTotalEgp += it.egp;
+        if (groceryCheckedMap[it.name]) checkedCount++;
+      });
+
+      document.getElementById('groceryProgressTxt').textContent = `${checkedCount} / ${items.length}`;
+      document.getElementById('groceryTotalBudget').textContent = `الإجمالي التقديري (${groceryDays} أيام) ≈ ${grandTotalEgp.toLocaleString('en-US')} جنيه`;
+
+      const cont = document.getElementById('groceryListContainer');
+      if (!cont) return;
+      cont.innerHTML = '';
+      cats.forEach(cat => {
+        const list = items.filter(i => i.cat === cat.key);
+        if (!list.length) return;
+        const h = document.createElement('div');
+        h.className = 'grocery-group-title';
+        h.innerHTML = `<span>${cat.title}</span><span class="font-mono">${list.length} أصناف</span>`;
+        cont.appendChild(h);
+        list.forEach(it => {
+          const isChk = Boolean(groceryCheckedMap[it.name]);
+          const qtyLbl = it.eggUnit
+            ? `${Math.ceil(it.totalG / it.eggUnit)} بيضة (${it.totalG} جم)`
+            : (it.totalG >= 1000 ? `${(it.totalG / 1000).toFixed(2)} كجم` : `${Math.round(it.totalG / 10) * 10} جم`);
+          const el = document.createElement('div');
+          el.className = `grocery-item${isChk ? ' checked' : ''}`;
+          el.innerHTML = `
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="check-box${isChk ? ' checked' : ''}" style="flex-shrink:0;"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg></span>
+              <div>
+                <div class="gr-name" style="font-size:13.5px;font-weight:700;">${it.name}</div>
+                <div class="font-mono" style="font-size:11px;color:var(--ink-secondary);">${qtyLbl}</div>
+              </div>
+            </div>
+            <span class="font-mono" style="font-size:12px;color:var(--accent-gold);font-weight:700;">≈ ${it.egp} جنيه</span>
+          `;
+          el.addEventListener('click', () => {
+            groceryCheckedMap[it.name] = !groceryCheckedMap[it.name];
+            safeStorage.set('as_groceryChecked', groceryCheckedMap);
+            triggerHaptic(20);
+            renderGroceryTab();
+          });
+          cont.appendChild(el);
+        });
+      });
+    }
+
+    document.querySelectorAll('#groceryDaysGroup [data-gdays]').forEach(b => b.addEventListener('click', () => {
+      groceryDays = Number(b.dataset.gdays) || 7;
+      document.querySelectorAll('#groceryDaysGroup [data-gdays]').forEach(x => x.classList.toggle('active', x === b));
+      renderGroceryTab();
+    }));
+    document.getElementById('btnResetGrocery')?.addEventListener('click', () => {
+      groceryCheckedMap = {};
+      safeStorage.set('as_groceryChecked', groceryCheckedMap);
+      renderGroceryTab();
+      showToast('تم تصفير قائمة المشتريات');
+    });
+
+    // Sub-tab switcher inside #view-calories
+    function switchCalSubTab(tab) {
+      activeCalTab = tab;
+      document.querySelectorAll('#calSubTabs [data-cal-tab]').forEach(b => b.classList.toggle('active', b.dataset.calTab === tab));
+      document.getElementById('calPanelToday')?.classList.toggle('hidden', tab !== 'today');
+      document.getElementById('calPanelPlan')?.classList.toggle('hidden', tab !== 'plan');
+      document.getElementById('calPanelGrocery')?.classList.toggle('hidden', tab !== 'grocery');
+      if (tab === 'plan') renderDietPlanTab();
+      if (tab === 'grocery') renderGroceryTab();
+    }
+    document.querySelectorAll('#calSubTabs [data-cal-tab]').forEach(b => b.addEventListener('click', () => switchCalSubTab(b.dataset.calTab)));
+
+    // -------------------- DRINKS & EGYPTIAN SNACKS CUSTOMIZER --------------------
+    const DRINKS_SNACKS_DB = [
+      { id: 'tea', name: 'شاي أحمر', cat: 'hot', icon: '🍵', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
+      { id: 'green_tea', name: 'شاي أخضر', cat: 'hot', icon: '🫖', unit: 'كوباية ≈ 200 مل', cal: 2, p: 0, c: 0, f: 0, isHot: true },
+      { id: 'turkish_coffee', name: 'قهوة تركي سادة', cat: 'hot', icon: '☕', unit: 'فنجان ≈ 70 مل', cal: 5, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'nescafe_black', name: 'نسكافيه بلاك', cat: 'hot', icon: '☕', unit: 'مج ≈ 240 مل', cal: 4, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'cappuccino', name: 'كابتشينو / لاتيه', cat: 'hot', icon: '🥛', unit: 'كوباية ≈ 240 مل', cal: 95, p: 5, c: 10, f: 4, isHot: true },
+      { id: 'herbal', name: 'ينسون / نعناع / كركديه', cat: 'hot', icon: '🌿', unit: 'كوباية ≈ 200 مل', cal: 3, p: 0, c: 1, f: 0, isHot: true },
+      { id: 'pepsi', name: 'بيبسي / كولا (كان)', cat: 'cold', icon: '🥤', unit: 'كان 330 مل', cal: 139, p: 0, c: 35, f: 0, isHot: false },
+      { id: 'pepsi_zero', name: 'بيبسي دايت / زيرو', cat: 'cold', icon: '🧊', unit: 'كان 330 مل', cal: 1, p: 0, c: 0, f: 0, isHot: false },
+      { id: 'sugarcane', name: 'عصير قصب فريش', cat: 'cold', icon: '🎋', unit: 'كوباية وسط 250 مل', cal: 180, p: 0, c: 45, f: 0, isHot: false },
+      { id: 'orange_juice', name: 'عصير برتقال فريش', cat: 'cold', icon: '🍊', unit: 'كوباية 250 مل', cal: 112, p: 1.7, c: 26, f: 0.5, isHot: false },
+      { id: 'chips', name: 'شيبسي (كيس صغير)', cat: 'snack', icon: '🥔', unit: 'كيس ≈ 45 جم', cal: 240, p: 3, c: 24, f: 15, isHot: false },
+      { id: 'hohos', name: 'هوهوز / توينكيز', cat: 'snack', icon: '🍫', unit: 'قطعة واحدة', cal: 150, p: 2, c: 22, f: 6, isHot: false },
+      { id: 'basbousa', name: 'بسبوسة (قطعة وسط)', cat: 'snack', icon: '🍮', unit: 'قطعة ≈ 80 جم', cal: 290, p: 4, c: 44, f: 11, isHot: false },
+      { id: 'konafa', name: 'كنافة (قطعة وسط)', cat: 'snack', icon: '🥧', unit: 'قطعة ≈ 80 جم', cal: 310, p: 4, c: 42, f: 14, isHot: false },
+      { id: 'dark_choc', name: 'شوكولاتة دارك 70%', cat: 'snack', icon: '🍫', unit: 'مربعين ≈ 20 جم', cal: 118, p: 1.6, c: 9, f: 8.5, isHot: false },
+      { id: 'popcorn', name: 'فشار بدون زيت', cat: 'snack', icon: '🍿', unit: 'طبق وسط 30 جم', cal: 116, p: 3.9, c: 23, f: 1.4, isHot: false },
+      { id: 'banana', name: 'موزة وسط', cat: 'fruit', icon: '🍌', unit: 'ثمرة ≈ 115 جم', cal: 102, p: 1.3, c: 26, f: 0.4, isHot: false },
+      { id: 'apple', name: 'تفاحة وسط', cat: 'fruit', icon: '🍎', unit: 'ثمرة ≈ 160 جم', cal: 83, p: 0.4, c: 22, f: 0.3, isHot: false },
+      { id: 'dates_snack', name: 'بلح / تمر (3 حبات)', cat: 'fruit', icon: '🌴', unit: '3 تمرات ≈ 24 جم', cal: 68, p: 0.6, c: 18, f: 0.1, isHot: false },
+      { id: 'peanuts_snack', name: 'سوداني محمص', cat: 'snack', icon: '🥜', unit: 'كبشة ≈ 25 جم', cal: 146, p: 6, c: 5.2, f: 12.2, isHot: false }
+    ];
+
+    let drinkFilterCat = 'all';
+    let selDrink = null;
+    let dcSugar = 1, dcMilkCal = 0, dcMult = 1;
+
+    function renderDrinksGrid() {
+      const q = (document.getElementById('drinkSearchInput')?.value || '').trim().toLowerCase();
+      const list = DRINKS_SNACKS_DB.filter(x => (drinkFilterCat === 'all' || x.cat === drinkFilterCat) && (!q || x.name.toLowerCase().includes(q)));
+      const grid = document.getElementById('drinkGridList');
+      if (!grid) return;
+      grid.innerHTML = list.map(x => `
+        <button type="button" data-pick-drink="${x.id}" class="drink-tile">
+          <span style="font-size:24px;">${x.icon}</span>
+          <strong style="font-size:12.5px;">${x.name}</strong>
+          <span style="font-size:10.5px;color:var(--ink-muted);">${x.unit}</span>
+          <span class="font-mono" style="font-size:11px;color:var(--accent-gold);font-weight:700;">${x.cal} سعرة</span>
+        </button>`).join('');
+      grid.querySelectorAll('[data-pick-drink]').forEach(b => b.addEventListener('click', () => {
+        selDrink = DRINKS_SNACKS_DB.find(d => d.id === b.dataset.pickDrink);
+        if (!selDrink) return;
+        dcSugar = selDrink.isHot ? 1 : 0;
+        dcMilkCal = 0;
+        dcMult = 1;
+        document.getElementById('drinksPickerView').classList.add('hidden');
+        document.getElementById('drinksCustomView').classList.remove('hidden');
+        document.getElementById('dcIcon').textContent = selDrink.icon;
+        document.getElementById('dcName').textContent = selDrink.name;
+        document.getElementById('dcSub').textContent = selDrink.unit;
+        document.getElementById('dcHotControls').classList.toggle('hidden', !selDrink.isHot);
+        document.querySelectorAll('#dcMilkGroup [data-milk]').forEach(m => m.classList.toggle('active', Number(m.dataset.milk) === 0));
+        document.querySelectorAll('#dcMultGroup [data-mult]').forEach(m => m.classList.toggle('active', Number(m.dataset.mult) === 1));
+        updateDrinkCalcUI();
+      }));
+    }
+
+    function updateDrinkCalcUI() {
+      if (!selDrink) return;
+      document.getElementById('dcSugarVal').textContent = dcSugar === 0 ? 'سادة (0)' : `${dcSugar} معلقة`;
+      const sugarCal = selDrink.isHot ? dcSugar * 16 : 0;
+      const sugarCarbs = selDrink.isHot ? dcSugar * 4 : 0;
+      const milkPro = dcMilkCal === 60 ? 3.2 : (dcMilkCal === 20 ? 1.1 : 0);
+      const milkCarb = dcMilkCal === 60 ? 4.8 : (dcMilkCal === 20 ? 1.6 : 0);
+      const milkFat = dcMilkCal === 60 ? 3.3 : (dcMilkCal === 20 ? 1.1 : 0);
+      const totCal = Math.round((selDrink.cal + sugarCal + dcMilkCal) * dcMult);
+      const totP = Math.round((selDrink.p + milkPro) * dcMult);
+      const totC = Math.round((selDrink.c + sugarCarbs + milkCarb) * dcMult);
+      const totF = Math.round((selDrink.f + milkFat) * dcMult);
+      document.getElementById('dcTotalCal').textContent = `${totCal} سعرة`;
+      document.getElementById('dcTotalMacros').textContent = `بروتين ${totP} جم · كارب ${totC} جم · دهون ${totF} جم`;
+      selDrink._calc = { cal: totCal, p: totP, c: totC, f: totF };
+    }
+
+    function openDrinksModal() {
+      document.getElementById('drinksPickerView').classList.remove('hidden');
+      document.getElementById('drinksCustomView').classList.add('hidden');
+      renderDrinksGrid();
+      document.getElementById('drinksModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnOpenDrinksModal')?.addEventListener('click', openDrinksModal);
+    document.getElementById('btnCloseDrinks')?.addEventListener('click', () => document.getElementById('drinksModal').classList.add('hidden'));
+    document.getElementById('drinksModal')?.addEventListener('click', (e) => { if (e.target.id === 'drinksModal') document.getElementById('drinksModal').classList.add('hidden'); });
+    document.getElementById('btnDrinkBack')?.addEventListener('click', () => {
+      document.getElementById('drinksCustomView').classList.add('hidden');
+      document.getElementById('drinksPickerView').classList.remove('hidden');
+    });
+    document.getElementById('drinkSearchInput')?.addEventListener('input', renderDrinksGrid);
+    document.querySelectorAll('#drinkCatPills [data-dcat]').forEach(b => b.addEventListener('click', () => {
+      drinkFilterCat = b.dataset.dcat;
+      document.querySelectorAll('#drinkCatPills [data-dcat]').forEach(x => x.classList.toggle('active', x === b));
+      renderDrinksGrid();
+    }));
+    document.getElementById('btnSugarMinus')?.addEventListener('click', () => { dcSugar = Math.max(0, dcSugar - 0.5); updateDrinkCalcUI(); });
+    document.getElementById('btnSugarPlus')?.addEventListener('click', () => { dcSugar = Math.min(5, dcSugar + 0.5); updateDrinkCalcUI(); });
+    document.querySelectorAll('#dcMilkGroup [data-milk]').forEach(b => b.addEventListener('click', () => {
+      dcMilkCal = Number(b.dataset.milk) || 0;
+      document.querySelectorAll('#dcMilkGroup [data-milk]').forEach(x => x.classList.toggle('active', x === b));
+      updateDrinkCalcUI();
+    }));
+    document.querySelectorAll('#dcMultGroup [data-mult]').forEach(b => b.addEventListener('click', () => {
+      dcMult = Number(b.dataset.mult) || 1;
+      document.querySelectorAll('#dcMultGroup [data-mult]').forEach(x => x.classList.toggle('active', x === b));
+      updateDrinkCalcUI();
+    }));
+    document.getElementById('btnAddDrinkToLog')?.addEventListener('click', () => {
+      if (!selDrink || !selDrink._calc) return;
+      const extra = selDrink.isHot ? ` (${dcSugar} سكر${dcMilkCal ? ' + لبن' : ''})` : '';
+      const multStr = dcMult !== 1 ? ` ×${dcMult}` : '';
+      state.dailyLog.push({
+        uid: Date.now(),
+        name: `${selDrink.icon} ${selDrink.name}${extra}${multStr}`,
+        cal: selDrink._calc.cal, p: selDrink._calc.p, c: selDrink._calc.c, f: selDrink._calc.f
+      });
+      safeStorage.set('as_dailyLog', state.dailyLog);
+      triggerHaptic(30);
+      renderCalorieLab();
+      document.getElementById('drinksModal').classList.add('hidden');
+      showToast(`تم إضافة ${selDrink.name} (${selDrink._calc.cal} سعرة)`);
+    });
+
+    // Side Drawer shortcuts for Diet Plan & Drinks
+    document.getElementById('btnDrawerDietPlan')?.addEventListener('click', () => {
+      document.getElementById('btnCloseDrawer')?.click();
+      document.querySelector('#mainNav [data-view="calories"]')?.click();
+      switchCalSubTab('plan');
+    });
+    document.getElementById('btnDrawerDrinks')?.addEventListener('click', () => {
+      document.getElementById('btnCloseDrawer')?.click();
+      openDrinksModal();
+    });
+
+    // Boot weekly streak strip
+    renderWeeklyStreak();
+
+
+    // =========================================================================
+    // 12. PRO COACHING HUB: ADAPTIVE CHECK-IN, PROGRESS PHOTOS, MEASUREMENTS & REPORT
+    // =========================================================================
+    function computeAdaptiveCheckIn(weightHistory, currentWeight, goalDelta) {
+      const sorted = Array.isArray(weightHistory)
+        ? [...weightHistory].filter(x => x && Number.isFinite(Number(x.kg))).sort((a, b) => String(a.date).localeCompare(String(b.date)))
+        : [];
+      if (sorted.length < 2) {
+        return {
+          status: 'need_data',
+          recommendedDelta: 0,
+          recentAvg: sorted.length ? Number(sorted[sorted.length - 1].kg) : Number(currentWeight || 80),
+          prevAvg: null,
+          weeklyDiff: 0,
+          headline: 'سجّل وزنك مرتين على الأقل عشان التحليل الذكي يشتغل',
+          detail: 'كل ما تسجّل وزنك الصبح بعد الحمام مرتين أو 3 في الأسبوع، النظام بيحسب المتوسط الأسبوعي ويحددلك لو محتاج تنزّل أو ترفع السعرات بدقة.'
+        };
+      }
+      const mid = Math.max(1, Math.floor(sorted.length / 2));
+      const recentSlice = sorted.slice(-Math.min(7, sorted.length - mid));
+      const prevSlice = sorted.slice(Math.max(0, sorted.length - recentSlice.length - 7), sorted.length - recentSlice.length);
+      const avg = arr => arr.reduce((s, x) => s + Number(x.kg), 0) / Math.max(1, arr.length);
+      const recentAvg = +avg(recentSlice).toFixed(2);
+      const prevAvg = +avg(prevSlice).toFixed(2);
+      const diff = +(recentAvg - prevAvg).toFixed(2);
+      const pct = +((diff / Math.max(35, prevAvg)) * 100).toFixed(2);
+
+      if (goalDelta < 0) {
+        if (diff >= -0.1) {
+          return {
+            status: 'plateau', recommendedDelta: -150, recentAvg, prevAvg, weeklyDiff: diff,
+            headline: 'ثبات في الوزن — يُنصح بتنزيل 150 سعرة',
+            detail: `متوسط وزنك الأخير (${recentAvg} كجم) قريب جداً من اللي قبله (${prevAvg} كجم). تنزيل 150 سعرة هيكسر الثبات ويرجع النزول الصحي.`
+          };
+        }
+        if (pct < -1.1) {
+          return {
+            status: 'too_fast', recommendedDelta: 100, recentAvg, prevAvg, weeklyDiff: diff,
+            headline: 'نزول أسرع من المثالي — ارفع 100 سعرة لحماية العضل',
+            detail: `نزلت ${Math.abs(diff)} كجم (${Math.abs(pct)}%). رفع 100 سعرة هيخلي التنشيف مريح ويحافظ على الكتلة العضلية وأوزانك في الجيم.`
+          };
+        }
+        return {
+          status: 'on_track', recommendedDelta: 0, recentAvg, prevAvg, weeklyDiff: diff,
+          headline: 'معدل تنشيف مثالي — كمّل على نفس السعرات ✓',
+          detail: `نزولك ${Math.abs(diff)} كجم (${Math.abs(pct)}%) في النطاق الذهبي لحرق الدهون والحفاظ على العضل. متغيرش السعرات دلوقتي.`
+        };
+      }
+      if (goalDelta > 0) {
+        if (diff <= 0.05) {
+          return {
+            status: 'bulk_flat', recommendedDelta: 150, recentAvg, prevAvg, weeklyDiff: diff,
+            headline: 'وزنك ثابت في التضخيم — ارفع 150 سعرة',
+            detail: `متوسط وزنك (${recentAvg} كجم) مزدش عن اللي قبله (${prevAvg} كجم). إضافة 150 سعرة هتدفع البناء العضلي.`
+          };
+        }
+        if (pct > 0.75) {
+          return {
+            status: 'bulk_fast', recommendedDelta: -100, recentAvg, prevAvg, weeklyDiff: diff,
+            headline: 'زيادة سريعة — نزّل 100 سعرة عشان متخزنش دهون',
+            detail: `الزيادة (${diff} كجم) أسرع من التضخيم النضيف. تقليل 100 سعرة هيحافظ على نسبة دهونك.`
+          };
+        }
+        return {
+          status: 'on_track', recommendedDelta: 0, recentAvg, prevAvg, weeklyDiff: diff,
+          headline: 'معدل تضخيم نضيف ومثالي ✓',
+          detail: `زيادة ${diff} كجم مثالية لبناء العضل بأقل دهون ممكنة. استمر!`
+        };
+      }
+      return {
+        status: 'maintain', recommendedDelta: 0, recentAvg, prevAvg, weeklyDiff: diff,
+        headline: 'وزنك مستقر في وضع الثبات (Recomp) ✓',
+        detail: `الفرق بين المتوسطين ${diff >= 0 ? '+' : ''}${diff} كجم — ممتاز لو هدفك إعادة تشكيل الجسم.`
+      };
+    }
+
+    let pendingAdaptiveAdj = 0;
+    function renderAdaptiveCheckinTab() {
+      const res = computeAdaptiveCheckIn(state.weightHistory, state.weight, Number(state.goalDelta));
+      pendingAdaptiveAdj = res.recommendedDelta;
+      const card = document.getElementById('adaptiveCheckinCard');
+      const color = res.status === 'on_track' || res.status === 'maintain' ? 'var(--emerald)' : 'var(--accent-gold)';
+      card.innerHTML = `
+        <p style="margin:0 0 6px;font-size:14.5px;font-weight:800;color:${color};">${escapeHtml(res.headline)}</p>
+        <p style="margin:0;font-size:12.5px;color:var(--ink-secondary);line-height:1.65;">${escapeHtml(res.detail)}</p>`;
+      const stats = document.getElementById('adaptiveStatsRow');
+      stats.innerHTML = `
+        <div class="meas-card"><span style="font-size:10.5px;color:var(--ink-muted);display:block;">المتوسط الأخير</span><strong class="font-mono" style="font-size:17px;">${res.recentAvg} kg</strong></div>
+        <div class="meas-card"><span style="font-size:10.5px;color:var(--ink-muted);display:block;">الفرق عن الفترة السابقة</span><strong class="font-mono" style="font-size:17px;color:${res.weeklyDiff <= 0 ? 'var(--emerald)' : 'var(--accent-gold)'};">${res.prevAvg !== null ? `${res.weeklyDiff >= 0 ? '+' : ''}${res.weeklyDiff} kg` : '—'}</strong></div>`;
+      const btn = document.getElementById('btnApplyAdaptiveCal');
+      if (btn) {
+        if (pendingAdaptiveAdj !== 0) {
+          btn.textContent = `تطبيق التعديل (${pendingAdaptiveAdj > 0 ? '+' : ''}${pendingAdaptiveAdj} سعرة) أوتوماتيك ✓`;
+          btn.classList.remove('hidden');
+        } else {
+          btn.classList.add('hidden');
+        }
+      }
+    }
+
+    document.getElementById('btnApplyAdaptiveCal')?.addEventListener('click', () => {
+      if (!pendingAdaptiveAdj) return;
+      state.goalDelta = Math.max(-1000, Math.min(1000, Number(state.goalDelta || 0) + pendingAdaptiveAdj));
+      safeStorage.set('as_goalDelta', state.goalDelta);
+      renderCalorieLab();
+      if (typeof renderDietPlanTab === 'function') renderDietPlanTab();
+      triggerHaptic(35);
+      showToast(`تم تحديث هدف السعرات (${pendingAdaptiveAdj > 0 ? '+' : ''}${pendingAdaptiveAdj} سعرة) وتحديث خطة الأكل!`);
+      pendingAdaptiveAdj = 0;
+      document.getElementById('btnApplyAdaptiveCal').classList.add('hidden');
+    });
+
+    // -------------------- LOCAL BEFORE/AFTER PROGRESS PHOTOS --------------------
+    function getProgressPhotos() {
+      const list = safeStorage.get('as_progressPhotos', []);
+      return Array.isArray(list) ? list : [];
+    }
+
+    function compressProgressPhoto(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onerror = reject;
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = reject;
+          img.onload = () => {
+            const maxW = 540;
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            let dataUrl = canvas.toDataURL('image/webp', 0.72);
+            if (!dataUrl.startsWith('data:image/webp')) dataUrl = canvas.toDataURL('image/jpeg', 0.72);
+            resolve(dataUrl);
+          };
+          img.src = String(reader.result);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function updateBaSliderPos(pct) {
+      const p = Math.max(0, Math.min(100, Number(pct)));
+      const wrap = document.getElementById('baAfterWrap');
+      const div = document.getElementById('baDivider');
+      if (wrap) wrap.style.clipPath = `inset(0 0 0 ${p}%)`;
+      if (div) div.style.left = `${p}%`;
+    }
+
+    function renderProgressPhotosTab() {
+      const photos = getProgressPhotos();
+      const empty = document.getElementById('baEmptyState');
+      const stage = document.getElementById('baStageWrap');
+      const thumbs = document.getElementById('baThumbRow');
+      if (!thumbs) return;
+
+      thumbs.innerHTML = photos.map((ph, idx) => `
+        <div class="ba-thumb">
+          <img src="${ph.dataUrl}" alt="${escapeHtml(ph.date)}">
+          <div class="font-mono" style="margin-top:3px;color:var(--ink-secondary);">${escapeHtml(ph.date.slice(5))}</div>
+          <div class="font-mono" style="color:var(--accent-gold);">${ph.weight}kg</div>
+          <button type="button" data-del-photo="${idx}" style="font-size:10px;color:var(--danger);margin-top:2px;">حذف</button>
+        </div>`).join('');
+
+      thumbs.querySelectorAll('[data-del-photo]').forEach(b => b.addEventListener('click', () => {
+        const list = getProgressPhotos();
+        list.splice(Number(b.dataset.delPhoto), 1);
+        safeStorage.set('as_progressPhotos', list);
+        renderProgressPhotosTab();
+      }));
+
+      if (photos.length < 2) {
+        empty?.classList.remove('hidden');
+        stage?.classList.add('hidden');
+        return;
+      }
+      empty?.classList.add('hidden');
+      stage?.classList.remove('hidden');
+
+      const selB = document.getElementById('baBeforeSelect');
+      const selA = document.getElementById('baAfterSelect');
+      const opts = photos.map((p, i) => `<option value="${i}">${escapeHtml(p.date)} (${p.weight}kg)</option>`).join('');
+      selB.innerHTML = opts;
+      selA.innerHTML = opts;
+      selB.value = '0';
+      selA.value = String(photos.length - 1);
+
+      const syncImgs = () => {
+        const pb = photos[Number(selB.value)] || photos[0];
+        const pa = photos[Number(selA.value)] || photos[photos.length - 1];
+        document.getElementById('baBeforeImg').src = pb.dataUrl;
+        document.getElementById('baAfterImg').src = pa.dataUrl;
+        document.getElementById('baBeforeTag').textContent = `قبل · ${pb.date} (${pb.weight}kg)`;
+        document.getElementById('baAfterTag').textContent = `بعد · ${pa.date} (${pa.weight}kg)`;
+      };
+      selB.onchange = syncImgs;
+      selA.onchange = syncImgs;
+      syncImgs();
+      updateBaSliderPos(document.getElementById('baRangeSlider')?.value || 50);
+    }
+
+    document.getElementById('baRangeSlider')?.addEventListener('input', (e) => updateBaSliderPos(e.target.value));
+    document.getElementById('progressPhotoInput')?.addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      try {
+        const dataUrl = await compressProgressPhoto(f);
+        const list = getProgressPhotos();
+        list.push({ date: getTodayDateKey(), weight: Number(state.weight) || 80, dataUrl });
+        const trimmed = list.slice(-10);
+        safeStorage.set('as_progressPhotos', trimmed);
+        renderProgressPhotosTab();
+        showToast('تم حفظ صورة التطور محلياً على جهازك فقط 🔒');
+      } catch (_) {
+        showToast('تعذر ضغط الصورة — جرب صورة أصغر');
+      }
+      e.target.value = '';
+    });
+
+    // -------------------- BODY MEASUREMENTS TRACKER (cm) --------------------
+    function renderMeasuresTab() {
+      const list = Array.isArray(state.bodyMeasures) ? state.bodyMeasures : [];
+      const grid = document.getElementById('measSummaryGrid');
+      const hist = document.getElementById('measHistoryList');
+      if (!grid || !hist) return;
+
+      const latest = list[list.length - 1] || null;
+      const first = list[0] || null;
+      const fields = [
+        { k: 'waist', lbl: 'الوسط', goodDown: true },
+        { k: 'chest', lbl: 'الصدر', goodDown: false },
+        { k: 'arm', lbl: 'الذراع', goodDown: false },
+        { k: 'thigh', lbl: 'الفخذ', goodDown: false }
+      ];
+      grid.innerHTML = fields.map(f => {
+        const cur = latest && latest[f.k] ? latest[f.k] : null;
+        const base = first && first[f.k] ? first[f.k] : null;
+        const diff = (cur !== null && base !== null && list.length > 1) ? +(cur - base).toFixed(1) : null;
+        const dStr = diff !== null ? `<span class="font-mono" style="font-size:11px;color:${(f.goodDown ? diff <= 0 : diff >= 0) ? 'var(--emerald)' : 'var(--accent-gold)'};">${diff >= 0 ? '+' : ''}${diff} سم</span>` : '';
+        return `<div class="meas-card"><div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:11px;color:var(--ink-secondary);">${f.lbl}</span>${dStr}</div><strong class="font-mono" style="font-size:17px;">${cur !== null ? `${cur} سم` : '—'}</strong></div>`;
+      }).join('');
+
+      if (!list.length) {
+        hist.innerHTML = '<div style="font-size:12px;color:var(--ink-muted);text-align:center;padding:10px;">لسه مسجلتش قياسات — اكتب قياساتك النهاردة واضغط حفظ.</div>';
+        return;
+      }
+      hist.innerHTML = [...list].reverse().map((m, revIdx) => {
+        const origIdx = list.length - 1 - revIdx;
+        const parts = [];
+        if (m.waist) parts.push(`وسط ${m.waist}`);
+        if (m.chest) parts.push(`صدر ${m.chest}`);
+        if (m.arm) parts.push(`ذراع ${m.arm}`);
+        if (m.thigh) parts.push(`فخذ ${m.thigh}`);
+        return `<div style="display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:9px;background:var(--bg-elevated);font-size:11.5px;"><span><strong class="font-mono" style="color:var(--accent-gold);">${escapeHtml(m.date)}</strong> · ${parts.join(' | ')} سم</span><button type="button" data-del-meas="${origIdx}" style="color:var(--danger);font-size:11px;">×</button></div>`;
+      }).join('');
+
+      hist.querySelectorAll('[data-del-meas]').forEach(b => b.addEventListener('click', () => {
+        state.bodyMeasures.splice(Number(b.dataset.delMeas), 1);
+        safeStorage.set('as_bodyMeasures', state.bodyMeasures);
+        renderMeasuresTab();
+      }));
+    }
+
+    document.getElementById('btnSaveMeasures')?.addEventListener('click', () => {
+      const w = Number(document.getElementById('inMeasWaist').value) || null;
+      const c = Number(document.getElementById('inMeasChest').value) || null;
+      const a = Number(document.getElementById('inMeasArm').value) || null;
+      const t = Number(document.getElementById('inMeasThigh').value) || null;
+      if (!w && !c && !a && !t) { showToast('اكتب قياس واحد على الأقل الأول'); return; }
+      if (!Array.isArray(state.bodyMeasures)) state.bodyMeasures = [];
+      state.bodyMeasures.push({ date: getTodayDateKey(), waist: w, chest: c, arm: a, thigh: t });
+      if (state.bodyMeasures.length > 60) state.bodyMeasures = state.bodyMeasures.slice(-60);
+      safeStorage.set('as_bodyMeasures', state.bodyMeasures);
+      ['inMeasWaist', 'inMeasChest', 'inMeasArm', 'inMeasThigh'].forEach(id => { document.getElementById(id).value = ''; });
+      triggerHaptic(30);
+      renderMeasuresTab();
+      showToast('تم حفظ قياسات الجسم بنجاح ✓');
+    });
+
+    // -------------------- WEEKLY COACH CHECK-IN REPORT --------------------
+    function buildWeeklyCheckinReportText() {
+      const t = computeTargets();
+      const wk = getWeeklyTrainedMap();
+      const chk = computeAdaptiveCheckIn(state.weightHistory, state.weight, Number(state.goalDelta));
+      const splitDef = SPLIT_DEFINITIONS[state.split] || SPLIT_DEFINITIONS.ap;
+      const topLifts = Object.entries(state.liftLogs || {})
+        .sort((a, b) => (b[1]?.rm || 0) - (a[1]?.rm || 0))
+        .slice(0, 3)
+        .map(([name, v]) => `• ${name}: ${v.w}kg × ${v.r} (1RM: ${v.rm}kg${v.isPr ? ' ★ PR' : ''})`)
+        .join('\n');
+      const latestMeas = (state.bodyMeasures && state.bodyMeasures.length) ? state.bodyMeasures[state.bodyMeasures.length - 1] : null;
+      const measLine = latestMeas
+        ? `القياسات (${latestMeas.date}): ${latestMeas.waist ? `وسط ${latestMeas.waist}سم ` : ''}${latestMeas.chest ? `| صدر ${latestMeas.chest}سم ` : ''}${latestMeas.arm ? `| ذراع ${latestMeas.arm}سم ` : ''}${latestMeas.thigh ? `| فخذ ${latestMeas.thigh}سم` : ''}`
+        : 'القياسات: لم تُسجّل بعد';
+
+      return [
+        '📊 تقرير المتابعة الأسبوعية — Anatomy Split',
+        `التاريخ: ${getTodayDateKey()}`,
+        '────────────────────',
+        `🏋️ النظام: ${splitDef.name} (${state.days} أيام)`,
+        `🔥 التزام الأسبوع: ${wk.days.length} / ${state.days} تمرينات`,
+        `⚖️ متوسط الوزن: ${chk.recentAvg} كجم${chk.prevAvg !== null ? ` (${chk.weeklyDiff >= 0 ? '+' : ''}${chk.weeklyDiff} كجم)` : ''}`,
+        `🎯 هدف التغذية: ${t.targetCal} سعرة · ${t.proteinG} جم بروتين`,
+        `💧 الميه اليوم: ${Number(state.waterLiters || 0).toFixed(1)} لتر · كارديو: ${state.cardioDone ? 'تم ✓' : 'لسه'}`,
+        `📏 ${measLine}`,
+        topLifts ? `🏆 أقوى الأوزان (1RM):\n${topLifts}` : '',
+        `💡 توصية الكوتش: ${chk.headline}`
+      ].filter(Boolean).join('\n');
+    }
+
+    function renderWeeklyReportTab() {
+      const txt = buildWeeklyCheckinReportText();
+      const box = document.getElementById('weeklyReportText');
+      if (box) box.textContent = txt;
+      const wa = document.getElementById('btnWhatsappReport');
+      if (wa) wa.href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    }
+
+    document.getElementById('btnCopyWeeklyReport')?.addEventListener('click', () => {
+      const txt = buildWeeklyCheckinReportText();
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => showToast('تم نسخ تقرير الأسبوع — جاهز للواتساب! ✓')).catch(() => showToast('انسخ التقرير من المربع'));
+      } else {
+        showToast('انسخ التقرير من المربع');
+      }
+    });
+
+    function switchPhubTab(tab) {
+      document.querySelectorAll('#phubTabs [data-phub]').forEach(b => b.classList.toggle('active', b.dataset.phub === tab));
+      document.getElementById('phubPanelCheckin')?.classList.toggle('hidden', tab !== 'checkin');
+      document.getElementById('phubPanelPhotos')?.classList.toggle('hidden', tab !== 'photos');
+      document.getElementById('phubPanelMeasures')?.classList.toggle('hidden', tab !== 'measures');
+      document.getElementById('phubPanelReport')?.classList.toggle('hidden', tab !== 'report');
+      if (tab === 'checkin') renderAdaptiveCheckinTab();
+      if (tab === 'photos') renderProgressPhotosTab();
+      if (tab === 'measures') renderMeasuresTab();
+      if (tab === 'report') renderWeeklyReportTab();
+    }
+
+    function openProgressHub(defaultTab = 'checkin') {
+      switchPhubTab(defaultTab);
+      document.getElementById('progressHubModal')?.classList.remove('hidden');
+    }
+
+    document.querySelectorAll('#phubTabs [data-phub]').forEach(b => b.addEventListener('click', () => switchPhubTab(b.dataset.phub)));
+    document.getElementById('btnOpenProgressHub')?.addEventListener('click', () => openProgressHub('checkin'));
+    document.getElementById('btnDrawerProgressHub')?.addEventListener('click', () => {
+      document.getElementById('btnCloseDrawer')?.click();
+      openProgressHub('checkin');
+    });
+    document.getElementById('btnCloseProgressHub')?.addEventListener('click', () => document.getElementById('progressHubModal')?.classList.add('hidden'));
+    document.getElementById('progressHubModal')?.addEventListener('click', (e) => { if (e.target.id === 'progressHubModal') document.getElementById('progressHubModal').classList.add('hidden'); });
 
   </script>
 
