@@ -8,11 +8,11 @@
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="Anatomy Split">
-  <link rel="manifest" href="./manifest.json?v=80">
-  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=80">
-  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=80">
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=80">
-  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=80">
+  <link rel="manifest" href="./manifest.json?v=81">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=81">
+  <link rel="icon" type="image/png" sizes="512x512" href="./icon-512.png?v=81">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=81">
+  <link rel="apple-touch-icon-precomposed" sizes="180x180" href="./apple-touch-icon.png?v=81">
   <title>OMAR ABDELBAKI · ANATOMY SPLIT</title>
   <style>
     :root {
@@ -2916,6 +2916,20 @@
       .kbd-hint { display: none !important; }
     }
 
+  
+    /* v8.1 Mobile Header Clearance & Opaque Surface Fix */
+    @media (max-width: 859px), (hover: none) {
+      body {
+        padding-top: calc(64px + env(safe-area-inset-top, 0px)) !important;
+      }
+      .site-header {
+        background: #060607 !important;
+      }
+      html[data-theme="light"] .site-header {
+        background: #f7f5ef !important;
+      }
+    }
+
   </style>
 </head>
 <body>
@@ -3096,7 +3110,7 @@
   <aside id="sideDrawer" class="side-drawer" aria-label="القائمة السريعة">
     <div style="display:flex;align-items:center;justify-content:space-between;padding-bottom:12px;border-bottom:1px solid var(--border-hairline);">
       <div>
-        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI · v8.0</p>
+        <p class="eyebrow eyebrow-gold" dir="ltr" style="margin:0;">OMAR ABDELBAKI · v8.1</p>
         <h3 style="margin:2px 0 0;font-size:16px;">القائمة والأدوات المتقدمة</h3>
       </div>
       <button type="button" id="btnCloseDrawer" aria-label="إغلاق القائمة" class="circle-btn" style="width:32px;height:32px;"><svg class="ui-ico" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button>
@@ -6063,53 +6077,152 @@
     }
 
     async function analyzeUploadedPhoto() {
-      if (!state.uploadedImageBase64) { showToast('ارفع صورة أكل الأول'); return; }
+      const isEn = state.lang === 'en';
+      if (!state.uploadedImageBase64) { showToast(isEn ? 'Upload a meal photo first' : 'ارفع صورة أكل الأول'); return; }
       const overlay = document.getElementById('scanBeamOverlay');
       overlay.classList.remove('hidden');
 
-      if (state.apiKey && navigator.onLine && typeof window.fetch === 'function') {
+      const scrollToResult = () => {
+        const resEl = document.getElementById('scanResultTitle');
+        if (resEl) setTimeout(() => resEl.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+      };
+
+      const apiKey = (state.apiKey || '').trim();
+      if (apiKey && navigator.onLine && typeof window.fetch === 'function') {
+        const promptText = isEn
+          ? 'Analyze this food photo carefully. Identify every visible food item with clear names, count discrete items accurately (e.g. 3 boiled eggs = 150g), estimate realistic weight in grams, and provide nutritional values PER 100 GRAMS (cal100, p100, c100, f100). Return ONLY raw JSON: {"title":"Short meal title","items":[{"name":"Item name","grams":150,"cal100":155,"p100":13,"c100":1.1,"f100":11}]}'
+          : 'Analyze this food photo carefully. Identify every visible food item in Egyptian Arabic, count discrete items accurately (e.g. 3 boiled eggs = 150g), estimate realistic weight in grams, and provide nutritional values PER 100 GRAMS (cal100, p100, c100, f100). Return ONLY raw JSON: {"title":"وصف مختصر للوجبة بالعربي","items":[{"name":"اسم الصنف","grams":150,"cal100":155,"p100":13,"c100":1.1,"f100":11}]}';
+
+        const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
+        let lastErr = '';
+        let succeeded = false;
+
         try {
-          const url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + encodeURIComponent(state.apiKey);
-          const promptText = 'Analyze this food photo carefully. Identify each visible food item in Arabic (Egyptian friendly names), estimate its realistic portion weight in grams, and provide nutritional values PER 100 GRAMS (cal100, p100, c100, f100). Return ONLY valid raw JSON with no markdown fences: {"title":"وصف مختصر للوجبة بالعربي","items":[{"name":"اسم الصنف","grams":150,"cal100":165,"p100":31,"c100":0,"f100":3.6}]}';
-          const resp = await window['fetch'](url, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: promptText }, { inline_data: { mime_type: state.uploadedImageMime, data: state.uploadedImageBase64 } }] }] })
-          });
-          if (!resp.ok) throw new Error('API error');
-          const data = await resp.json();
-          const parsed = JSON.parse((data?.candidates?.[0]?.content?.parts?.[0]?.text || '').replace(/```json|```/g, '').trim());
-          if (Array.isArray(parsed.items) && parsed.items.length) {
-            state.scannedItems = parsed.items.map(it => ({ name: String(it.name || 'صنف غذائي'), grams: Math.max(10, Math.round(Number(it.grams) || 100)), cal100: Math.max(0, Number(it.cal100) || 100), p100: Math.max(0, Number(it.p100) || 0), c100: Math.max(0, Number(it.c100) || 0), f100: Math.max(0, Number(it.f100) || 0) }));
-            state.oilSpoons = 0; document.getElementById('inOilSpoons').value = 0;
-            document.getElementById('scanResultTitle').textContent = parsed.title || 'تم تحليل الصورة بالذكاء الاصطناعي';
-            document.getElementById('scanModeBadge').textContent = 'تحليل حي عبر Gemini Vision · عدّل الجرامات لو وزنت على الميزان';
-            renderScannedItems(); showToast('تم تحليل الطبق بالذكاء الاصطناعي بنجاح');
-          } else throw new Error('Empty');
+          for (const modelName of models) {
+            try {
+              const url = `https://generativelanguage.googleapis.com/v1beta/models/${modelName}:generateContent?key=${encodeURIComponent(apiKey)}`;
+              const resp = await window['fetch'](url, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  contents: [{
+                    parts: [
+                      { text: promptText },
+                      { inline_data: { mime_type: state.uploadedImageMime || 'image/jpeg', data: state.uploadedImageBase64 } }
+                    ]
+                  }],
+                  generationConfig: { responseMimeType: 'application/json', temperature: 0.2 }
+                })
+              });
+              if (!resp.ok) {
+                let errDetail = `HTTP ${resp.status}`;
+                try {
+                  const errJson = await resp.json();
+                  if (errJson?.error?.message) errDetail = `${resp.status}: ${errJson.error.message.slice(0, 90)}`;
+                } catch (_) {}
+                lastErr = errDetail;
+                continue;
+              }
+              const data = await resp.json();
+              const rawText = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || '').join('').trim();
+              const jsonMatch = rawText.replace(/```json|```/gi, '').match(/\{[\s\S]*\}/);
+              if (!jsonMatch) { lastErr = 'Invalid JSON'; continue; }
+              const parsed = JSON.parse(jsonMatch[0]);
+              if (Array.isArray(parsed.items) && parsed.items.length) {
+                state.scannedItems = parsed.items.map(it => ({
+                  name: String(it.name || (isEn ? 'Food item' : 'صنف غذائي')),
+                  grams: Math.max(10, Math.round(Number(it.grams) || 100)),
+                  cal100: Math.max(0, Number(it.cal100) || 100),
+                  p100: Math.max(0, Number(it.p100) || 0),
+                  c100: Math.max(0, Number(it.c100) || 0),
+                  f100: Math.max(0, Number(it.f100) || 0)
+                }));
+                state.oilSpoons = 0;
+                const oilIn = document.getElementById('inOilSpoons');
+                if (oilIn) oilIn.value = 0;
+                document.getElementById('scanResultTitle').textContent = parsed.title || (isEn ? 'AI Vision Analysis Ready' : 'تم تحليل الصورة بالذكاء الاصطناعي');
+                document.getElementById('scanModeBadge').textContent = isEn
+                  ? `Live Gemini Vision (${modelName}) · Adjust grams if weighed`
+                  : `تحليل حي عبر Gemini Vision (${modelName}) · عدّل الجرامات لو وزنت على الميزان`;
+                renderScannedItems();
+                showToast(isEn ? 'Meal analyzed accurately!' : 'تم تحليل الطبق بالذكاء الاصطناعي بنجاح');
+                scrollToResult();
+                succeeded = true;
+                break;
+              }
+            } catch (innerErr) {
+              lastErr = innerErr?.message || 'Network error';
+            }
+          }
+          if (!succeeded) throw new Error(lastErr || 'API error');
         } catch (err) {
-          document.getElementById('scanModeBadge').textContent = 'تعذر الاتصال بالإنترنت أو المفتاح — تم فتح مُدقق الطبق الأوفلاين';
-          loadFallbackPlate(); showToast('تم فتح مُدقق الطبق الأوفلاين');
-        } finally { overlay.classList.add('hidden'); }
+          const reason = String(err?.message || '').slice(0, 100);
+          document.getElementById('scanModeBadge').textContent = isEn
+            ? `Gemini API issue (${reason}) — opened Offline Plate Auditor`
+            : `تعذر التحليل بالـ API (${reason}) — تم فتح مُدقق الطبق الأوفلاين`;
+          loadFallbackPlate();
+          showToast(isEn ? `API error (${reason}) — Offline Auditor opened` : 'راجع مفتاح الـ API — تم فتح المُدقق الأوفلاين');
+          scrollToResult();
+        } finally {
+          overlay.classList.add('hidden');
+        }
       } else {
         setTimeout(() => {
           overlay.classList.add('hidden');
           loadFallbackPlate();
-          document.getElementById('scanResultTitle').textContent = navigator.onLine ? 'وضع التدقيق السريع (بدون مفتاح API)' : 'الوضع الأوفلاين — مُدقق الطبق';
-          document.getElementById('scanModeBadge').textContent = navigator.onLine ? 'ضيف مفتاح Gemini المجاني للتحليل التلقائي أو عدّل المكونات هنا فوراً' : 'أنت أوفلاين حالياً — عدّل مكونات طبقك والجرامات هنا وهتتحسب بدقة 100%';
-          showToast('الصورة جاهزة — عدّل المكونات أو الجرامات');
-        }, 700);
+          document.getElementById('scanResultTitle').textContent = navigator.onLine
+            ? (isEn ? 'Quick Offline Auditor (No API Key)' : 'وضع التدقيق السريع (بدون مفتاح API)')
+            : (isEn ? 'Offline Mode — Plate Auditor' : 'الوضع الأوفلاين — مُدقق الطبق');
+          document.getElementById('scanModeBadge').textContent = navigator.onLine
+            ? (isEn ? 'Add a free Gemini API key above for auto photo AI, or edit items below' : 'ضيف مفتاح Gemini المجاني للتحليل التلقائي أو عدّل المكونات هنا فوراً')
+            : (isEn ? 'You are offline — edit items & grams below for exact macros' : 'أنت أوفلاين حالياً — عدّل مكونات طبقك والجرامات هنا وهتتحسب بدقة 100%');
+          showToast(isEn ? 'Photo ready — edit items or grams below' : 'الصورة جاهزة — عدّل المكونات أو الجرامات');
+          scrollToResult();
+        }, 500);
       }
     }
 
+    function compressImageToJpeg(dataUrl, maxDim = 1024, quality = 0.84) {
+      return new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            let w = img.naturalWidth || img.width;
+            let h = img.naturalHeight || img.height;
+            if (w > maxDim || h > maxDim) {
+              const ratio = Math.min(maxDim / w, maxDim / h);
+              w = Math.max(1, Math.round(w * ratio));
+              h = Math.max(1, Math.round(h * ratio));
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.drawImage(img, 0, 0, w, h);
+            const jpegUrl = c.toDataURL('image/jpeg', quality);
+            resolve({ mime: 'image/jpeg', base64: jpegUrl.split(',')[1] || '', previewUrl: jpegUrl });
+          } catch (_) {
+            resolve({ mime: 'image/jpeg', base64: String(dataUrl).split(',')[1] || '', previewUrl: dataUrl });
+          }
+        };
+        img.onerror = () => resolve({ mime: 'image/jpeg', base64: String(dataUrl).split(',')[1] || '', previewUrl: dataUrl });
+        img.src = dataUrl;
+      });
+    }
+
     function handleSelectedImageFile(file) {
-      if (!file || !file.type.startsWith('image/')) { showToast('اختار ملف صورة صحيح'); return; }
-      state.uploadedImageMime = file.type || 'image/jpeg';
+      if (!file || !(file.type.startsWith('image/') || /\.(heic|heif|jpg|jpeg|png|webp)$/i.test(file.name || ''))) {
+        showToast(state.lang === 'en' ? 'Choose a valid image file' : 'اختار ملف صورة صحيح');
+        return;
+      }
       const reader = new FileReader();
-      reader.onload = () => {
-        document.getElementById('scannerPreviewImg').src = reader.result;
+      reader.onload = async () => {
+        const rawUrl = String(reader.result || '');
+        const compressed = await compressImageToJpeg(rawUrl, 1024, 0.84);
+        document.getElementById('scannerPreviewImg').src = compressed.previewUrl;
         document.getElementById('uploadPromptState').classList.add('hidden');
         document.getElementById('previewState').classList.remove('hidden');
-        state.uploadedImageBase64 = String(reader.result).split(',')[1] || '';
+        state.uploadedImageMime = compressed.mime;
+        state.uploadedImageBase64 = compressed.base64;
         analyzeUploadedPhoto();
       };
       reader.readAsDataURL(file);
@@ -6132,7 +6245,7 @@
     function sanitizeSnapshot(raw) {
       if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
       const validFocus = ['chest', 'back', 'arms', 'legs', 'shoulders'];
-      const validSplits = ['ap', 'ul', 'ppl', 'bro', 'pplul', 'tl', 'fb', 'arnold'];
+      const validSplits = ['ap', 'ul', 'ppl', 'bro', 'pplul', 'tl', 'fb', 'arnold', 'pplarnold', 'pplfb', 'ularms', 'ularnold', 'phat', 'pp'];
       const out = {};
       if (validFocus.includes(raw.focus)) out.focus = raw.focus;
       if (Array.isArray(raw.focuses)) {
@@ -9413,7 +9526,7 @@
           __swReloaded = true;
           location.reload();
         });
-        navigator.serviceWorker.register('./sw.js?v=80', { scope: './' }).then((reg) => {
+        navigator.serviceWorker.register('./sw.js?v=81', { scope: './' }).then((reg) => {
           reg.addEventListener('updatefound', () => {
             const newWorker = reg.installing;
             if (!newWorker) return;
